@@ -1,0 +1,1 @@
+{"id": "KUSER4/eyelock-multiface-train", "title": "eyelock-multiface-train", "code_file": "train_multiface.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "dataset_sources": ["KUSER4/eyelock-mydots", "KUSER4/eyelock-faces", "KUSER4/eyelock-gazenet"], "competition_sources": [], "kernel_sources": []}

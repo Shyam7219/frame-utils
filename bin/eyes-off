@@ -1,0 +1,2 @@
+#!/bin/zsh
+pkill -f "eyelock.py (run|serve)" && echo "eyes OFF" || echo "was not running"

@@ -1,0 +1,3 @@
+{"id": "KUSER1/eyelock-lp-pairs", "title": "eyelock-lp-pairs", "code_file": "lp_pairs.py", "language": "python",
+ "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true,
+ "dataset_sources": ["KUSER1/eyelock-lp-src"], "competition_sources": [], "kernel_sources": []}

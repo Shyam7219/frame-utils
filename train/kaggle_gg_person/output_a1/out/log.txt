@@ -1,0 +1,70 @@
+[    0.0s] === setup
+[   11.1s] $ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; python -c 'import torch;print(torch.__version__)'  -> rc=0 in 11s
+[   11.1s] Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+2.11.0+cu130
+
+[   13.0s] $ git clone -q --depth 1 https://github.com/ucwxb/GazeGaussian.git /tmp/gg/GazeGaussian  -> rc=0 in 2s
+[   16.2s] $ git clone -q --depth 1 https://github.com/facebookresearch/pytorch3d.git /tmp/gg/pytorch3d  -> rc=0 in 3s
+[   19.2s] $ git clone -q --depth 1 https://github.com/AlessandroRuzzi/GazeNeRF.git /tmp/gg/GazeNeRF  -> rc=0 in 3s
+[   23.0s] $ pip install -q einops plyfile remotezip lpips face-alignment  -> rc=0 in 4s
+[  106.1s] $ pip install --no-build-isolation -q ./submodules/diff-gaussian-rasterization  -> rc=0 in 81s
+[  176.5s] $ pip install --no-build-isolation -q ./submodules/simple-knn  -> rc=0 in 70s
+[  176.5s] === download
+[  179.5s] $ wget -q -O /tmp/gg/GazeGaussian/checkpoint/gazegaussian_ckp.pth https://huggingface.co/ucwxb/GazeGaussian/resolve/main/gazegaussian_ckp.pth  -> rc=0 in 3s
+[  193.8s] $ ls -la /tmp/gg/GazeGaussian/configs/config_models /tmp/gg/data/MPIIFaceGaze  -> rc=0 in 0s
+[  193.8s] /tmp/gg/data/MPIIFaceGaze:
+total 82508
+drwxr-xr-x 2 root root     4096 Dec 15 01:11 .
+drwxr-xr-x 3 root root     4096 Dec 15 01:11 ..
+-rw-r--r-- 1 root root 84479710 Dec 15 01:11 mpii_subject0000.h5
+
+/tmp/gg/GazeGaussian/configs/config_models:
+total 349148
+drwxr-xr-x 2 root root      4096 Dec 15 01:11 .
+drwxr-xr-x 5 root root      4096 Dec 15 01:11 ..
+-rw-r--r-- 1 root root 127170280 Dec 15 01:11 BFM09_model_info.mat
+-rw-r--r-- 1 root root 177053061 Dec 15 01:11 epoch_60_512_ckpt.pth.tar
+-rw-r--r-- 1 root root  53289463 Dec 15 01:11 faceparsing_model.pth
+
+[  204.2s] person p00 frames 100 K f 1600.0 c 256.0 w2c T [0. 0. 4.]
+[  209.2s] === A1_landmarks
+[  335.4s] landmarks {'detected': 100, 'of': 100, 'px_err_vs_authors_mean': 5.66655969619751, 'px_err_eyes_mean': 4.443410873413086}
+[  335.4s] === A2_masks
+[  339.7s] masks {'head_iou_vs_authors': 0.9954653151891713, 'eye_iou_vs_authors': 0.9837648138137144, 'frames_missing_an_eye': 0}
+[  339.8s] === A3_bfm_fit
+[  343.1s] fit stage 0: lm rmse px 5.47
+[  352.3s] fit stage 1: lm rmse px 2.52
+[  352.4s] bfm {'lm_px_err': 2.3431551456451416, 'S_mine': 0.2959485948085785, 'S_authors': 0.29017600417137146, 'id_corr': 0.744083839848193, 'exp_corr': 0.34024330804392305, 'rot_diff_deg_mean': 2.7499818019276283, 'T_diff_mean': [0.0014398301718756557, 0.003041132353246212, 0.0645425021648407]}
+[  352.4s] === A4_gaze_labels
+[  354.2s] gaze labels {'best_err_deg_vs_authors_pitchyaw_head': 10.969421743057676, 'D': [1.0, -1.0, -1.0], 'est_sy': -1.0, 'mine_vs_authors_deg': 11.568716049194336}
+[  354.2s] === A5_write_h5
+[  356.0s] wrote 100 frames
+[  357.6s] === B1_inversion
+[  366.6s] inv it 0 loss 0.6473 6.73s/it
+[  451.7s] inv it 200 loss 0.8319 0.46s/it
+[  536.9s] inv it 400 loss 0.6861 0.44s/it
+[  622.0s] inv it 600 loss 0.6389 0.44s/it
+[  706.7s] inv it 799 loss 0.6429 0.43s/it
+[  706.7s] === B2_finetune
+[  714.3s] ft it 0 loss 1.4598 4.36s/it mem 12.6GB
+[ 1082.9s] ft it 200 loss 1.0270 1.86s/it mem 12.6GB
+[ 1449.4s] ft it 400 loss 0.8792 1.84s/it mem 12.6GB
+[ 1817.3s] ft it 599 loss 0.8125 1.85s/it mem 12.6GB
+[ 1817.3s] === C_eval
+[ 2289.6s] eval sharp_gt {'mean': 19.11033989331548, 'median': 13.945649977880045, 'max': 56.287212572871624}
+[ 2289.6s] eval lpips_authors_fit {'mean': 0.2916295133531094, 'median': 0.2999638766050339, 'max': 0.31273961067199707}
+[ 2289.6s] eval sharp_authors_fit {'mean': 8.724973607767307, 'median': 8.515668604742245, 'max': 15.451595601333137}
+[ 2289.6s] eval est_vs_real_deg_authors_fit {'mean': 17.610251808166502, 'median': 18.311508178710938, 'max': 25.323274612426758}
+[ 2289.6s] eval lpips_inv {'mean': 0.29798312932252885, 'median': 0.3018089532852173, 'max': 0.32749563455581665}
+[ 2289.6s] eval sharp_inv {'mean': 7.464442439499914, 'median': 6.679710071519336, 'max': 17.13193722262828}
+[ 2289.6s] eval est_vs_real_deg_inv {'mean': 10.818573689460754, 'median': 10.0809006690979, 'max': 16.81663703918457}
+[ 2289.6s] eval lpips_inv_ft {'mean': 0.2877549007534981, 'median': 0.2885597497224808, 'max': 0.3172438442707062}
+[ 2289.6s] eval sharp_inv_ft {'mean': 6.600196625937424, 'median': 5.694586311528079, 'max': 15.94356639578701}
+[ 2289.6s] eval est_vs_real_deg_inv_ft {'mean': 11.528577721118927, 'median': 11.892294883728027, 'max': 21.431949615478516}
+[ 2289.6s] eval cam_err0_inv {'mean': 6.692567747005285, 'median': 6.702414511853559, 'max': 12.544543448195547}
+[ 2289.6s] eval cam_err_inv {'mean': 2.037871229135926, 'median': 1.2241991482272203, 'max': 6.564785308154236}
+[ 2289.6s] eval cam_err0_inv_ft {'mean': 5.071752200488275, 'median': 4.647461641220775, 'max': 10.188654191953946}
+[ 2289.6s] eval cam_err_inv_ft {'mean': 0.7273238045245765, 'median': 0.6278736905753846, 'max': 1.3958788244400717}
+[ 2289.6s] eval n_test 20
+[ 2289.6s] DONE total 2289.6 s

@@ -1,0 +1,12 @@
+{
+  "watch": [[1, "eyelock-flow-cx3b"], [3, "eyelock-flow-cx3cd"], [2, "eyelock-detect"]],
+  "wake_at": null,
+  "handled_wake": null,
+  "phase": "v3: run A trained+scored (gaze); detector re-run for flowcx3gn queued (acc2); run B (SHARP) acc1 + runs C/D (2-GPU session) acc3 queued. A local agent launched these; brain takes over from here.",
+  "next_actions": [
+    "When detect finishes: read AUC raw/codec, EAR, cues for flowcx3gn vs flowcxgn; append to logs/research_r11/columbia_flow.md ## v3",
+    "When cx3b / cx3cd finish: download outputs, run unified eval + detector (acc2, or another account if queued), compare with run A",
+    "Decide next per docs/EYELOCK_PROJECT_DEEP_DIVE.md section 10"
+  ],
+  "notes": []
+}

@@ -1,0 +1,23 @@
+{
+ "judge1_floor_deg": 5.980536595556575,
+ "judge2_floor_deg": 8.863720633648914,
+ "lg": {
+  "redirect_err_judge1": 6.584977988887711,
+  "redirect_err_judge2": 12.477623657506225,
+  "eye_contact_err_judge1": 3.8255707640368564,
+  "eye_contact_err_judge2": 8.981782193893324,
+  "own_gaze_estimate_err": 6.264507321021791,
+  "lpips": 0.022151930545611927,
+  "ssim": 0.9602060908709917
+ },
+ "sted": {
+  "redirect_err_judge1": 9.957188822649568,
+  "redirect_err_judge2": 14.50901361431204,
+  "eye_contact_err_judge1": 7.14630938331966,
+  "eye_contact_err_judge2": 11.2972260684188,
+  "own_gaze_estimate_err": 6.002626625865919,
+  "lpips": 0.05385702578868303,
+  "ssim": 0.9338737056846594
+ },
+ "n_redirections_per_model": 1800
+}

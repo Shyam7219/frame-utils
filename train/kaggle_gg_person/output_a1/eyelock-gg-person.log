@@ -1,0 +1,99 @@
+[{"stream_name":"stdout","time":1.085184356,"data":"[    0.0s] === setup\n"}
+,{"stream_name":"stdout","time":12.228936242,"data":"[   11.1s] $ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; python -c 'import torch;print(torch.__version__)'  -\u003e rc=0 in 11s\n"}
+,{"stream_name":"stdout","time":12.228969227,"data":"[   11.1s] Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":12.228974318,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":12.228978247,"data":"2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":12.228982412,"data":"\n"}
+,{"stream_name":"stdout","time":14.101849769,"data":"[   13.0s] $ git clone -q --depth 1 https://github.com/ucwxb/GazeGaussian.git /tmp/gg/GazeGaussian  -\u003e rc=0 in 2s\n"}
+,{"stream_name":"stdout","time":17.300463594,"data":"[   16.2s] $ git clone -q --depth 1 https://github.com/facebookresearch/pytorch3d.git /tmp/gg/pytorch3d  -\u003e rc=0 in 3s\n"}
+,{"stream_name":"stdout","time":20.313580163,"data":"[   19.2s] $ git clone -q --depth 1 https://github.com/AlessandroRuzzi/GazeNeRF.git /tmp/gg/GazeNeRF  -\u003e rc=0 in 3s\n"}
+,{"stream_name":"stdout","time":24.085653031,"data":"[   23.0s] $ pip install -q einops plyfile remotezip lpips face-alignment  -\u003e rc=0 in 4s\n"}
+,{"stream_name":"stdout","time":107.18009972,"data":"[  106.1s] $ pip install --no-build-isolation -q ./submodules/diff-gaussian-rasterization  -\u003e rc=0 in 81s\n"}
+,{"stream_name":"stdout","time":177.59762989,"data":"[  176.5s] $ pip install --no-build-isolation -q ./submodules/simple-knn  -\u003e rc=0 in 70s\n"}
+,{"stream_name":"stdout","time":177.598076523,"data":"[  176.5s] === download\n"}
+,{"stream_name":"stdout","time":180.603719049,"data":"[  179.5s] $ wget -q -O /tmp/gg/GazeGaussian/checkpoint/gazegaussian_ckp.pth https://huggingface.co/ucwxb/GazeGaussian/resolve/main/gazegaussian_ckp.pth  -\u003e rc=0 in 3s\n"}
+,{"stream_name":"stdout","time":194.837732811,"data":"[  193.8s] $ ls -la /tmp/gg/GazeGaussian/configs/config_models /tmp/gg/data/MPIIFaceGaze  -\u003e rc=0 in 0s\n"}
+,{"stream_name":"stdout","time":194.837759326,"data":"[  193.8s] /tmp/gg/data/MPIIFaceGaze:\n"}
+,{"stream_name":"stdout","time":194.837772731,"data":"total 82508\n"}
+,{"stream_name":"stdout","time":194.837777397,"data":"drwxr-xr-x 2 root root     4096 Dec 15 01:11 .\n"}
+,{"stream_name":"stdout","time":194.837781754,"data":"drwxr-xr-x 3 root root     4096 Dec 15 01:11 ..\n"}
+,{"stream_name":"stdout","time":194.837786371,"data":"-rw-r--r-- 1 root root 84479710 Dec 15 01:11 mpii_subject0000.h5\n"}
+,{"stream_name":"stdout","time":194.837790557,"data":"\n"}
+,{"stream_name":"stdout","time":194.837794739,"data":"/tmp/gg/GazeGaussian/configs/config_models:\n"}
+,{"stream_name":"stdout","time":194.837799064,"data":"total 349148\n"}
+,{"stream_name":"stdout","time":194.837803432,"data":"drwxr-xr-x 2 root root      4096 Dec 15 01:11 .\n"}
+,{"stream_name":"stdout","time":194.837807745,"data":"drwxr-xr-x 5 root root      4096 Dec 15 01:11 ..\n"}
+,{"stream_name":"stdout","time":194.837812105,"data":"-rw-r--r-- 1 root root 127170280 Dec 15 01:11 BFM09_model_info.mat\n"}
+,{"stream_name":"stdout","time":194.837816863,"data":"-rw-r--r-- 1 root root 177053061 Dec 15 01:11 epoch_60_512_ckpt.pth.tar\n"}
+,{"stream_name":"stdout","time":194.837823051,"data":"-rw-r--r-- 1 root root  53289463 Dec 15 01:11 faceparsing_model.pth\n"}
+,{"stream_name":"stdout","time":194.837828429,"data":"\n"}
+,{"stream_name":"stdout","time":205.244588304,"data":"[  204.2s] person p00 frames 100 K f 1600.0 c 256.0 w2c T [0. 0. 4.]\n"}
+,{"stream_name":"stderr","time":205.245026478,"data":"/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":205.245070264,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":205.245074018,"data":"/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":205.245077276,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":206.312431851,"data":"Downloading: \"https://download.pytorch.org/models/vgg16-397923af.pth\" to /root/.cache/torch/hub/checkpoints/vgg16-397923af.pth\n"}
+,{"stream_name":"stderr","time":209.489907417,"data":"\r  0%|          | 0.00/528M [00:00\u003c?, ?B/s]\r  3%|▎         | 14.9M/528M [00:00\u003c00:03, 156MB/s]\r  6%|▌         | 32.1M/528M [00:00\u003c00:03, 170MB/s]\r  9%|▉         | 49.9M/528M [00:00\u003c00:02, 177MB/s]\r 13%|█▎        | 67.2M/528M [00:00\u003c00:02, 179MB/s]\r 16%|█▌        | 84.4M/528M [00:00\u003c00:02, 178MB/s]\r 19%|█▉        | 101M/528M [00:00\u003c00:02, 177MB/s] \r 22%|██▏       | 118M/528M [00:00\u003c00:02, 177MB/s]\r 26%|██▌       | 136M/528M [00:00\u003c00:02, 179MB/s]\r 29%|██▉       | 153M/528M [00:00\u003c00:02, 180MB/s]\r 32%|███▏      | 171M/528M [00:01\u003c00:02, 180MB/s]\r 36%|███▌      | 189M/528M [00:01\u003c00:01, 184MB/s]\r 39%|███▉      | 206M/528M [00:01\u003c00:02, 122MB/s]\r 42%|████▏     | 224M/528M [00:01\u003c00:02, 135MB/s]\r 46%|████▌     | 241M/528M [00:01\u003c00:02, 146MB/s]\r 49%|████▉     | 258M/528M [00:01\u003c00:01, 152MB/s]\r 53%|█████▎    | 277M/528M [00:01\u003c00:01, 167MB/s]\r 56%|█████▋    | 298M/528M [00:01\u003c00:01, 179MB/s]\r 60%|██████    | 317M/528M [00:01\u003c00:01, 185MB/s]\r 64%|██████▍   | 337M/528M [00:02\u003c00:01, 193MB/s]\r 68%|██████▊   | 357M/528M [00:02\u003c00:00, 198MB/s]\r 71%|███████▏  | 376M/528M [00:02\u003c00:00, 197MB/s]\r 75%|███████▌  | 396M/528M [00:02\u003c00:00, 200MB/s]\r 79%|███████▊  | 415M/528M [00:02\u003c00:00, 200MB/s]\r 82%|████████▏ | 435M/528M [00:02\u003c00:00, 198MB/s]\r 86%|████████▌ | 454M/528M [00:02\u003c00:00, 197MB/s]\r 90%|████████▉ | 473M/528M [00:02\u003c00:00, 194MB/s]\r 93%|█████████▎| 493M/528M [00:02\u003c00:00, 200MB/s]\r 97%|█████████▋| 513M/528M [00:02\u003c00:00, 202MB/s]\r100%|██████████| 528M/528M [00:03\u003c00:00, 180MB/s]\n"}
+,{"stream_name":"stdout","time":210.308263012,"data":"[  209.2s] === A1_landmarks\n"}
+,{"stream_name":"stdout","time":212.167181211,"data":"Downloading: \"https://www.adrianbulat.com/downloads/python-fan/s3fd-619a316812.pth\" to /root/.cache/torch/hub/checkpoints/s3fd-619a316812.pth\n"}
+,{"stream_name":"stderr","time":212.91308046,"data":"\r  0%|          | 0.00/85.7M [00:00\u003c?, ?B/s]\r  1%|          | 512k/85.7M [00:00\u003c00:17, 5.09MB/s]\r  9%|▉         | 8.12M/85.7M [00:00\u003c00:01, 47.0MB/s]\r 32%|███▏      | 27.2M/85.7M [00:00\u003c00:00, 115MB/s] \r 47%|████▋     | 40.4M/85.7M [00:00\u003c00:00, 123MB/s]\r 71%|███████   | 60.6M/85.7M [00:00\u003c00:00, 155MB/s]\r 94%|█████████▍| 80.6M/85.7M [00:00\u003c00:00, 173MB/s]\r100%|██████████| 85.7M/85.7M [00:00\u003c00:00, 142MB/s]\n"}
+,{"stream_name":"stderr","time":213.414031582,"data":"Downloading: \"https://www.adrianbulat.com/downloads/python-fan/2DFAN4-11f355bf06.pth.tar\" to /root/.cache/torch/hub/checkpoints/2DFAN4-11f355bf06.pth.tar\n"}
+,{"stream_name":"stderr","time":214.10569762,"data":"\r  0%|          | 0.00/91.2M [00:00\u003c?, ?B/s]\r  1%|          | 1.12M/91.2M [00:00\u003c00:08, 11.7MB/s]\r 21%|██        | 19.2M/91.2M [00:00\u003c00:00, 111MB/s] \r 44%|████▎     | 39.9M/91.2M [00:00\u003c00:00, 157MB/s]\r 66%|██████▌   | 60.1M/91.2M [00:00\u003c00:00, 179MB/s]\r 88%|████████▊ | 80.5M/91.2M [00:00\u003c00:00, 185MB/s]\r100%|██████████| 91.2M/91.2M [00:00\u003c00:00, 169MB/s]\n"}
+,{"stream_name":"stderr","time":218.209874984,"data":"/usr/local/lib/python3.13/dist-packages/face_alignment/api.py:130: UserWarning: Compiling face alignment model (one-time cost). Subsequent runs will be faster.\n"}
+,{"stream_name":"stderr","time":218.209945939,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":251.309930768,"data":"W1215 01:12:08.890000 7 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":336.526276304,"data":"[  335.4s] landmarks {'detected': 100, 'of': 100, 'px_err_vs_authors_mean': 5.66655969619751, 'px_err_eyes_mean': 4.443410873413086}\n"}
+,{"stream_name":"stdout","time":336.526727244,"data":"[  335.4s] === A2_masks\n"}
+,{"stream_name":"stdout","time":336.626934455,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-5c106cde.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-5c106cde.pth\n"}
+,{"stream_name":"stderr","time":336.924003081,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 41%|████▏     | 18.5M/44.7M [00:00\u003c00:00, 194MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 244MB/s]\n"}
+,{"stream_name":"stdout","time":340.798458587,"data":"[  339.7s] masks {'head_iou_vs_authors': 0.9954653151891713, 'eye_iou_vs_authors': 0.9837648138137144, 'frames_missing_an_eye': 0}\n"}
+,{"stream_name":"stdout","time":340.921079733,"data":"[  339.8s] === A3_bfm_fit\n"}
+,{"stream_name":"stdout","time":344.207798857,"data":"[  343.1s] fit stage 0: lm rmse px 5.47\n"}
+,{"stream_name":"stdout","time":353.39648156,"data":"[  352.3s] fit stage 1: lm rmse px 2.52\n"}
+,{"stream_name":"stderr","time":353.396839341,"data":"/kaggle/src/script.py:221: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":353.396875345,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":353.396882272,"data":"  FIT.update(id=idc.detach().cpu().numpy(), exp=exc.detach().cpu().numpy(), S=float(logS.exp()), rot=rot.detach().cpu().numpy(), T=tr.detach().cpu().numpy())\n"}
+,{"stream_name":"stdout","time":353.435588663,"data":"[  352.4s] bfm {'lm_px_err': 2.3431551456451416, 'S_mine': 0.2959485948085785, 'S_authors': 0.29017600417137146, 'id_corr': 0.744083839848193, 'exp_corr': 0.34024330804392305, 'rot_diff_deg_mean': 2.7499818019276283, 'T_diff_mean': [0.0014398301718756557, 0.003041132353246212, 0.0645425021648407]}\n"}
+,{"stream_name":"stdout","time":353.436339548,"data":"[  352.4s] === A4_gaze_labels\n"}
+,{"stream_name":"stdout","time":355.321443436,"data":"[  354.2s] gaze labels {'best_err_deg_vs_authors_pitchyaw_head': 10.969421743057676, 'D': [1.0, -1.0, -1.0], 'est_sy': -1.0, 'mine_vs_authors_deg': 11.568716049194336}\n"}
+,{"stream_name":"stdout","time":355.322079478,"data":"[  354.2s] === A5_write_h5\n"}
+,{"stream_name":"stdout","time":357.125118254,"data":"[  356.0s] wrote 100 frames\n"}
+,{"stream_name":"stderr","time":357.217359553,"data":"/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":357.21743282,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":357.217444904,"data":"/usr/local/lib/python3.13/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":357.217448305,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":358.706196972,"data":"[  357.6s] === B1_inversion\n"}
+,{"stream_name":"stdout","time":367.699460779,"data":"[  366.6s] inv it 0 loss 0.6473 6.73s/it\n"}
+,{"stream_name":"stdout","time":452.834540315,"data":"[  451.7s] inv it 200 loss 0.8319 0.46s/it\n"}
+,{"stream_name":"stdout","time":537.938513322,"data":"[  536.9s] inv it 400 loss 0.6861 0.44s/it\n"}
+,{"stream_name":"stdout","time":623.098192771,"data":"[  622.0s] inv it 600 loss 0.6389 0.44s/it\n"}
+,{"stream_name":"stdout","time":707.783372779,"data":"[  706.7s] inv it 799 loss 0.6429 0.43s/it\n"}
+,{"stream_name":"stdout","time":707.784879079,"data":"[  706.7s] === B2_finetune\n"}
+,{"stream_name":"stdout","time":715.366722326,"data":"[  714.3s] ft it 0 loss 1.4598 4.36s/it mem 12.6GB\n"}
+,{"stream_name":"stdout","time":1083.992065258,"data":"[ 1082.9s] ft it 200 loss 1.0270 1.86s/it mem 12.6GB\n"}
+,{"stream_name":"stdout","time":1450.527588697,"data":"[ 1449.4s] ft it 400 loss 0.8792 1.84s/it mem 12.6GB\n"}
+,{"stream_name":"stdout","time":1818.362885954,"data":"[ 1817.3s] ft it 599 loss 0.8125 1.85s/it mem 12.6GB\n"}
+,{"stream_name":"stdout","time":1818.367447797,"data":"[ 1817.3s] === C_eval\n"}
+,{"stream_name":"stdout","time":2290.642502008,"data":"[ 2289.6s] eval sharp_gt {'mean': 19.11033989331548, 'median': 13.945649977880045, 'max': 56.287212572871624}\n"}
+,{"stream_name":"stdout","time":2290.642541893,"data":"[ 2289.6s] eval lpips_authors_fit {'mean': 0.2916295133531094, 'median': 0.2999638766050339, 'max': 0.31273961067199707}\n"}
+,{"stream_name":"stdout","time":2290.642554807,"data":"[ 2289.6s] eval sharp_authors_fit {'mean': 8.724973607767307, 'median': 8.515668604742245, 'max': 15.451595601333137}\n"}
+,{"stream_name":"stdout","time":2290.642558687,"data":"[ 2289.6s] eval est_vs_real_deg_authors_fit {'mean': 17.610251808166502, 'median': 18.311508178710938, 'max': 25.323274612426758}\n"}
+,{"stream_name":"stdout","time":2290.642974337,"data":"[ 2289.6s] eval lpips_inv {'mean': 0.29798312932252885, 'median': 0.3018089532852173, 'max': 0.32749563455581665}\n"}
+,{"stream_name":"stdout","time":2290.64299376,"data":"[ 2289.6s] eval sharp_inv {'mean': 7.464442439499914, 'median': 6.679710071519336, 'max': 17.13193722262828}\n"}
+,{"stream_name":"stdout","time":2290.642999051,"data":"[ 2289.6s] eval est_vs_real_deg_inv {'mean': 10.818573689460754, 'median': 10.0809006690979, 'max': 16.81663703918457}\n"}
+,{"stream_name":"stdout","time":2290.643004135,"data":"[ 2289.6s] eval lpips_inv_ft {'mean': 0.2877549007534981, 'median': 0.2885597497224808, 'max': 0.3172438442707062}\n"}
+,{"stream_name":"stdout","time":2290.643008723,"data":"[ 2289.6s] eval sharp_inv_ft {'mean': 6.600196625937424, 'median': 5.694586311528079, 'max': 15.94356639578701}\n"}
+,{"stream_name":"stdout","time":2290.643025912,"data":"[ 2289.6s] eval est_vs_real_deg_inv_ft {'mean': 11.528577721118927, 'median': 11.892294883728027, 'max': 21.431949615478516}\n"}
+,{"stream_name":"stdout","time":2290.643030517,"data":"[ 2289.6s] eval cam_err0_inv {'mean': 6.692567747005285, 'median': 6.702414511853559, 'max': 12.544543448195547}\n"}
+,{"stream_name":"stdout","time":2290.643046747,"data":"[ 2289.6s] eval cam_err_inv {'mean': 2.037871229135926, 'median': 1.2241991482272203, 'max': 6.564785308154236}\n"}
+,{"stream_name":"stdout","time":2290.643051062,"data":"[ 2289.6s] eval cam_err0_inv_ft {'mean': 5.071752200488275, 'median': 4.647461641220775, 'max': 10.188654191953946}\n"}
+,{"stream_name":"stdout","time":2290.643055037,"data":"[ 2289.6s] eval cam_err_inv_ft {'mean': 0.7273238045245765, 'median': 0.6278736905753846, 'max': 1.3958788244400717}\n"}
+,{"stream_name":"stdout","time":2290.643058618,"data":"[ 2289.6s] eval n_test 20\n"}
+,{"stream_name":"stdout","time":2290.644819493,"data":"[ 2289.6s] DONE total 2289.6 s\n"}
+,{"stream_name":"stderr","time":2299.11113186,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2299.111164038,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2299.408284146,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2299.408309021,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2300.330220083,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2301.5638148,"data":"[NbConvertApp] Writing 468397 bytes to __results__.html\n"}
+]

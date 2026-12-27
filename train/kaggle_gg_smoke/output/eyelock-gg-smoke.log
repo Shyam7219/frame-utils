@@ -1,0 +1,49 @@
+[{"stream_name":"stdout","time":0.96369051,"data":"[    0.0s] === env\n"}
+,{"stream_name":"stdout","time":1.002219772,"data":"[    0.0s] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv  -\u003e rc=0 in 0s\n"}
+,{"stream_name":"stdout","time":8.754807177,"data":"[    7.8s] $ nvcc --version | tail -2; python -c 'import torch,sys;print(sys.version.split()[0], torch.__version__, torch.version.cuda, torch.cuda.get_de  -\u003e rc=0 in 8s\n"}
+,{"stream_name":"stdout","time":8.754831435,"data":"[    7.8s] Cuda compilation tools, release 13.0, V13.0.88\n"}
+,{"stream_name":"stdout","time":8.754835468,"data":"Build cuda_13.0.r13.0/compiler.36424714_0\n"}
+,{"stream_name":"stdout","time":8.754838993,"data":"3.13.16 2.11.0+cu130 13.0 Tesla T4 (7, 5)\n"}
+,{"stream_name":"stdout","time":8.7548422,"data":"\n"}
+,{"stream_name":"stdout","time":8.755108226,"data":"[    7.8s] === clone+pip\n"}
+,{"stream_name":"stdout","time":10.427759692,"data":"[    9.5s] $ git clone --depth 1 https://github.com/ucwxb/GazeGaussian.git /tmp/gg/GazeGaussian  -\u003e rc=0 in 2s\n"}
+,{"stream_name":"stdout","time":12.43508706,"data":"[   11.5s] $ git clone --depth 1 https://github.com/facebookresearch/pytorch3d.git /tmp/gg/pytorch3d  -\u003e rc=0 in 2s\n"}
+,{"stream_name":"stdout","time":15.260650903,"data":"[   14.3s] $ pip install -q einops plyfile remotezip  -\u003e rc=0 in 3s\n"}
+,{"stream_name":"stdout","time":15.260962992,"data":"[   14.3s] === build_cuda_ext\n"}
+,{"stream_name":"stdout","time":89.703929714,"data":"[   88.7s] $ pip install --no-build-isolation -q ./submodules/diff-gaussian-rasterization  -\u003e rc=0 in 73s\n"}
+,{"stream_name":"stdout","time":154.514574454,"data":"[  153.6s] $ pip install --no-build-isolation -q ./submodules/simple-knn  -\u003e rc=0 in 65s\n"}
+,{"stream_name":"stdout","time":154.514929137,"data":"[  153.6s] === download\n"}
+,{"stream_name":"stdout","time":162.489437447,"data":"[  161.5s] $ wget -q -O /tmp/gg/GazeGaussian/checkpoint/gazegaussian_ckp.pth https://huggingface.co/ucwxb/GazeGaussian/resolve/main/gazegaussian_ckp.pth  -\u003e rc=0 in 8s\n"}
+,{"stream_name":"stdout","time":166.481363728,"data":"[  165.5s] $ ls -la /tmp/gg/GazeGaussian/checkpoint /tmp/gg/data/ETH-XGaze_test  -\u003e rc=0 in 0s\n"}
+,{"stream_name":"stdout","time":166.481388628,"data":"[  165.5s] /tmp/gg/data/ETH-XGaze_test:\n"}
+,{"stream_name":"stdout","time":166.481393645,"data":"total 219736\n"}
+,{"stream_name":"stdout","time":166.48139778,"data":"drwxr-xr-x 2 root root      4096 Dec 14 17:17 .\n"}
+,{"stream_name":"stdout","time":166.481401962,"data":"drwxr-xr-x 3 root root      4096 Dec 14 17:17 ..\n"}
+,{"stream_name":"stdout","time":166.481406167,"data":"-rw-r--r-- 1 root root 225001027 Dec 14 17:17 xgaze_subject0012.h5\n"}
+,{"stream_name":"stdout","time":166.481413527,"data":"\n"}
+,{"stream_name":"stdout","time":166.481417186,"data":"/tmp/gg/GazeGaussian/checkpoint:\n"}
+,{"stream_name":"stdout","time":166.481420026,"data":"total 106112\n"}
+,{"stream_name":"stdout","time":166.481422636,"data":"drwxr-xr-x  2 root root      4096 Dec 14 17:17 .\n"}
+,{"stream_name":"stdout","time":166.481425345,"data":"drwxr-xr-x 15 root root      4096 Dec 14 17:17 ..\n"}
+,{"stream_name":"stdout","time":166.481428109,"data":"-rw-r--r--  1 root root 108649771 Dec 14 17:17 gazegaussian_ckp.pth\n"}
+,{"stream_name":"stdout","time":166.481430964,"data":"\n"}
+,{"stream_name":"stdout","time":174.681133419,"data":"[  173.7s] === load_model\n"}
+,{"stream_name":"stdout","time":175.00312448,"data":"[  174.0s] ckpt keys: ['gazegaussian', 'iden_offset', 'expr_offset', 'delta_EulurAngles', 'delta_Tvecs'] iden_offset (72000, 80)\n"}
+,{"stream_name":"stdout","time":175.163508914,"data":"[  174.2s] params(M): 12.478855 gpu mem GB: 0.124509696\n"}
+,{"stream_name":"stdout","time":175.173527856,"data":"[  174.2s] h5 keys: {'c2w_Rmat': (200, 3, 3), 'c2w_Tvec': (200, 3), 'cam_index': (200, 1), 'face_head_pose': (200, 2), 'face_patch': (200, 512, 512, 3), 'facial_landmarks': (200, 68, 2), 'facial_landmarks_3d': (200, 66, 3), 'frame_index': (200, 1), 'head_mask': (200, 512, 512), 'inmat': (200, 3, 3), 'inv_inmat': (200, 3, 3), 'latent_codes': (200, 251), 'left_eye_mask': (200, 512, 512), 'pitchyaw': (200, 2), 'pitchyaw_3d': (200, 3), 'pitchyaw_head': (200, 2), 'pose': (200, 6), 'right_eye_mask': (200, 512, 512), 'scale': (200, 1), 'vertice': (200, 35709, 3), 'w2c_Rmat': (200, 3, 3), 'w2c_Tvec': (200, 3)}\n"}
+,{"stream_name":"stdout","time":175.212070115,"data":"[  174.2s] === render\n"}
+,{"stream_name":"stdout","time":179.68822193,"data":"[  178.7s] frame 0: pitchyaw_head=[0.072 0.521] head_pose=[ 1.042 -0.087]\n"}
+,{"stream_name":"stdout","time":180.147873053,"data":"[  179.2s] frame 39: pitchyaw_head=[ 0.332 -0.268] head_pose=[ 0.043 -0.251]\n"}
+,{"stream_name":"stdout","time":180.613562643,"data":"[  179.6s] frame 79: pitchyaw_head=[0.338 0.554] head_pose=[-0.704 -0.502]\n"}
+,{"stream_name":"stdout","time":181.07951036,"data":"[  180.1s] frame 119: pitchyaw_head=[0.035 0.607] head_pose=[ 0.771 -0.003]\n"}
+,{"stream_name":"stdout","time":181.546381957,"data":"[  180.6s] frame 159: pitchyaw_head=[0.503 0.152] head_pose=[-0.53   0.439]\n"}
+,{"stream_name":"stdout","time":182.008647081,"data":"[  181.0s] frame 199: pitchyaw_head=[0.456 0.213] head_pose=[-0.465  0.035]\n"}
+,{"stream_name":"stdout","time":183.611424002,"data":"[  182.6s] render stats: {'render_ms_mean': 100.1415794545954, 'render_ms_p90': 101.3340711593628, 'n': 24, 'peak_gpu_mem_gb': 0.554438144}\n"}
+,{"stream_name":"stdout","time":183.612127374,"data":"[  182.6s] DONE total 182.6 s\n"}
+,{"stream_name":"stderr","time":187.97889771,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":187.978925826,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":188.19809829,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":188.198124036,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":188.93568045,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":189.843760217,"data":"[NbConvertApp] Writing 329027 bytes to __results__.html\n"}
+]

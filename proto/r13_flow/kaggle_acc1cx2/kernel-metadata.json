@@ -1,0 +1,19 @@
+{
+ "id": "KUSER1/eyelock-flow-cx2",
+ "title": "eyelock-flow-cx2",
+ "code_file": "train_flow_driver.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KUSER1/eyelock-gazenet",
+  "KUSER1/eyelock-columbia",
+  "KUSER1/eyelock-eott",
+  "KUSER1/eyelock-lppairs",
+  "KUSER1/eyelock-cgpairs"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

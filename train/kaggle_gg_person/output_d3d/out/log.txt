@@ -1,0 +1,52 @@
+[    0.0s] === setup
+[   11.9s] $ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; python -c 'import torch;print(torch.__version__)'  -> rc=0 in 12s
+[   11.9s] Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+2.11.0+cu130
+
+[   13.4s] $ git clone -q --depth 1 https://github.com/ucwxb/GazeGaussian.git /tmp/gg/GazeGaussian  -> rc=0 in 2s
+[   15.4s] $ git clone -q --depth 1 https://github.com/facebookresearch/pytorch3d.git /tmp/gg/pytorch3d  -> rc=0 in 2s
+[   17.6s] $ git clone -q --depth 1 https://github.com/AlessandroRuzzi/GazeNeRF.git /tmp/gg/GazeNeRF  -> rc=0 in 2s
+[   19.0s] $ git clone -q --depth 1 https://github.com/sicxu/Deep3DFaceRecon_pytorch.git /tmp/gg/Deep3DFaceRecon_pytorch  -> rc=0 in 1s
+[   21.9s] $ pip install -q gdown  -> rc=0 in 3s
+[   30.0s] $ cd /tmp/gg && gdown -q --folder https://drive.google.com/drive/folders/1liaIxn9smpudjjqMaWWRpP0mXRW_qRPP -O d3d_ckpt || true  -> rc=0 in 8s
+[   30.1s] $ find /tmp/gg/d3d_ckpt -name '*.pth' | head  -> rc=0 in 0s
+[   30.1s] /tmp/gg/d3d_ckpt/epoch_20.pth
+
+[   32.6s] $ pip install -q einops plyfile remotezip lpips face-alignment  -> rc=0 in 3s
+[  109.7s] $ pip install --no-build-isolation -q ./submodules/diff-gaussian-rasterization  -> rc=0 in 75s
+[  178.4s] $ pip install --no-build-isolation -q ./submodules/simple-knn  -> rc=0 in 69s
+[  178.4s] === download
+[  179.6s] $ wget -q -O /tmp/gg/GazeGaussian/checkpoint/gazegaussian_ckp.pth https://huggingface.co/ucwxb/GazeGaussian/resolve/main/gazegaussian_ckp.pth  -> rc=0 in 1s
+[  186.4s] $ ls -la /tmp/gg/GazeGaussian/configs/config_models /tmp/gg/data/MPIIFaceGaze  -> rc=0 in 0s
+[  186.4s] /tmp/gg/data/MPIIFaceGaze:
+total 82508
+drwxr-xr-x 2 root root     4096 Dec 15 07:13 .
+drwxr-xr-x 3 root root     4096 Dec 15 07:13 ..
+-rw-r--r-- 1 root root 84479710 Dec 15 07:13 mpii_subject0000.h5
+
+/tmp/gg/GazeGaussian/configs/config_models:
+total 349148
+drwxr-xr-x 2 root root      4096 Dec 15 07:13 .
+drwxr-xr-x 5 root root      4096 Dec 15 07:13 ..
+-rw-r--r-- 1 root root 127170280 Dec 15 07:13 BFM09_model_info.mat
+-rw-r--r-- 1 root root 177053061 Dec 15 07:13 epoch_60_512_ckpt.pth.tar
+-rw-r--r-- 1 root root  53289463 Dec 15 07:13 faceparsing_model.pth
+
+[  197.0s] subject p00 frames 100 K f 1600.0 c 256.0 w2c T [0. 0. 4.]
+[  201.8s] === A1_landmarks
+[  386.7s] landmarks {'detected': 100, 'of': 100, 'mean_score': 0.8730369806289673, 'px_err_vs_authors_mean': 1.060822606086731, 'px_err_eyes_mean': 1.0246120691299438}
+[  386.7s] === A2_masks
+[  391.0s] masks {'frames_missing_an_eye': 0, 'head_iou_vs_authors': 0.9954653151891713, 'eye_iou_vs_authors': 0.9837648138137144}
+[  391.1s] === A3_bfm_fit
+[  399.9s] $ python run_codes.py /tmp/gg/d3d_in.npz /tmp/gg/d3d_out.npz /tmp/gg/d3d_ckpt/epoch_20.pth  -> rc=0 in 8s
+[  399.9s] deep3d {'plain': {'id_corr': 0.29815520002973805, 'exp_corr': 0.2263278337639178, 'id_norm': 4.76678991317749, 'exp_norm_mean': 2.7411892414093018}, 'flipavg': {'id_corr': 0.2777533275447304, 'exp_corr': 0.22620784501286853, 'id_norm': 4.7015581130981445, 'exp_norm_mean': 2.698513984680176}, 'authors_norms': {'id': 3.1003975868225098, 'exp_mean': 9.213936805725098}}
+[  401.8s] pose fit stage 0: 152 iters, loss 3.045e-03
+[  402.3s] pose fit stage 1: 120 iters, loss 3.045e-03
+[  402.3s] bfm {'lm_px_err': 3.4734935760498047, 'S_mine': 0.2910015881061554}
+[  402.3s] bfm {'lm_px_err': 3.4734935760498047, 'S_mine': 0.2910015881061554, 'S_authors': 0.29017600417137146, 'id_corr': 0.29815520002973805, 'exp_corr': 0.2263278337639178, 'rot_diff_deg_mean': 0.7967085701857903, 'T_diff_mean': [0.000668782158754766, 0.0005444401758722961, 0.06325841695070267]}
+[  402.3s] === A4_gaze_labels
+[  404.1s] gaze labels {'best_err_deg_vs_authors_pitchyaw_head': 10.969421743057676, 'D': [1.0, -1.0, -1.0], 'est_sy': -1.0, 'mine_vs_authors_deg': 11.109374046325684}
+[  404.1s] === A5_write_h5
+[  405.9s] wrote 100 frames
+[  405.9s] GATE FAIL: id corr 0.29815520002973805 < 0.9 -> no rendering

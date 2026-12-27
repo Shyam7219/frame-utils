@@ -1,0 +1,36 @@
+LP ready on cuda:0 22 s
+session 0: camera frames 76 judge1 [-11.2  -0.4] judge2 [4.7 7.6] judge2 spread 4.9
+session 1: camera frames 151 judge1 [-9.2  1.4] judge2 [ 2.9 12.8] judge2 spread 8.8
+0 / 1598 kept 0 76 s {'i': 19, 'ses': 0, 'luma': 114, 'label_deg': [-20.0, 17.200000762939453], 'j1_after': 0.7, 'j2_before': 6.9, 'j2_after': 8.4, 'offset': [-0.0002, 0.0007], 'keep': False}
+50 / 1598 kept 21 249 s {'i': 69, 'ses': 0, 'luma': 114, 'label_deg': [-22.700000762939453, -7.800000190734863], 'j1_after': 1.5, 'j2_before': 4.3, 'j2_after': 5.1, 'offset': [0.0004, -0.0018], 'keep': False}
+100 / 1598 kept 31 443 s {'i': 119, 'ses': 0, 'luma': 114, 'label_deg': [-5.300000190734863, -11.199999809265137], 'j1_after': 0.9, 'j2_before': 6.3, 'j2_after': 6.5, 'offset': [-0.0046, -0.0008], 'keep': False}
+150 / 1598 kept 54 624 s {'i': 188, 'ses': 0, 'luma': 110, 'label_deg': [-22.899999618530273, -15.699999809265137], 'j1_after': 0.6, 'j2_before': 13.6, 'j2_after': 5.7, 'offset': [-0.0085, 0.0032], 'keep': False}
+200 / 1598 kept 76 798 s {'i': 238, 'ses': 0, 'luma': 108, 'label_deg': [-11.300000190734863, 12.199999809265137], 'j1_after': 0.7, 'j2_before': 11.4, 'j2_after': 11.3, 'offset': [0.0032, -0.003], 'keep': False}
+250 / 1598 kept 83 979 s {'i': 288, 'ses': 0, 'luma': 112, 'label_deg': [-13.399999618530273, -16.799999237060547], 'j1_after': 0.3, 'j2_before': 4.0, 'j2_after': 7.2, 'offset': [-0.0054, -0.0027], 'keep': False}
+300 / 1598 kept 91 1159 s {'i': 357, 'ses': 0, 'luma': 110, 'label_deg': [-19.799999237060547, -9.300000190734863], 'j1_after': 0.4, 'j2_before': 15.5, 'j2_after': 8.6, 'offset': [-0.0019, -0.0061], 'keep': False}
+350 / 1598 kept 110 1343 s {'i': 407, 'ses': 0, 'luma': 111, 'label_deg': [-1.0, 10.800000190734863], 'j1_after': 1.2, 'j2_before': 8.9, 'j2_after': 4.6, 'offset': [0.0026, 0.0014], 'keep': False}
+400 / 1598 kept 135 1544 s {'i': 476, 'ses': 0, 'luma': 110, 'label_deg': [-18.0, 12.100000381469727], 'j1_after': 0.4, 'j2_before': 10.0, 'j2_after': 5.1, 'offset': [0.0001, 0.0038], 'keep': False}
+450 / 1598 kept 150 1725 s {'i': 526, 'ses': 0, 'luma': 108, 'label_deg': [-1.7000000476837158, 5.599999904632568], 'j1_after': 1.5, 'j2_before': 4.5, 'j2_after': 0.8, 'offset': [0.0013, 0.0039], 'keep': True}
+500 / 1598 kept 161 1920 s {'i': 595, 'ses': 1, 'luma': 120, 'label_deg': [-14.5, -19.600000381469727], 'j1_after': 0.4, 'j2_before': 3.5, 'j2_after': 13.9, 'offset': [-0.0047, -0.0032], 'keep': False}
+550 / 1598 kept 165 2112 s {'i': 645, 'ses': 1, 'luma': 118, 'label_deg': [-20.899999618530273, 6.400000095367432], 'j1_after': 1.5, 'j2_before': 16.8, 'j2_after': 5.2, 'offset': [0.0002, -0.0064], 'keep': False}
+600 / 1598 kept 173 2317 s {'i': 695, 'ses': 1, 'luma': 114, 'label_deg': [-7.400000095367432, -6.699999809265137], 'j1_after': 1.4, 'j2_before': 6.4, 'j2_after': 3.6, 'offset': [-0.0012, -0.0], 'keep': True}
+650 / 1598 kept 175 2513 s {'i': 764, 'ses': 1, 'luma': 115, 'label_deg': [-23.5, -15.5], 'j1_after': 1.4, 'j2_before': 3.8, 'j2_after': 0.1, 'offset': [-0.0059, -0.005], 'keep': True}
+700 / 1598 kept 176 2712 s {'i': 814, 'ses': 1, 'luma': 115, 'label_deg': [-5.099999904632568, 15.100000381469727], 'j1_after': 0.4, 'j2_before': 17.4, 'j2_after': 16.1, 'offset': [0.0004, -0.0107], 'keep': False}
+750 / 1598 kept 176 2938 s {'i': 882, 'ses': 1, 'luma': 119, 'label_deg': [-7.5, -11.800000190734863], 'j1_after': 8.4, 'j2_before': 28.6, 'j2_after': 28.6, 'offset': [0.0, 0.0], 'keep': False}
+800 / 1598 kept 180 3152 s {'i': 932, 'ses': 1, 'luma': 114, 'label_deg': [-2.4000000953674316, 0.20000000298023224], 'j1_after': 1.3, 'j2_before': 7.5, 'j2_after': 7.3, 'offset': [0.0001, 0.0011], 'keep': False}
+850 / 1598 kept 191 3375 s {'i': 982, 'ses': 1, 'luma': 112, 'label_deg': [-4.300000190734863, 0.20000000298023224], 'j1_after': 3.8, 'j2_before': 5.0, 'j2_after': 12.2, 'offset': [-0.0095, -0.0158], 'keep': False}
+900 / 1598 kept 206 3573 s {'i': 1051, 'ses': 1, 'luma': 114, 'label_deg': [-7.800000190734863, -5.0], 'j1_after': 0.4, 'j2_before': 5.5, 'j2_after': 2.9, 'offset': [0.0027, 0.0009], 'keep': True}
+950 / 1598 kept 214 3794 s {'i': 1101, 'ses': 1, 'luma': 115, 'label_deg': [-21.600000381469727, 1.399999976158142], 'j1_after': 0.9, 'j2_before': 11.5, 'j2_after': 11.0, 'offset': [0.0014, 0.0053], 'keep': False}
+1000 / 1598 kept 223 4020 s {'i': 1151, 'ses': 1, 'luma': 114, 'label_deg': [-20.299999237060547, 12.100000381469727], 'j1_after': 0.2, 'j2_before': 12.4, 'j2_after': 2.7, 'offset': [0.0038, -0.0046], 'keep': True}
+1050 / 1598 kept 231 4234 s {'i': 1220, 'ses': 1, 'luma': 114, 'label_deg': [-22.5, -10.100000381469727], 'j1_after': 0.2, 'j2_before': 18.7, 'j2_after': 8.9, 'offset': [-0.0005, -0.0088], 'keep': False}
+1100 / 1598 kept 239 4432 s {'i': 1270, 'ses': 1, 'luma': 131, 'label_deg': [-15.199999809265137, 25.0], 'j1_after': 0.4, 'j2_before': 16.9, 'j2_after': 15.2, 'offset': [0.0099, 0.0011], 'keep': False}
+1150 / 1598 kept 245 4673 s {'i': 1339, 'ses': 1, 'luma': 115, 'label_deg': [-16.200000762939453, -10.699999809265137], 'j1_after': 1.1, 'j2_before': 9.1, 'j2_after': 5.4, 'offset': [-0.0038, -0.0065], 'keep': False}
+1200 / 1598 kept 254 4883 s {'i': 1389, 'ses': 1, 'luma': 115, 'label_deg': [-0.8999999761581421, 17.299999237060547], 'j1_after': 0.9, 'j2_before': 21.2, 'j2_after': 10.6, 'offset': [-0.0035, -0.0121], 'keep': False}
+1250 / 1598 kept 262 5089 s {'i': 1439, 'ses': 1, 'luma': 112, 'label_deg': [-5.400000095367432, 17.5], 'j1_after': 0.6, 'j2_before': 15.9, 'j2_after': 3.2, 'offset': [-0.002, -0.0089], 'keep': True}
+1300 / 1598 kept 277 5298 s {'i': 1508, 'ses': 1, 'luma': 114, 'label_deg': [-18.100000381469727, -9.100000381469727], 'j1_after': 5.6, 'j2_before': 13.4, 'j2_after': 2.7, 'offset': [0.0065, -0.0035], 'keep': False}
+1350 / 1598 kept 286 5503 s {'i': 1558, 'ses': 1, 'luma': 116, 'label_deg': [-17.899999618530273, -4.300000190734863], 'j1_after': 1.1, 'j2_before': 18.6, 'j2_after': 5.1, 'offset': [0.0019, -0.0053], 'keep': False}
+1400 / 1598 kept 289 5730 s {'i': 1627, 'ses': 1, 'luma': 106, 'label_deg': [-7.5, -14.100000381469727], 'j1_after': 9.6, 'j2_before': 31.0, 'j2_after': 31.0, 'offset': [-0.045, -0.0131], 'keep': False}
+1450 / 1598 kept 289 5997 s {'i': 1677, 'ses': 1, 'luma': 117, 'label_deg': [-7.300000190734863, 16.899999618530273], 'j1_after': 0.8, 'j2_before': 18.4, 'j2_after': 13.0, 'offset': [-0.0073, -0.0123], 'keep': False}
+1500 / 1598 kept 293 6215 s {'i': 1727, 'ses': 1, 'luma': 116, 'label_deg': [-2.4000000953674316, -13.199999809265137], 'j1_after': 1.0, 'j2_before': 24.6, 'j2_after': 25.6, 'offset': [-0.0125, -0.0168], 'keep': False}
+1550 / 1598 kept 293 6472 s {'i': 1777, 'ses': 1, 'luma': 116, 'label_deg': [-6.300000190734863, 10.800000190734863], 'j1_after': 7.9, 'j2_before': 11.3, 'j2_after': 11.3, 'offset': [0.0, 0.0], 'keep': False}
+SUMMARY {'frames': 1598, 'kept': 294, 'j2_before_all': 10.1, 'j2_after_all': 7.8, 'j2_before_kept': 6.2, 'j2_after_kept': 2.6, 'minutes': 111.6}

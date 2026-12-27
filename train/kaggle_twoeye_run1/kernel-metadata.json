@@ -1,0 +1,1 @@
+{"id": "shyampatil7219/eyelock-twoeye-train", "title": "eyelock-twoeye-train", "code_file": "train_twoeye.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "dataset_sources": ["shyampatil7219/eyelock-mydots"], "competition_sources": [], "kernel_sources": []}

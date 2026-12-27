@@ -1,0 +1,67 @@
+{
+ "timing": {
+  "setup": 178.4,
+  "download": 8.0,
+  "A1_landmarks": 184.9,
+  "A2_masks": 4.3,
+  "A3_bfm_fit": 11.2,
+  "A4_gaze_labels": 1.8,
+  "A5_write_h5": 1.8
+ },
+ "results": {
+  "landmarks": {
+   "detected": 100,
+   "of": 100,
+   "mean_score": 0.8730369806289673,
+   "px_err_vs_authors_mean": 1.060822606086731,
+   "px_err_eyes_mean": 1.0246120691299438
+  },
+  "masks": {
+   "frames_missing_an_eye": 0,
+   "head_iou_vs_authors": 0.9954653151891713,
+   "eye_iou_vs_authors": 0.9837648138137144
+  },
+  "d3d": {
+   "plain": {
+    "id_corr": 0.29815520002973805,
+    "exp_corr": 0.2263278337639178,
+    "id_norm": 4.76678991317749,
+    "exp_norm_mean": 2.7411892414093018
+   },
+   "flipavg": {
+    "id_corr": 0.2777533275447304,
+    "exp_corr": 0.22620784501286853,
+    "id_norm": 4.7015581130981445,
+    "exp_norm_mean": 2.698513984680176
+   },
+   "authors_norms": {
+    "id": 3.1003975868225098,
+    "exp_mean": 9.213936805725098
+   },
+   "used": "plain"
+  },
+  "bfm_fit": {
+   "lm_px_err": 3.4734935760498047,
+   "S_mine": 0.2910015881061554,
+   "S_authors": 0.29017600417137146,
+   "id_corr": 0.29815520002973805,
+   "exp_corr": 0.2263278337639178,
+   "rot_diff_deg_mean": 0.7967085701857903,
+   "T_diff_mean": [
+    0.000668782158754766,
+    0.0005444401758722961,
+    0.06325841695070267
+   ]
+  },
+  "gaze_labels": {
+   "best_err_deg_vs_authors_pitchyaw_head": 10.969421743057676,
+   "D": [
+    1.0,
+    -1.0,
+    -1.0
+   ],
+   "est_sy": -1.0,
+   "mine_vs_authors_deg": 11.109374046325684
+  }
+ }
+}

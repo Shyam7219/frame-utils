@@ -1,0 +1,8 @@
+#!/bin/zsh
+# Mac = engine only. The Windows PC sends its OWN camera here and gets corrected video back.
+D="$HOME/Projects/job-search-toolkit/eyelock"; PY="${EYELOCK_FILE:-$D/live/eyelock.py}"
+pgrep -qf "eyelock.py" && { echo "EyeLock already running - run eyes-off first"; exit 0; }
+nohup "$D/.venv/bin/python" "$PY" serve --port 8766 >"$D/logs/serve.log" 2>&1 &!
+for i in {1..20}; do sleep 1; grep -q "engine ready" "$D/logs/serve.log" && break; done
+IP=$(ipconfig getifaddr en0 || ipconfig getifaddr en5)
+if grep -q "engine ready" "$D/logs/serve.log"; then echo "EyeLock engine ON for Windows.  On Windows run:  python eyelock_client.py --mac $IP"; else echo "failed:"; tail -5 "$D/logs/serve.log"; fi

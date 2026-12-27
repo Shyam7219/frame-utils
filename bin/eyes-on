@@ -1,0 +1,9 @@
+#!/bin/zsh
+# Start headless eye-contact correction (no window / Dock / menu-bar icon). Usage: eyes-on [strength 0-1]
+D="$HOME/Projects/job-search-toolkit/eyelock"; PY="${EYELOCK_FILE:-$D/live/eyelock.py}"
+pgrep -qf "eyelock.py run" && { echo "already on"; exit 0; }
+pkill -f "Application Support/eyes/mirada run" 2>/dev/null
+S=${1:-1.0}
+nohup "$D/.venv/bin/python" "$PY" run --strength "$S" >"$D/logs/run.log" 2>&1 &!
+for i in {1..20}; do sleep 1; grep -q "publishing" "$D/logs/run.log" && break; pgrep -qf "eyelock.py run" || break; done
+if grep -q "publishing" "$D/logs/run.log"; then echo "eyes ON (strength $S) -> in Meet pick 'OBS Virtual Camera'"; else echo "failed:"; tail -5 "$D/logs/run.log"; fi

@@ -1,0 +1,39 @@
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796462763.523105  757488 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462763.523418  757488 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796462763.527793  757671 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462763.535869  757671 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+2026-12-05 14:56:03.819 python[76423:757488] 2026-12-05 14:56:03.819692 [W:onnxruntime:, model.mm:594 LoadModel] iOS 17.4+/macOS 14.4+ or later is required to ConfigureOptimizationHints
+[rec1] strength 1.0: score vs LG v1 = 1.432 worse-on=['lock', 'vib_iris', 'ghost', 'sharp_err']  lock=0.840 vib_iris=1.216 vib_px=0.780 ghost=11.243 sharp_err=1.119 colour=6.287 size_err=0.138 pulse=1.214 ms=29.889
+I0000 00:00:1796462830.766148  757488 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462830.766476  757488 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462830.772105  758840 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462830.781677  758844 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+2026-12-05 14:57:11.091 python[76423:757488] 2026-12-05 14:57:11.069276 [W:onnxruntime:, model.mm:594 LoadModel] iOS 17.4+/macOS 14.4+ or later is required to ConfigureOptimizationHints
+[rec3] strength 1.0: score vs LG v1 = 1.336 worse-on=['lock', 'vib_iris', 'sharp_err', 'colour', 'pulse']  lock=0.935 vib_iris=1.044 vib_px=0.891 ghost=54.944 sharp_err=0.376 colour=14.689 size_err=0.173 pulse=0.913 ms=29.761
+I0000 00:00:1796462898.234704  757488 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462898.235051  757488 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462898.240859  760701 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462898.251535  760707 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+2026-12-05 14:58:18.553 python[76423:757488] 2026-12-05 14:58:18.540647 [W:onnxruntime:, model.mm:594 LoadModel] iOS 17.4+/macOS 14.4+ or later is required to ConfigureOptimizationHints
+[recwin] strength 1.0: score vs LG v1 = 1.347 worse-on=['lock', 'vib_iris', 'ghost', 'pulse']  lock=1.168 vib_iris=1.223 vib_px=0.986 ghost=11.611 sharp_err=0.533 colour=8.096 size_err=0.130 pulse=0.829 ms=29.561
+I0000 00:00:1796462931.512010  757488 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462931.512484  757488 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462931.523054  761222 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462931.536723  761222 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+2026-12-05 14:58:51.844 python[76423:757488] 2026-12-05 14:58:51.833862 [W:onnxruntime:, model.mm:594 LoadModel] iOS 17.4+/macOS 14.4+ or later is required to ConfigureOptimizationHints
+[rec1] strength 1.4: score vs LG v1 = 1.356 worse-on=['lock', 'vib_iris', 'vib_px', 'ghost', 'sharp_err']  lock=0.784 vib_iris=1.204 vib_px=0.786 ghost=13.664 sharp_err=1.078 colour=6.791 size_err=0.116 pulse=1.177 ms=29.994
+I0000 00:00:1796462998.889146  757488 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462998.889389  757488 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462998.894285  762455 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462998.903367  762453 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+2026-12-05 14:59:59.199 python[76423:757488] 2026-12-05 14:59:59.187602 [W:onnxruntime:, model.mm:594 LoadModel] iOS 17.4+/macOS 14.4+ or later is required to ConfigureOptimizationHints
+[rec3] strength 1.4: score vs LG v1 = 1.285 worse-on=['lock', 'vib_iris', 'sharp_err', 'colour', 'size_err', 'pulse']  lock=0.826 vib_iris=1.025 vib_px=0.891 ghost=66.994 sharp_err=0.288 colour=16.615 size_err=0.209 pulse=1.005 ms=29.152
+I0000 00:00:1796463065.068666  757488 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796463065.068915  757488 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796463065.074746  763391 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796463065.085116  763389 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+2026-12-05 15:01:05.383 python[76423:757488] 2026-12-05 15:01:05.370013 [W:onnxruntime:, model.mm:594 LoadModel] iOS 17.4+/macOS 14.4+ or later is required to ConfigureOptimizationHints
+[recwin] strength 1.4: score vs LG v1 = 1.384 worse-on=['lock', 'vib_iris', 'vib_px', 'size_err', 'pulse']  lock=1.332 vib_iris=1.226 vib_px=1.022 ghost=17.001 sharp_err=0.446 colour=8.761 size_err=0.199 pulse=0.783 ms=31.540

@@ -1,0 +1,106 @@
+{
+ "ref_camera_look_deg": {
+  "j1": [
+   NaN,
+   NaN
+  ],
+  "j2": [
+   NaN,
+   NaN
+  ]
+ },
+ "blink_frames": 39,
+ "input": {
+  "all": {
+   "shake_mp_step_px": 0.395,
+   "shake_mp_hp_px": 0.738,
+   "shake_dark_step_px": 0.753,
+   "shake_dark_hp_px": 1.486,
+   "gaze_err_j1_deg": NaN,
+   "gaze_err_j2_deg": NaN,
+   "sharp_lapvar_pct": 100.0,
+   "contrast_std_pct": 100.0,
+   "iris_dark_p20_pct": 100.0,
+   "eye_mean_pct": 100.0
+  },
+  "ALL": {
+   "shake_mp_step_px": 0.395,
+   "shake_mp_hp_px": 0.738,
+   "shake_dark_step_px": 0.753,
+   "shake_dark_hp_px": 1.486,
+   "gaze_err_j1_deg": NaN,
+   "gaze_err_j2_deg": NaN,
+   "sharp_lapvar_pct": 100.0,
+   "contrast_std_pct": 100.0,
+   "iris_dark_p20_pct": 100.0,
+   "eye_mean_pct": 100.0
+  },
+  "blink_strip_diff_grey": 0.0
+ },
+ "old": {
+  "latency_ms": {
+   "mean": 877.1,
+   "p95": 1696.1,
+   "note": "parallel run; see speed test"
+  },
+  "corrected_pct": 61.0,
+  "all": {
+   "shake_mp_step_px": 0.551,
+   "shake_mp_hp_px": 0.898,
+   "shake_dark_step_px": 0.574,
+   "shake_dark_hp_px": 1.208,
+   "gaze_err_j1_deg": NaN,
+   "gaze_err_j2_deg": NaN,
+   "sharp_lapvar_pct": 129.2,
+   "contrast_std_pct": 100.0,
+   "iris_dark_p20_pct": 100.0,
+   "eye_mean_pct": 100.0
+  },
+  "ALL": {
+   "shake_mp_step_px": 0.551,
+   "shake_mp_hp_px": 0.898,
+   "shake_dark_step_px": 0.574,
+   "shake_dark_hp_px": 1.208,
+   "gaze_err_j1_deg": NaN,
+   "gaze_err_j2_deg": NaN,
+   "sharp_lapvar_pct": 129.2,
+   "contrast_std_pct": 100.0,
+   "iris_dark_p20_pct": 100.0,
+   "eye_mean_pct": 100.0
+  },
+  "blink_strip_diff_grey": 0.04
+ },
+ "new": {
+  "latency_ms": {
+   "mean": 869.4,
+   "p95": 1540.1,
+   "note": "parallel run; see speed test"
+  },
+  "corrected_pct": 67.0,
+  "all": {
+   "shake_mp_step_px": 0.536,
+   "shake_mp_hp_px": 0.932,
+   "shake_dark_step_px": 0.704,
+   "shake_dark_hp_px": 1.504,
+   "gaze_err_j1_deg": NaN,
+   "gaze_err_j2_deg": NaN,
+   "sharp_lapvar_pct": 100.0,
+   "contrast_std_pct": 100.0,
+   "iris_dark_p20_pct": 97.6,
+   "eye_mean_pct": 98.3
+  },
+  "ALL": {
+   "shake_mp_step_px": 0.536,
+   "shake_mp_hp_px": 0.932,
+   "shake_dark_step_px": 0.704,
+   "shake_dark_hp_px": 1.504,
+   "gaze_err_j1_deg": NaN,
+   "gaze_err_j2_deg": NaN,
+   "sharp_lapvar_pct": 100.0,
+   "contrast_std_pct": 100.0,
+   "iris_dark_p20_pct": 97.6,
+   "eye_mean_pct": 98.3
+  },
+  "blink_strip_diff_grey": 0.01
+ }
+}

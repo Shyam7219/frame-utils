@@ -1,0 +1,39 @@
+name: kaggle-watch
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 min (fits the free Actions minutes)
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: kaggle-watch, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: brain-state }
+      - run: pip install -q kaggle
+      - name: check kaggle
+        env:
+          KAGGLE_1_KEY: ${{ secrets.KAGGLE_1_KEY }}
+          KAGGLE_1_USER: ${{ secrets.KAGGLE_1_USER }}
+          KAGGLE_2_KEY: ${{ secrets.KAGGLE_2_KEY }}
+          KAGGLE_2_USER: ${{ secrets.KAGGLE_2_USER }}
+          KAGGLE_3_KEY: ${{ secrets.KAGGLE_3_KEY }}
+          KAGGLE_3_USER: ${{ secrets.KAGGLE_3_USER }}
+          KAGGLE_4_KEY: ${{ secrets.KAGGLE_4_KEY }}
+          KAGGLE_4_USER: ${{ secrets.KAGGLE_4_USER }}
+        run: python cloud/watch.py
+      - name: commit if changed
+        run: |
+          git config user.name kaggle-watch; git config user.email actions@users.noreply.github.com
+          git add cloud/last_status.json cloud/WAKE 2>/dev/null || true
+          git diff --cached --quiet || (git commit -qm "watch: kaggle status change" && (git push -q origin HEAD:brain-state || (git pull -q --rebase origin brain-state && git push -q origin HEAD:brain-state)))
+      - name: chain while kernels active (GitHub cron is delayed 3-5 h)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if grep -qE '"(QUEUED|RUNNING)"' cloud/last_status.json; then
+            sleep 1200; gh workflow run kaggle-watch.yml -R "$GITHUB_REPOSITORY" --ref main
+          fi

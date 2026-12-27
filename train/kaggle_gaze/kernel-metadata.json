@@ -1,0 +1,1 @@
+{"id": "KUSER4/eyelock-gaze-train", "title": "eyelock-gaze-train", "code_file": "train_gaze.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "dataset_sources": ["KUSER4/eyelock-mydots"], "competition_sources": [], "kernel_sources": []}

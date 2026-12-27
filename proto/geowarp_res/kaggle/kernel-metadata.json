@@ -1,0 +1,3 @@
+{"id": "KUSER1/eyelock-geowarp-res", "title": "eyelock-geowarp-res", "code_file": "geowarp_res_train.py", "language": "python",
+ "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": false,
+ "dataset_sources": ["KUSER1/eyelock-geowarp-res"], "competition_sources": [], "kernel_sources": []}
