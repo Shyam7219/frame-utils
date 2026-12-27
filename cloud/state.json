@@ -18,7 +18,7 @@
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-27 16:43 UTC manual: new strategy in next_actions 0-2 (root-cause blur: roundtrip diagnostic, then full-res single remap). Do these first.",
+ "handled_wake": "2026-12-27 16:47 UTC 1/eyelock-flow-v5a: None -> QUEUED; 3/eyelock-flow-v5b: None -> QUEUED; 4/eyelock-flow-v5c: None -> QUEUED",
  "phase": "v5 LAUNCHED (v3-A base, W_SPEC 0 vs 1, seeds 2/3/4 on accs 1/3/4, 3h). Actions restored.",
  "next_actions": [
   "0. PRIORITY (strategy 27 Dec, Mac session): ROOT-CAUSE before more tuning. Cue data: sharp_core_vs_skin AUC .39-.45 (edited eye BLURRIER than own skin) on every flow version; Shyam-source (sharp webcam) meet ~1.0. Hypothesis: double resampling (frame->256x64 patch->flow warp->patch->frame, all INTER_LINEAR) loses detail when eye in frame is bigger than the patch.",
