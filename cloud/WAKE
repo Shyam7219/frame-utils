@@ -11,8 +11,5 @@
 2026-12-27 16:32 UTC 2/eyelock-detect: QUEUED -> COMPLETE
 2026-12-27 16:36 UTC manual: Actions back (repo public as frame-utils). Do next_actions: revised v5 (v3-A base, W_SPEC 0 vs 1) on free accts 1/3/4 with 9-role gate + smoke, and score v3 B + C/D on full detector (acc2).
 2026-12-27 16:43 UTC manual: new strategy in next_actions 0-2 (root-cause blur: roundtrip diagnostic, then full-res single remap). Do these first.
-<<<<<<< HEAD
 2026-12-27 16:47 UTC 1/eyelock-flow-v5a: None -> QUEUED; 3/eyelock-flow-v5b: None -> QUEUED; 4/eyelock-flow-v5c: None -> QUEUED
-=======
 2026-12-27 16:47 UTC manual: review of roundtrip conclusion -> do next_actions A-D (full-res remap + native-res detector) on acc2 while v5 trains.
->>>>>>> 796109a (state: correct roundtrip conclusion; full-res remap + native-res detector; wake)
