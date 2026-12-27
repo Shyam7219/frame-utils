@@ -1,0 +1,55 @@
+Downloading flow_seed5_best.pt to /tmp/o/cfg0
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.28MB/s]100%|██████████| 587k/587k [00:00<00:00, 2.27MB/s]
+
+Output file downloaded to /tmp/o/cfg0/flow_seed5_best.pt
+Downloading flow_seed5_it200.pt to /tmp/o/cfg0
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 1.97MB/s]100%|██████████| 588k/588k [00:00<00:00, 1.97MB/s]
+
+Output file downloaded to /tmp/o/cfg0/flow_seed5_it200.pt
+Downloading flow_seed5_it400.pt to /tmp/o/cfg0
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 1.97MB/s]100%|██████████| 588k/588k [00:00<00:00, 1.97MB/s]
+
+Output file downloaded to /tmp/o/cfg0/flow_seed5_it400.pt
+Downloading flow_seed5_it600.pt to /tmp/o/cfg0
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 2.17MB/s]100%|██████████| 588k/588k [00:00<00:00, 2.17MB/s]
+
+Output file downloaded to /tmp/o/cfg0/flow_seed5_it600.pt
+Downloading flow_seed5_last.pt to /tmp/o/cfg0
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.13MB/s]100%|██████████| 587k/587k [00:00<00:00, 2.13MB/s]
+
+Output file downloaded to /tmp/o/cfg0/flow_seed5_last.pt
+Downloading flow_seed5_log.json to /tmp/o/cfg0
+  0%|          | 0.00/8.91k [00:00<?, ?B/s]100%|██████████| 8.91k/8.91k [00:00<00:00, 50.0MB/s]
+
+Output file downloaded to /tmp/o/cfg0/flow_seed5_log.json
+Downloading flow_seed5_best.pt to /tmp/o/cfg1
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.02MB/s]100%|██████████| 587k/587k [00:00<00:00, 2.02MB/s]
+
+Output file downloaded to /tmp/o/cfg1/flow_seed5_best.pt
+Downloading flow_seed5_it200.pt to /tmp/o/cfg1
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 30.7MB/s]
+
+Output file downloaded to /tmp/o/cfg1/flow_seed5_it200.pt
+Downloading flow_seed5_it400.pt to /tmp/o/cfg1
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 2.43MB/s]100%|██████████| 588k/588k [00:00<00:00, 2.43MB/s]
+
+Output file downloaded to /tmp/o/cfg1/flow_seed5_it400.pt
+Downloading flow_seed5_it600.pt to /tmp/o/cfg1
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 2.20MB/s]100%|██████████| 588k/588k [00:00<00:00, 2.20MB/s]
+
+Output file downloaded to /tmp/o/cfg1/flow_seed5_it600.pt
+Downloading flow_seed5_last.pt to /tmp/o/cfg1
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.15MB/s]100%|██████████| 587k/587k [00:00<00:00, 2.14MB/s]
+
+Output file downloaded to /tmp/o/cfg1/flow_seed5_last.pt
+Downloading flow_seed5_log.json to /tmp/o/cfg1
+  0%|          | 0.00/9.20k [00:00<?, ?B/s]100%|██████████| 9.20k/9.20k [00:00<00:00, 50.6MB/s]
+
+Output file downloaded to /tmp/o/cfg1/flow_seed5_log.json
+Kernel log downloaded to /tmp/o/eyelock-flow-v5smoke.log 
+total 52
+drwxr-xr-x  4 runner runner  4096 Dec 27 12:52 .
+drwxrwxrwt 13 root   root    4096 Dec 27 12:52 ..
+drwxr-xr-x  2 runner runner  4096 Dec 27 12:52 cfg0
+drwxr-xr-x  2 runner runner  4096 Dec 27 12:52 cfg1
+-rw-r--r--  1 runner runner 35616 Dec 27 12:52 eyelock-flow-v5smoke.log

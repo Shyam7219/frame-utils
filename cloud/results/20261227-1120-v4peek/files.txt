@@ -1,0 +1,199 @@
+== KUSER1/eyelock-flow-v4a
+cfg1/flow_seed3_it3500.pt 601907
+cfg1/flow_seed3_it5500.pt 601907
+cfg1/flow_seed3_it5000.pt 601907
+cfg1/flow_seed3_best.pt 601529
+cfg1/flow_seed3_it2500.pt 601907
+cfg1/flow_seed3_it6000.pt 601907
+cfg1/flow_seed3_it4500.pt 601907
+cfg1/flow_seed3_it2000.pt 601907
+cfg1/flow_seed3_it11000.pt 602096
+cfg1/flow_seed3_it9000.pt 601907
+cfg1/flow_seed3_it1000.pt 601907
+cfg1/flow_seed3_last.pt 601529
+cfg1/flow_seed3_it8500.pt 601907
+cfg1/flow_seed3_it1500.pt 601907
+cfg1/flow_seed3_it10000.pt 602096
+cfg1/flow_seed3_it500.pt 601718
+cfg1/flow_seed3_it6500.pt 601907
+cfg1/flow_seed3_it7500.pt 601907
+cfg1/flow_seed3_it3000.pt 601907
+cfg1/flow_seed3_it7000.pt 601907
+cfg1/flow_seed3_it10500.pt 602096
+cfg1/flow_seed3_it8000.pt 601907
+cfg1/flow_seed3_it4000.pt 601907
+cfg1/flow_seed3_it11500.pt 602096
+cfg1/flow_seed3_it9500.pt 601907
+cfg1/flow_seed3_log.json 91616
+cfg0/flow_seed3_it3500.pt 601907
+cfg0/flow_seed3_it5500.pt 601907
+cfg0/flow_seed3_it5000.pt 601907
+cfg0/flow_seed3_best.pt 601529
+cfg0/flow_seed3_it2500.pt 601907
+cfg0/flow_seed3_it6000.pt 601907
+cfg0/flow_seed3_it4500.pt 601907
+cfg0/flow_seed3_it2000.pt 601907
+cfg0/flow_seed3_it11000.pt 602096
+cfg0/flow_seed3_it9000.pt 601907
+cfg0/flow_seed3_it1000.pt 601907
+cfg0/flow_seed3_last.pt 601529
+cfg0/flow_seed3_it8500.pt 601907
+cfg0/flow_seed3_it1500.pt 601907
+cfg0/flow_seed3_it10000.pt 602096
+cfg0/flow_seed3_it500.pt 601718
+cfg0/flow_seed3_it6500.pt 601907
+cfg0/flow_seed3_it7500.pt 601907
+cfg0/flow_seed3_it3000.pt 601907
+cfg0/flow_seed3_it7000.pt 601907
+cfg0/flow_seed3_it10500.pt 602096
+cfg0/flow_seed3_it8000.pt 601907
+cfg0/flow_seed3_it4000.pt 601907
+cfg0/flow_seed3_it11500.pt 602096
+cfg0/flow_seed3_it9500.pt 601907
+cfg0/flow_seed3_log.json 91591
+eyelock-flow-v4a.log 210334
+0.2122 np_mask 0.0041 np_move_err_deg 2.5680 np_open_abs_pct 0.9987 np_open_pct 0.2211 np_res 0.0019 np_tv 0.0098 open_abs_pct 0.9717 open_pct 0.2147 probe_auc_meet 0.7025 probe_auc_raw 0.7667 res 0.0018 score 11.8750 tv 0.0102\n"}
+,{"stream_name":"stdout","time":11740.858254461,"data":"done 11790 best 11.528351113589329\n"}
+,{"stream_name":"stdout","time":11741.004484164,"data":"done 11541 best 11.517698689543108\n"}
+,{"stream_name":"stdout","time":11742.062744789,"data":"[driver cfg0] chunk 4 exit 0\n"}
+,{"stream_name":"stdout","time":11742.208513616,"data":"[driver cfg1] chunk 4 exit 0\n"}
+,{"stream_name":"stdout","time":11742.208701557,"data":"[driver] finished\n"}
+,{"stream_name":"stderr","time":11744.587527103,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11744.587556556,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11744.901933113,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11744.901957999,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11745.801493466,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11746.923752563,"data":"[NbConvertApp] Writing 473429 bytes to __results__.html\n"}
+]== KUSER3/eyelock-flow-v4b
+eyelock-flow-v4b.log 210256
+cfg1/flow_seed3_it3500.pt 601907
+cfg1/flow_seed3_it5500.pt 601907
+cfg1/flow_seed3_it5000.pt 601907
+cfg1/flow_seed3_best.pt 601529
+cfg1/flow_seed3_it2500.pt 601907
+cfg1/flow_seed3_it6000.pt 601907
+cfg1/flow_seed3_it4500.pt 601907
+cfg1/flow_seed3_it2000.pt 601907
+cfg1/flow_seed3_it11000.pt 602096
+cfg1/flow_seed3_it9000.pt 601907
+cfg1/flow_seed3_it1000.pt 601907
+cfg1/flow_seed3_last.pt 601529
+cfg1/flow_seed3_it8500.pt 601907
+cfg1/flow_seed3_it1500.pt 601907
+cfg1/flow_seed3_it10000.pt 602096
+cfg1/flow_seed3_it500.pt 601718
+cfg1/flow_seed3_it6500.pt 601907
+cfg1/flow_seed3_it7500.pt 601907
+cfg1/flow_seed3_it3000.pt 601907
+cfg1/flow_seed3_it7000.pt 601907
+cfg1/flow_seed3_it10500.pt 602096
+cfg1/flow_seed3_it8000.pt 601907
+cfg1/flow_seed3_it4000.pt 601907
+cfg1/flow_seed3_it11500.pt 602096
+cfg1/flow_seed3_it9500.pt 601907
+cfg1/flow_seed3_log.json 91672
+cfg0/flow_seed3_it3500.pt 601907
+cfg0/flow_seed3_it5500.pt 601907
+cfg0/flow_seed3_it5000.pt 601907
+cfg0/flow_seed3_best.pt 601529
+cfg0/flow_seed3_it2500.pt 601907
+cfg0/flow_seed3_it6000.pt 601907
+cfg0/flow_seed3_it4500.pt 601907
+cfg0/flow_seed3_it2000.pt 601907
+cfg0/flow_seed3_it11000.pt 602096
+cfg0/flow_seed3_it9000.pt 601907
+cfg0/flow_seed3_it1000.pt 601907
+cfg0/flow_seed3_last.pt 601529
+cfg0/flow_seed3_it8500.pt 601907
+cfg0/flow_seed3_it1500.pt 601907
+cfg0/flow_seed3_it10000.pt 602096
+cfg0/flow_seed3_it500.pt 601718
+cfg0/flow_seed3_it6500.pt 601907
+cfg0/flow_seed3_it7500.pt 601907
+cfg0/flow_seed3_it3000.pt 601907
+cfg0/flow_seed3_it7000.pt 601907
+cfg0/flow_seed3_it10500.pt 602096
+cfg0/flow_seed3_it8000.pt 601907
+cfg0/flow_seed3_it4000.pt 601907
+cfg0/flow_seed3_it11500.pt 602096
+cfg0/flow_seed3_it9500.pt 601907
+cfg0/flow_seed3_log.json 91628
+x_deg 2.3187 open_pct -0.2126 open_abs_pct 1.8342 lid_pct -0.1604 gaze_deg 1.3787 follow 0.5713 move_err_deg 2.8556 cyc 0.0605 cam_deg 1.4293 cam_lid_pct -0.0778 g_adv 1.3546 d_loss 1.3360 d_real 0.5400 d_fake 0.2848 wadv 0.1000\n"}
+,{"stream_name":"stdout","time":11828.726362319,"data":"done 11611 best 11.844386866341122\n"}
+,{"stream_name":"stdout","time":11829.399222658,"data":"done 11544 best 11.753909342388138\n"}
+,{"stream_name":"stdout","time":11830.011305468,"data":"[driver cfg1] chunk 4 exit 0\n"}
+,{"stream_name":"stdout","time":11830.632255449,"data":"[driver cfg0] chunk 4 exit 0\n"}
+,{"stream_name":"stdout","time":11830.632488735,"data":"[driver] finished\n"}
+,{"stream_name":"stderr","time":11833.088979968,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11833.08901015,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11833.401668259,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11833.401695168,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11834.296230793,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11835.441146278,"data":"[NbConvertApp] Writing 473430 bytes to __results__.html\n"}
+]== KUSER4/eyelock-flow-v4c
+cfg1/flow_seed3_it3500.pt 601907
+cfg1/flow_seed3_it5500.pt 601907
+cfg1/flow_seed3_it5000.pt 601907
+cfg1/flow_seed3_best.pt 601529
+cfg1/flow_seed3_it2500.pt 601907
+cfg1/flow_seed3_it6000.pt 601907
+cfg1/flow_seed3_it4500.pt 601907
+cfg1/flow_seed3_it2000.pt 601907
+cfg1/flow_seed3_it11000.pt 602096
+cfg1/flow_seed3_it9000.pt 601907
+cfg1/flow_seed3_it1000.pt 601907
+cfg1/flow_seed3_last.pt 601529
+cfg1/flow_seed3_it8500.pt 601907
+cfg1/flow_seed3_it1500.pt 601907
+cfg1/flow_seed3_it10000.pt 602096
+cfg1/flow_seed3_it500.pt 601718
+cfg1/flow_seed3_it6500.pt 601907
+cfg1/flow_seed3_it7500.pt 601907
+cfg1/flow_seed3_it3000.pt 601907
+cfg1/flow_seed3_it7000.pt 601907
+cfg1/flow_seed3_it10500.pt 602096
+cfg1/flow_seed3_it8000.pt 601907
+cfg1/flow_seed3_it4000.pt 601907
+cfg1/flow_seed3_it11500.pt 602096
+cfg1/flow_seed3_it9500.pt 601907
+cfg1/flow_seed3_log.json 91674
+cfg0/flow_seed3_it3500.pt 601907
+cfg0/flow_seed3_it5500.pt 601907
+cfg0/flow_seed3_it5000.pt 601907
+cfg0/flow_seed3_best.pt 601529
+cfg0/flow_seed3_it2500.pt 601907
+cfg0/flow_seed3_it6000.pt 601907
+cfg0/flow_seed3_it4500.pt 601907
+cfg0/flow_seed3_it2000.pt 601907
+cfg0/flow_seed3_it11000.pt 602096
+cfg0/flow_seed3_it9000.pt 601907
+cfg0/flow_seed3_it1000.pt 601907
+cfg0/flow_seed3_last.pt 601529
+cfg0/flow_seed3_it8500.pt 601907
+cfg0/flow_seed3_it1500.pt 601907
+cfg0/flow_seed3_it10000.pt 602096
+cfg0/flow_seed3_it500.pt 601718
+cfg0/flow_seed3_it6500.pt 601907
+cfg0/flow_seed3_it7500.pt 601907
+cfg0/flow_seed3_it3000.pt 601907
+cfg0/flow_seed3_it7000.pt 601907
+cfg0/flow_seed3_it10500.pt 602096
+cfg0/flow_seed3_it8000.pt 601907
+cfg0/flow_seed3_it4000.pt 601907
+cfg0/flow_seed3_it11500.pt 602096
+cfg0/flow_seed3_it9500.pt 601907
+cfg0/flow_seed3_log.json 91676
+eyelock-flow-v4c.log 211347
+ aux_deg 2.0469 open_pct -0.0913 open_abs_pct 2.2099 lid_pct 0.0166 gaze_deg 0.9932 follow 0.5602 move_err_deg 3.0511 cyc 0.0647 cam_deg 1.2376 cam_lid_pct -0.1048 g_adv 0.9084 d_loss 1.3761 d_real 0.6362 d_fake 0.4348 wadv 0.3000\n"}
+,{"stream_name":"stdout","time":11769.411111585,"data":"done 11838 best 11.642351757604393\n"}
+,{"stream_name":"stdout","time":11769.848044456,"data":"done 11676 best 11.62230653657474\n"}
+,{"stream_name":"stdout","time":11770.612244583,"data":"[driver cfg0] chunk 4 exit 0\n"}
+,{"stream_name":"stdout","time":11771.099482877,"data":"[driver cfg1] chunk 4 exit 0\n"}
+,{"stream_name":"stdout","time":11771.099685799,"data":"[driver] finished\n"}
+,{"stream_name":"stderr","time":11773.181642141,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11773.181672105,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11773.395235863,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11773.395278864,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11774.17858854,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11775.07254128,"data":"[NbConvertApp] Writing 473428 bytes to __results__.html\n"}
+]

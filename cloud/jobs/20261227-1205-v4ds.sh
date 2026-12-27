@@ -1,0 +1,18 @@
+set +e
+exec </dev/null
+D=/tmp/cx4; mkdir -p $D
+for p in "a 1 KUSER1/eyelock-flow-v4a" "b 3 KUSER3/eyelock-flow-v4b" "c 4 KUSER4/eyelock-flow-v4c"; do
+ set -- $p; o=/tmp/o/$3; mkdir -p $o
+ kg $2 kernels output $3 -p $o >/dev/null 2>&1
+ for k in 0 1; do
+  cp $o/cfg$k/flow_seed3_best.pt $D/flow_v4$1${k}_best.pt 2>/dev/null
+  cp $o/cfg$k/flow_seed3_log.json $OUT/v4$1${k}_log.json 2>/dev/null
+ done
+ echo "done $1" >> $OUT/progress.txt
+done
+ls -l $D > $OUT/cx4_files.txt
+echo '{"title":"eyelock-eval-cx4","id":"KUSER2/eyelock-eval-cx4","licenses":[{"name":"CC0-1.0"}]}' > $D/dataset-metadata.json
+kg 2 datasets create -p $D > $OUT/ds_create.txt 2>&1
+kg 2 datasets status KUSER2/eyelock-eval-cx4 >> $OUT/ds_create.txt 2>&1
+exit 0
+# retrigger

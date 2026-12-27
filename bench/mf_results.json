@@ -1,0 +1,42 @@
+{
+ "mf_soup": {
+  "lab_contact": 10.056466361759155,
+  "lab_redirect": 13.803160113191403,
+  "rec1": 0.952,
+  "rec3": 1.159,
+  "recwin": 0.832,
+  "score_mean": 0.981
+ },
+ "mf_mf_acc1": {
+  "lab_contact": 9.065732839073007,
+  "lab_redirect": 12.673574618088141,
+  "rec1": 1.011,
+  "rec3": 0.883,
+  "recwin": 0.89,
+  "score_mean": 0.9279999999999999
+ },
+ "mf_mf_acc2": {
+  "lab_contact": 9.15646553141362,
+  "lab_redirect": 12.404888765464305,
+  "rec1": 0.988,
+  "rec3": 0.894,
+  "recwin": 0.871,
+  "score_mean": 0.9176666666666667
+ },
+ "mf_mf_acc3": {
+  "lab_contact": 8.777052774869249,
+  "lab_redirect": 12.639097191319681,
+  "rec1": 0.902,
+  "rec3": 0.77,
+  "recwin": 0.907,
+  "score_mean": 0.8596666666666667
+ },
+ "mf_mf_acc4": {
+  "lab_contact": 8.697776164902338,
+  "lab_redirect": 12.47884581050913,
+  "rec1": 0.886,
+  "rec3": 0.78,
+  "recwin": 0.891,
+  "score_mean": 0.8523333333333333
+ }
+}

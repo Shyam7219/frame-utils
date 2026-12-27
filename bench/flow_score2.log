@@ -1,0 +1,33 @@
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796462283.634651  742154 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462283.646466  742154 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796462283.663133  742350 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462283.675236  742350 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[rec1] strength 1.0: score vs LG v1 = 1.353 worse-on=['lock', 'vib_iris', 'ghost', 'sharp_err']  lock=0.861 vib_iris=1.144 vib_px=0.740 ghost=15.700 sharp_err=1.125 colour=7.326 size_err=0.083 pulse=1.273 ms=23.053
+I0000 00:00:1796462337.498123  742154 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462337.498422  742154 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462337.503499  743931 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462337.512572  743931 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[rec3] strength 1.0: score vs LG v1 = 1.296 worse-on=['lock', 'vib_iris', 'sharp_err', 'pulse']  lock=0.946 vib_iris=0.979 vib_px=0.813 ghost=39.104 sharp_err=0.366 colour=11.397 size_err=0.127 pulse=0.919 ms=22.819
+I0000 00:00:1796462391.040801  742154 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462391.041025  742154 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462391.046039  745027 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462391.054820  745027 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[recwin] strength 1.0: score vs LG v1 = 1.331 worse-on=['lock', 'vib_iris', 'ghost', 'sharp_err', 'pulse']  lock=0.951 vib_iris=1.254 vib_px=0.996 ghost=8.900 sharp_err=0.571 colour=7.795 size_err=0.127 pulse=0.815 ms=23.744
+I0000 00:00:1796462418.277150  742154 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462418.277602  742154 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462418.289265  745571 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462418.303213  745572 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[rec1] strength 1.5: score vs LG v1 = 1.305 worse-on=['lock', 'vib_iris', 'sharp_err', 'size_err']  lock=0.751 vib_iris=1.040 vib_px=0.741 ghost=19.986 sharp_err=1.106 colour=6.054 size_err=0.206 pulse=1.228 ms=24.164
+I0000 00:00:1796462474.450745  742154 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462474.451038  742154 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462474.456078  746669 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462474.463849  746669 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[rec3] strength 1.5: score vs LG v1 = 1.207 worse-on=['lock', 'vib_iris', 'sharp_err', 'colour', 'pulse']  lock=0.814 vib_iris=0.855 vib_px=0.789 ghost=54.939 sharp_err=0.306 colour=14.055 size_err=0.174 pulse=0.966 ms=25.571
+I0000 00:00:1796462534.244746  742154 gl_context.cc:369] GL version: 2.1 (2.1 Metal - 88.1), renderer: Apple M1
+W0000 00:00:1796462534.245052  742154 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1796462534.251735  748661 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796462534.262687  748664 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[recwin] strength 1.5: score vs LG v1 = 1.360 worse-on=['lock', 'vib_iris', 'vib_px', 'size_err', 'pulse']  lock=1.185 vib_iris=1.202 vib_px=1.019 ghost=14.657 sharp_err=0.449 colour=8.816 size_err=0.215 pulse=0.766 ms=30.544

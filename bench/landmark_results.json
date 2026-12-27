@@ -1,0 +1,30 @@
+{
+ "COFW-68": {
+  "Locked Gaze": {
+   "nme_all": 5.476580949071211,
+   "nme_eyes": 3.058597278020875,
+   "fail_rate_10pct": 2.7613412228796843,
+   "no_face": 0,
+   "ms": 28.86445075147225
+  },
+  "MediaPipe": {
+   "nme_all": 7.62381571865142,
+   "nme_eyes": 4.818091026015249,
+   "fail_rate_10pct": 3.5856573705179287,
+   "no_face": 5,
+   "ms": 23.850842883815684
+  }
+ },
+ "steadiness_rec1": {
+  "Locked Gaze": 0.3149093361571431,
+  "MediaPipe": 0.3714220760553615
+ },
+ "steadiness_rec3": {
+  "Locked Gaze": 0.3280781442299485,
+  "MediaPipe": 0.47666686356664717
+ },
+ "steadiness_recwin": {
+  "Locked Gaze": 0.8262014016509056,
+  "MediaPipe": 0.7847715502337143
+ }
+}

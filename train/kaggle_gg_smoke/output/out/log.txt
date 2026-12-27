@@ -1,0 +1,42 @@
+[    0.0s] === env
+[    0.0s] $ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv  -> rc=0 in 0s
+[    7.8s] $ nvcc --version | tail -2; python -c 'import torch,sys;print(sys.version.split()[0], torch.__version__, torch.version.cuda, torch.cuda.get_de  -> rc=0 in 8s
+[    7.8s] Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+3.13.16 2.11.0+cu130 13.0 Tesla T4 (7, 5)
+
+[    7.8s] === clone+pip
+[    9.5s] $ git clone --depth 1 https://github.com/ucwxb/GazeGaussian.git /tmp/gg/GazeGaussian  -> rc=0 in 2s
+[   11.5s] $ git clone --depth 1 https://github.com/facebookresearch/pytorch3d.git /tmp/gg/pytorch3d  -> rc=0 in 2s
+[   14.3s] $ pip install -q einops plyfile remotezip  -> rc=0 in 3s
+[   14.3s] === build_cuda_ext
+[   88.7s] $ pip install --no-build-isolation -q ./submodules/diff-gaussian-rasterization  -> rc=0 in 73s
+[  153.6s] $ pip install --no-build-isolation -q ./submodules/simple-knn  -> rc=0 in 65s
+[  153.6s] === download
+[  161.5s] $ wget -q -O /tmp/gg/GazeGaussian/checkpoint/gazegaussian_ckp.pth https://huggingface.co/ucwxb/GazeGaussian/resolve/main/gazegaussian_ckp.pth  -> rc=0 in 8s
+[  165.5s] $ ls -la /tmp/gg/GazeGaussian/checkpoint /tmp/gg/data/ETH-XGaze_test  -> rc=0 in 0s
+[  165.5s] /tmp/gg/data/ETH-XGaze_test:
+total 219736
+drwxr-xr-x 2 root root      4096 Dec 14 17:17 .
+drwxr-xr-x 3 root root      4096 Dec 14 17:17 ..
+-rw-r--r-- 1 root root 225001027 Dec 14 17:17 xgaze_subject0012.h5
+
+/tmp/gg/GazeGaussian/checkpoint:
+total 106112
+drwxr-xr-x  2 root root      4096 Dec 14 17:17 .
+drwxr-xr-x 15 root root      4096 Dec 14 17:17 ..
+-rw-r--r--  1 root root 108649771 Dec 14 17:17 gazegaussian_ckp.pth
+
+[  173.7s] === load_model
+[  174.0s] ckpt keys: ['gazegaussian', 'iden_offset', 'expr_offset', 'delta_EulurAngles', 'delta_Tvecs'] iden_offset (72000, 80)
+[  174.2s] params(M): 12.478855 gpu mem GB: 0.124509696
+[  174.2s] h5 keys: {'c2w_Rmat': (200, 3, 3), 'c2w_Tvec': (200, 3), 'cam_index': (200, 1), 'face_head_pose': (200, 2), 'face_patch': (200, 512, 512, 3), 'facial_landmarks': (200, 68, 2), 'facial_landmarks_3d': (200, 66, 3), 'frame_index': (200, 1), 'head_mask': (200, 512, 512), 'inmat': (200, 3, 3), 'inv_inmat': (200, 3, 3), 'latent_codes': (200, 251), 'left_eye_mask': (200, 512, 512), 'pitchyaw': (200, 2), 'pitchyaw_3d': (200, 3), 'pitchyaw_head': (200, 2), 'pose': (200, 6), 'right_eye_mask': (200, 512, 512), 'scale': (200, 1), 'vertice': (200, 35709, 3), 'w2c_Rmat': (200, 3, 3), 'w2c_Tvec': (200, 3)}
+[  174.2s] === render
+[  178.7s] frame 0: pitchyaw_head=[0.072 0.521] head_pose=[ 1.042 -0.087]
+[  179.2s] frame 39: pitchyaw_head=[ 0.332 -0.268] head_pose=[ 0.043 -0.251]
+[  179.6s] frame 79: pitchyaw_head=[0.338 0.554] head_pose=[-0.704 -0.502]
+[  180.1s] frame 119: pitchyaw_head=[0.035 0.607] head_pose=[ 0.771 -0.003]
+[  180.6s] frame 159: pitchyaw_head=[0.503 0.152] head_pose=[-0.53   0.439]
+[  181.0s] frame 199: pitchyaw_head=[0.456 0.213] head_pose=[-0.465  0.035]
+[  182.6s] render stats: {'render_ms_mean': 100.1415794545954, 'render_ms_p90': 101.3340711593628, 'n': 24, 'peak_gpu_mem_gb': 0.554438144}
+[  182.6s] DONE total 182.6 s

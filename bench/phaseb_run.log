@@ -1,0 +1,16 @@
+/Users/prathameshphadtare/Projects/job-search-toolkit/eyelock/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/prathameshphadtare/Projects/job-search-toolkit/eyelock/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+/Users/prathameshphadtare/Projects/job-search-toolkit/eyelock/bench/phaseb.py:71: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  tt = torch.tensor([goal], dtype=torch.float32); embs = list(embs)
+[rec1] LG v1 : lock=0.364 vib_iris=0.748 vib_px=0.734 ghost=18.132 sharp_err=0.548 colour=10.546 size_err=0.144 pulse=1.226 ms=52.270
+[rec1] ST-ED : lock=0.356 vib_iris=0.529 vib_px=0.369 ghost=19.593 sharp_err=3.494 colour=15.644 size_err=0.359 pulse=0.712 ms=385.885
+[rec1] ST-ED vs LG score=1.381 (1.0 = equal, lower = ST-ED better) worse-on=['sharp_err', 'colour', 'size_err']
+[rec3] LG v1 : lock=0.496 vib_iris=0.705 vib_px=0.926 ghost=38.926 sharp_err=0.152 colour=12.117 size_err=0.157 pulse=0.831 ms=53.991
+[rec3] ST-ED : lock=0.712 vib_iris=0.741 vib_px=0.343 ghost=13.749 sharp_err=3.321 colour=25.468 size_err=0.306 pulse=0.774 ms=285.906
+[rec3] ST-ED vs LG score=2.995 (1.0 = equal, lower = ST-ED better) worse-on=['lock', 'ghost', 'sharp_err', 'colour', 'size_err']
+[recwin] LG v1 : lock=0.546 vib_iris=0.756 vib_px=0.951 ghost=14.888 sharp_err=0.529 colour=9.562 size_err=0.117 pulse=0.693 ms=41.637
+[recwin] ST-ED : lock=0.544 vib_iris=0.594 vib_px=0.899 ghost=15.162 sharp_err=1.449 colour=11.287 size_err=0.325 pulse=0.501 ms=294.644
+[recwin] ST-ED vs LG score=1.204 (1.0 = equal, lower = ST-ED better) worse-on=['sharp_err', 'colour', 'size_err']

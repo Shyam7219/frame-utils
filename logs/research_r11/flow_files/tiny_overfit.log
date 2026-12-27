@@ -1,0 +1,9 @@
+params 99905 pairs [(0, 11), (7, 5)] gaze delta deg [[9.899999618530273, 3.200000047683716], [8.5, -2.9000000953674316]]
+it 0 eyeL1 0.2007 flow_px 0.000 max 0.00 gain_dev 0.0000 mask 0.0000  t 0.3s
+it 4 eyeL1 0.1765 flow_px 1.815 max 6.35 gain_dev 0.0250 mask 0.0051  t 1.0s
+it 8 eyeL1 0.1512 flow_px 1.685 max 6.99 gain_dev 0.0299 mask 0.0060  t 1.7s
+it 12 eyeL1 0.1294 flow_px 1.831 max 7.72 gain_dev 0.0347 mask 0.0080  t 2.5s
+it 16 eyeL1 0.1113 flow_px 1.853 max 7.71 gain_dev 0.0509 mask 0.0135  t 3.3s
+it 20 eyeL1 0.0956 flow_px 1.940 max 7.86 gain_dev 0.0678 mask 0.0298  t 4.1s
+it 24 eyeL1 0.0833 flow_px 2.031 max 7.87 gain_dev 0.0826 mask 0.0414  t 5.0s
+identity-copy eyeL1 0.20070257782936096

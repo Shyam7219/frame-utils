@@ -1,0 +1,22 @@
+{
+ "n_frames": 152,
+ "n_people": 40,
+ "lg": {
+  "eye_contact_j1": 3.737802071092867,
+  "eye_contact_j3": 6.8436094695416,
+  "eye_contact_j1_median": 3.415625752922584,
+  "eye_contact_j3_median": 5.978706851171106,
+  "lpips": 0.028669415660643655
+ },
+ "ours": {
+  "eye_contact_j1": 9.789517933844323,
+  "eye_contact_j3": 13.850499647110897,
+  "eye_contact_j1_median": 9.11338486418017,
+  "eye_contact_j3_median": 12.241770351406979,
+  "lpips": 0.027522886111431655
+ },
+ "before_edit": {
+  "j1": 12.45384224800266,
+  "j3": 16.411843203674138
+ }
+}

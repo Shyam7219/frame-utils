@@ -1,0 +1,5 @@
+DEV cpu TRAIN people 4 (MPII 4, other 0) VAL ['p11', 'p12'] teacher sets 0
+FlowNet params 99905
+it 0 VAL {'l1': 0.37, 'lpips': 0.2538, 'tv': 0.0, 'res': 0.0, 'mask': 0.0, 'flow_px': 0.0, 'gain_dev': 0.0, 'aux_deg': 6.7938, 'gaze_deg': 6.5892, 'cyc': 0.0}
+it 2 loss 1.1362 l1 0.3226 lpips 0.2713 tv 0.0027 res 0.0001 mask 0.0006 flow_px 0.2625 gain_dev 0.0043 aux_deg 9.4267 gaze_deg 5.1852 cyc 0.0465
+it 4 loss 0.6693 l1 0.1661 lpips 0.1127 tv 0.0028 res 0.0001 mask 0.0006 flow_px 0.1566 gain_dev 0.0134 aux_deg 9.5917 gaze_deg 6.1187 cyc 0.0330

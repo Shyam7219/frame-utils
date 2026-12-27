@@ -1,0 +1,36 @@
+# Files for the PRIVATE Kaggle dataset "eyelock-eval-bundle". Paths are relative to the eyelock repo root and must keep
+# this folder layout inside the dataset (upload as a directory: kaggle datasets create -p <staging> -r zip).
+# Sizes measured 20 Dec 2026. Core = everything the scorecard needs; then one line per candidate model.
+# --- code (small)
+bench/unified/core.py                                   # 152K for the folder
+bench/unified/adapters.py
+bench/unified/datasets.py
+bench/unified/scorecard.py
+proto/geowarp/common.py                                 # 96K for the folder (GeoWarp adapter imports it)
+train/export_onnx.py                                    # 4K (only for pt:... candidates)
+benchdata/STED-gaze                                     # 484K, whole folder (only for pt:... candidates)
+# --- judges + geometry
+benchdata/eth_xgaze_resnet18.onnx                       # 43M
+benchdata/resnet18_gaze.onnx                            # 43M  (L2CS-style, the held-out judge)
+benchdata/sted_weights/at_step_0140000.pth.tar          # 90M  (ST-ED EvalNet judge)
+benchdata/face_landmarker.task                          # 3.6M
+benchdata/sfm_face_coordinates.npy                      # 4K
+# --- eval data
+benchdata/MPIIFaceGaze_supplementary.h5                 # 12M
+benchdata/MPIIFaceGaze/p11                              # 61M
+benchdata/MPIIFaceGaze/p12                              # 49M
+benchdata/MPIIFaceGaze/p13                              # 47M
+benchdata/MPIIFaceGaze/p14                              # 59M
+logs/lp_truth/crops.npz                                 # 8.3M (Shyam: 40 dots1 test + 68 camera-look frames)
+logs/lp_truth/video.npz                                 # 89M  (60-frame reading clip)
+logs/geowarp/user.json                                  # 8K   (GeoWarp calibration for Shyam)
+logs/geowarp/obs_cache.npz                              # 1.1M (MediaPipe landmarks of the 148 crops)
+logs/stress_test/raw.mp4                                # 27M  (head-motion recording)
+logs/stress_test/segments.json                          # 4K
+data_raw/sjtest                                         # 11M  (40 unseen SaccadeJS people x 4 frames)
+# --- candidates (147M each)
+models_ours/mf5_acc1.onnx                               # shipped model (validation anchor)
+models_ours/mf11d_acc4m.onnx
+models_ours/mf11d_acc4.onnx
+# optional, for the seed-spread estimate: models_ours/mf5_acc2.onnx mf5_acc3.onnx mf5_acc4.onnx (147M each)
+# TOTAL core ~ 545M + 3 models 441M = ~1.0 GB (+441M with the optional seeds)

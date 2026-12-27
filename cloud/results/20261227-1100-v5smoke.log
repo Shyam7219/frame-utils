@@ -1,0 +1,4 @@
+The following are not valid dataset sources and could not be added to the kernel: ['KUSER2/eyelock-cgpairs']
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/KUSER2/eyelock-flow-v5smoke
+KUSER2/eyelock-flow-v5smoke has status "KernelWorkerStatus.QUEUED"
+exit=0

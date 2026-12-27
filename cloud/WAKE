@@ -1,0 +1,10 @@
+2026-12-26 09:21 UTC 1/eyelock-flow-cx3b: None -> QUEUED; 3/eyelock-flow-cx3cd: None -> QUEUED; 2/eyelock-detect: None -> QUEUED
+2026-12-26 15:33 UTC 1/eyelock-flow-cx3b: QUEUED -> COMPLETE; 3/eyelock-flow-cx3cd: QUEUED -> COMPLETE; 2/eyelock-detect: QUEUED -> ERROR
+2026-12-27 06:13 UTC manual: SPEED MODE, act on state.next_actions now (launch v4 round + CPU speed check in parallel while detect runs)
+2026-12-27 08:15 UTC 2/eyelock-detect: ERROR -> COMPLETE; 1/eyelock-flow-v4a: None -> RUNNING; 3/eyelock-flow-v4b: None -> RUNNING; 4/eyelock-flow-v4c: None -> RUNNING
+2026-12-27 10:20 UTC manual: acc2 idle while v4 trains -> do next_actions 5 now (write v5 code, 9-role gate, 15-min smoke on acc2)
+2026-12-27 10:29 UTC 2/eyelock-flow-v5smoke: None -> QUEUED
+2026-12-27 11:09 UTC 1/eyelock-flow-v4a: RUNNING -> COMPLETE; 3/eyelock-flow-v4b: RUNNING -> COMPLETE; 4/eyelock-flow-v4c: RUNNING -> COMPLETE
+2026-12-27 11:50 UTC 2/eyelock-detect: None -> QUEUED
+2026-12-27 12:31 UTC 2/eyelock-flow-v5smoke: QUEUED -> RUNNING
+2026-12-27 12:51 UTC 2/eyelock-flow-v5smoke: RUNNING -> COMPLETE

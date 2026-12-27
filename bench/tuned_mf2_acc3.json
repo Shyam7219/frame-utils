@@ -1,0 +1,17 @@
+{
+ "cfg": {
+  "strength": 1.2,
+  "eye_ema": 0.9,
+  "fade_rate": 0.25,
+  "max_head": 28.0,
+  "min_open": 0.18,
+  "feather": 3.0,
+  "dilate": 5,
+  "sharpen": 1.5
+ },
+ "scores": {
+  "rec1": 0.865448559539892,
+  "rec3": 0.6846193807321328,
+  "recwin": 0.8885143833499708
+ }
+}

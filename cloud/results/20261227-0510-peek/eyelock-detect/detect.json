@@ -1,0 +1,611 @@
+{
+ "meta": {
+  "smoke": false,
+  "folds": 5,
+  "epochs": 6,
+  "boot": 1000
+ },
+ "C0_real_vs_real": {
+  "all": {
+   "auc": 0.487,
+   "lo": 0.467,
+   "hi": 0.507,
+   "n": 1218,
+   "people": 80
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.475,
+    "lo": 0.448,
+    "hi": 0.5,
+    "n": 784,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.498,
+    "lo": 0.46,
+    "hi": 0.53,
+    "n": 312,
+    "people": 19
+   },
+   "mpii": {
+    "auc": 0.568,
+    "lo": 0.458,
+    "hi": 0.738,
+    "n": 68,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.41,
+    "lo": 0.41,
+    "hi": 0.41,
+    "n": 54,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.49,
+   "sclera": 0.489,
+   "lidskin": 0.486,
+   "seam": 0.499,
+   "outside": 0.489
+  },
+  "gradcam_enrichment": {
+   "iris": 0.67,
+   "sclera": 1.12,
+   "lidskin": 1.04,
+   "seam": 1.02,
+   "outside": 1.03
+  },
+  "meet": {
+   "auc": 0.506,
+   "lo": 0.484,
+   "hi": 0.531,
+   "n": 1218,
+   "people": 80
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.492,
+    "lo": 0.475,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.497,
+    "lo": 0.48,
+    "hi": 0.514,
+    "n": 1218,
+    "people": 80
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.487,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.487,
+    "hi": 0.51,
+    "n": 1218,
+    "people": 80
+   },
+   "seam_gradient": {
+    "auc": 0.501,
+    "lo": 0.489,
+    "hi": 0.516,
+    "n": 1218,
+    "people": 80
+   }
+  }
+ },
+ "C1_real_vs_identity_pipeline": {
+  "all": {
+   "auc": 0.502,
+   "lo": 0.478,
+   "hi": 0.526,
+   "n": 1218,
+   "people": 80
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.481,
+    "lo": 0.451,
+    "hi": 0.506,
+    "n": 784,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.502,
+    "lo": 0.466,
+    "hi": 0.544,
+    "n": 312,
+    "people": 19
+   },
+   "mpii": {
+    "auc": 0.632,
+    "lo": 0.551,
+    "hi": 0.784,
+    "n": 68,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.626,
+    "lo": 0.626,
+    "hi": 0.626,
+    "n": 54,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.501,
+   "sclera": 0.495,
+   "lidskin": 0.495,
+   "seam": 0.506,
+   "outside": 0.504
+  },
+  "gradcam_enrichment": {
+   "iris": 0.74,
+   "sclera": 1.05,
+   "lidskin": 1.01,
+   "seam": 1.01,
+   "outside": 1.04
+  },
+  "meet": {
+   "auc": 0.496,
+   "lo": 0.473,
+   "hi": 0.519,
+   "n": 1218,
+   "people": 80
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.491,
+    "lo": 0.475,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.498,
+    "lo": 0.481,
+    "hi": 0.514,
+    "n": 1218,
+    "people": 80
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.492,
+    "lo": 0.481,
+    "hi": 0.503,
+    "n": 1218,
+    "people": 80
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.494,
+    "lo": 0.484,
+    "hi": 0.506,
+    "n": 1218,
+    "people": 80
+   },
+   "seam_gradient": {
+    "auc": 0.498,
+    "lo": 0.486,
+    "hi": 0.512,
+    "n": 1218,
+    "people": 80
+   }
+  }
+ },
+ "C2_col_real_vs_eott_real": {
+  "all": {
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 636,
+   "people": 42
+  },
+  "per_src": {
+   "mixed": {
+    "auc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 636,
+    "people": 42
+   }
+  },
+  "meet": {
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 636,
+   "people": 42
+  }
+ },
+ "temporal_real_reference": {
+  "stress/camera_real": {
+   "n": 45,
+   "jit_med_out": 2.22,
+   "jit_med_in": 2.51,
+   "jit_p95_out": 5.38,
+   "jit_p95_in": 5.41,
+   "flicker_ratio": 0.98,
+   "flicker_out": 3.72,
+   "ear_ratio": 1.002,
+   "ear_corr": 1.0,
+   "blinks_out": 1,
+   "blinks_in": 1,
+   "aim_out_deg": 4.1
+  }
+ },
+ "ident": {
+  "all": {
+   "auc": 0.81,
+   "lo": 0.771,
+   "hi": 0.845,
+   "n": 2562,
+   "people": 81
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.822,
+    "lo": 0.793,
+    "hi": 0.85,
+    "n": 1680,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.851,
+    "lo": 0.795,
+    "hi": 0.918,
+    "n": 636,
+    "people": 20
+   },
+   "mpii": {
+    "auc": 0.775,
+    "lo": 0.7,
+    "hi": 0.918,
+    "n": 138,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.692,
+    "lo": 0.692,
+    "hi": 0.692,
+    "n": 108,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.748,
+   "sclera": 0.724,
+   "lidskin": 0.651,
+   "seam": 0.775,
+   "outside": 0.786
+  },
+  "gradcam_enrichment": {
+   "iris": 1.84,
+   "sclera": 1.41,
+   "lidskin": 1.45,
+   "seam": 0.88,
+   "outside": 0.67
+  },
+  "meet": {
+   "auc": 0.717,
+   "lo": 0.686,
+   "hi": 0.75,
+   "n": 2562,
+   "people": 81
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.506,
+    "lo": 0.498,
+    "hi": 0.514,
+    "n": 2562,
+    "people": 81
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.491,
+    "lo": 0.482,
+    "hi": 0.499,
+    "n": 2562,
+    "people": 81
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.496,
+    "lo": 0.485,
+    "hi": 0.505,
+    "n": 2562,
+    "people": 81
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.497,
+    "lo": 0.484,
+    "hi": 0.507,
+    "n": 2562,
+    "people": 81
+   },
+   "seam_gradient": {
+    "auc": 0.499,
+    "lo": 0.488,
+    "hi": 0.51,
+    "n": 2562,
+    "people": 81
+   }
+  },
+  "temporal": {
+   "stress/read_still": {
+    "n": 45,
+    "jit_med_out": 1.43,
+    "jit_med_in": 1.51,
+    "jit_p95_out": 9.75,
+    "jit_p95_in": 9.85,
+    "flicker_ratio": 0.98,
+    "flicker_out": 2.97,
+    "ear_ratio": 1.01,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 7.7
+   },
+   "stress/read_turns": {
+    "n": 45,
+    "jit_med_out": 2.68,
+    "jit_med_in": 2.63,
+    "jit_p95_out": 8.68,
+    "jit_p95_in": 9.24,
+    "flicker_ratio": 0.99,
+    "flicker_out": 4.69,
+    "ear_ratio": 1.005,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 9.1
+   },
+   "stress/read_nods": {
+    "n": 45,
+    "jit_med_out": 2.67,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 4.61,
+    "jit_p95_in": 4.9,
+    "flicker_ratio": 0.98,
+    "flicker_out": 4.15,
+    "ear_ratio": 1.007,
+    "ear_corr": 1.0,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 13.3
+   },
+   "stress/fast_shake": {
+    "n": 45,
+    "jit_med_out": 2.3,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 6.83,
+    "jit_p95_in": 6.84,
+    "flicker_ratio": 0.99,
+    "flicker_out": 4.21,
+    "ear_ratio": 1.001,
+    "ear_corr": 1.0,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 11.6
+   },
+   "video/reading": {
+    "n": 60,
+    "jit_med_out": 0.82,
+    "jit_med_in": 0.76,
+    "jit_p95_out": 5.01,
+    "jit_p95_in": 5.14,
+    "flicker_ratio": 0.99,
+    "flicker_out": 1.33,
+    "ear_ratio": 1.005,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 15.3
+   },
+   "stress/camera_real": {
+    "n": 45,
+    "jit_med_out": 2.22,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 5.38,
+    "jit_p95_in": 5.41,
+    "flicker_ratio": 0.98,
+    "flicker_out": 3.72,
+    "ear_ratio": 1.002,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 4.1
+   }
+  },
+  "sec": 289
+ },
+ "flowcxgn": {
+  "all": {
+   "auc": 0.992,
+   "lo": 0.984,
+   "hi": 0.998,
+   "n": 2562,
+   "people": 81
+  },
+  "per_src": {
+   "col": {
+    "auc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 1680,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.956,
+    "lo": 0.911,
+    "hi": 0.99,
+    "n": 636,
+    "people": 20
+   },
+   "mpii": {
+    "auc": 0.947,
+    "lo": 0.851,
+    "hi": 0.994,
+    "n": 138,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.98,
+    "lo": 0.98,
+    "hi": 0.98,
+    "n": 108,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.93,
+   "sclera": 0.981,
+   "lidskin": 0.913,
+   "seam": 0.982,
+   "outside": 0.977
+  },
+  "gradcam_enrichment": {
+   "iris": 1.89,
+   "sclera": 2.18,
+   "lidskin": 2.4,
+   "seam": 0.75,
+   "outside": 0.28
+  },
+  "meet": {
+   "auc": 0.799,
+   "lo": 0.769,
+   "hi": 0.833,
+   "n": 2562,
+   "people": 81
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.52,
+    "lo": 0.513,
+    "hi": 0.532,
+    "n": 2562,
+    "people": 81
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.49,
+    "hi": 0.507,
+    "n": 2562,
+    "people": 81
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.292,
+    "lo": 0.247,
+    "hi": 0.329,
+    "n": 2562,
+    "people": 81
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.375,
+    "lo": 0.34,
+    "hi": 0.4,
+    "n": 2562,
+    "people": 81
+   },
+   "seam_gradient": {
+    "auc": 0.483,
+    "lo": 0.469,
+    "hi": 0.498,
+    "n": 2562,
+    "people": 81
+   }
+  },
+  "temporal": {
+   "stress/read_still": {
+    "n": 45,
+    "jit_med_out": 2.06,
+    "jit_med_in": 1.51,
+    "jit_p95_out": 9.58,
+    "jit_p95_in": 9.85,
+    "flicker_ratio": 1.02,
+    "flicker_out": 3.08,
+    "ear_ratio": 1.071,
+    "ear_corr": 0.97,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 4.2
+   },
+   "stress/read_turns": {
+    "n": 45,
+    "jit_med_out": 3.06,
+    "jit_med_in": 2.63,
+    "jit_p95_out": 8.05,
+    "jit_p95_in": 9.24,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.83,
+    "ear_ratio": 1.08,
+    "ear_corr": 0.97,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 3.7
+   },
+   "stress/read_nods": {
+    "n": 45,
+    "jit_med_out": 2.66,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 5.2,
+    "jit_p95_in": 4.9,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.27,
+    "ear_ratio": 1.076,
+    "ear_corr": 0.66,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 7.1
+   },
+   "stress/fast_shake": {
+    "n": 45,
+    "jit_med_out": 2.49,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 5.78,
+    "jit_p95_in": 6.84,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.29,
+    "ear_ratio": 1.068,
+    "ear_corr": 0.94,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 5.6
+   },
+   "video/reading": {
+    "n": 60,
+    "jit_med_out": 0.79,
+    "jit_med_in": 0.76,
+    "jit_p95_out": 6.73,
+    "jit_p95_in": 5.14,
+    "flicker_ratio": 1.03,
+    "flicker_out": 1.39,
+    "ear_ratio": 1.083,
+    "ear_corr": 0.97,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 4.3
+   },
+   "stress/camera_real": {
+    "n": 45,
+    "jit_med_out": 2.52,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 5.8,
+    "jit_p95_in": 5.41,
+    "flicker_ratio": 1.02,
+    "flicker_out": 3.86,
+    "ear_ratio": 1.061,
+    "ear_corr": 0.92,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 5.3
+   }
+  },
+  "sec": 303
+ }
+}

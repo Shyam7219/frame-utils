@@ -1,0 +1,6 @@
+KUSER1/eyelock-flow-v4a has status "KernelWorkerStatus.COMPLETE"
+KUSER3/eyelock-flow-v4b has status "KernelWorkerStatus.COMPLETE"
+KUSER4/eyelock-flow-v4c has status "KernelWorkerStatus.COMPLETE"
+KUSER2/eyelock-flow-v5smoke has status "KernelWorkerStatus.COMPLETE"
+KUSER2/eyelock-detect has status "KernelWorkerStatus.QUEUED"
+KUSER2/eyelock-unified-eval has status "KernelWorkerStatus.COMPLETE"

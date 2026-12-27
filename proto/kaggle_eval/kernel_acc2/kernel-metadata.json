@@ -1,0 +1,23 @@
+{
+ "id": "KUSER2/eyelock-unified-eval",
+ "title": "eyelock-unified-eval",
+ "code_file": "run_eval.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KUSER2/eyelock-eval-bundle",
+  "KUSER2/eyelock-eval-code",
+  "KUSER2/eyelock-eval-extra",
+  "KUSER2/eyelock-eval-cx",
+  "KUSER2/eyelock-eval-cx2",
+  "KUSER2/eyelock-eval-cx3",
+  "KUSER2/eyelock-eval-cx4"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

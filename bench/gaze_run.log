@@ -1,0 +1,60 @@
+/Users/prathameshphadtare/Projects/job-search-toolkit/eyelock/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:207: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/Users/prathameshphadtare/Projects/job-search-toolkit/eyelock/.venv/lib/python3.12/site-packages/torchvision/models/_utils.py:222: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+/Users/prathameshphadtare/Projects/job-search-toolkit/eyelock/bench/gaze_bench.py:100: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:252.)
+  t = torch.tensor([target_py], dtype=torch.float32, device=DEV)
+60 redirections per model done (39s)
+120 redirections per model done (95s)
+180 redirections per model done (191s)
+240 redirections per model done (248s)
+300 redirections per model done (315s)
+360 redirections per model done (390s)
+420 redirections per model done (455s)
+480 redirections per model done (515s)
+540 redirections per model done (574s)
+600 redirections per model done (636s)
+660 redirections per model done (703s)
+720 redirections per model done (778s)
+780 redirections per model done (848s)
+840 redirections per model done (921s)
+900 redirections per model done (990s)
+960 redirections per model done (1052s)
+1020 redirections per model done (1112s)
+1080 redirections per model done (1172s)
+1140 redirections per model done (1232s)
+1200 redirections per model done (1291s)
+1260 redirections per model done (1352s)
+1320 redirections per model done (1413s)
+1380 redirections per model done (1476s)
+1440 redirections per model done (1539s)
+1500 redirections per model done (1602s)
+1560 redirections per model done (1666s)
+1620 redirections per model done (1721s)
+1680 redirections per model done (1772s)
+1740 redirections per model done (1820s)
+1800 redirections per model done (1870s)
+{
+ "judge1_floor_deg": 5.980536595556575,
+ "judge2_floor_deg": 8.863720633648914,
+ "lg": {
+  "redirect_err_judge1": 6.584977988887711,
+  "redirect_err_judge2": 12.477623657506225,
+  "eye_contact_err_judge1": 3.8255707640368564,
+  "eye_contact_err_judge2": 8.981782193893324,
+  "own_gaze_estimate_err": 6.264507321021791,
+  "lpips": 0.022151930545611927,
+  "ssim": 0.9602060908709917
+ },
+ "sted": {
+  "redirect_err_judge1": 9.957188822649568,
+  "redirect_err_judge2": 14.50901361431204,
+  "eye_contact_err_judge1": 7.14630938331966,
+  "eye_contact_err_judge2": 11.2972260684188,
+  "own_gaze_estimate_err": 6.002626625865919,
+  "lpips": 0.05385702578868303,
+  "ssim": 0.9338737056846594
+ },
+ "n_redirections_per_model": 1800
+}
