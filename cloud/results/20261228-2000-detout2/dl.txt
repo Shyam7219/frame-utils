@@ -1,0 +1,129 @@
+Downloading mpii_.pkl to /tmp/detout/detect/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:00, 3.83MB/s] 47%|████▋     | 2.00M/4.22M [00:00<00:00, 6.00MB/s] 95%|█████████▍| 4.00M/4.22M [00:00<00:00, 10.3MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 8.85MB/s]
+
+Output file downloaded to /tmp/detout/detect/cache/mpii_.pkl
+Downloading shyam_.pkl to /tmp/detout/detect/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s] 74%|███████▍  | 1.00M/1.36M [00:00<00:00, 6.26MB/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 7.62MB/s]
+
+Output file downloaded to /tmp/detout/detect/cache/shyam_.pkl
+Downloading stress_.pkl to /tmp/detout/detect/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 27.5MB/s]
+
+Output file downloaded to /tmp/detout/detect/cache/stress_.pkl
+Downloading video_.pkl to /tmp/detout/detect/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 3.17MB/s]100%|██████████| 469k/469k [00:00<00:00, 3.16MB/s]
+
+Output file downloaded to /tmp/detout/detect/cache/video_.pkl
+Downloading cam_C0.npy to /tmp/detout/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 4.82MB/s]
+
+Output file downloaded to /tmp/detout/detect/cam_C0.npy
+Downloading cam_C1.npy to /tmp/detout/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 3.02MB/s]
+
+Output file downloaded to /tmp/detout/detect/cam_C1.npy
+Downloading cam_flowcx3gn.npy to /tmp/detout/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 4.40MB/s]
+
+Output file downloaded to /tmp/detout/detect/cam_flowcx3gn.npy
+Downloading cam_flowcx3gn_fr.npy to /tmp/detout/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 3.72MB/s]
+
+Output file downloaded to /tmp/detout/detect/cam_flowcx3gn_fr.npy
+Downloading cam_ident.npy to /tmp/detout/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 3.20MB/s]
+
+Output file downloaded to /tmp/detout/detect/cam_ident.npy
+Downloading detect.json to /tmp/detout/detect
+  0%|          | 0.00/14.8k [00:00<?, ?B/s]100%|██████████| 14.8k/14.8k [00:00<00:00, 9.85MB/s]
+
+Output file downloaded to /tmp/detout/detect/detect.json
+Downloading detect.log to /tmp/detout/detect
+  0%|          | 0.00/7.57k [00:00<?, ?B/s]100%|██████████| 7.57k/7.57k [00:00<00:00, 45.3MB/s]
+
+Output file downloaded to /tmp/detout/detect/detect.log
+Downloading oof_C0.npz to /tmp/detout/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 43.8MB/s]
+
+Output file downloaded to /tmp/detout/detect/oof_C0.npz
+Downloading oof_C1.npz to /tmp/detout/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 40.6MB/s]
+
+Output file downloaded to /tmp/detout/detect/oof_C1.npz
+Downloading oof_C2.npz to /tmp/detout/detect
+  0%|          | 0.00/3.43k [00:00<?, ?B/s]100%|██████████| 3.43k/3.43k [00:00<00:00, 27.1MB/s]
+
+Output file downloaded to /tmp/detout/detect/oof_C2.npz
+Downloading oof_flowcx3gn.npz to /tmp/detout/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 23.1MB/s]
+
+Output file downloaded to /tmp/detout/detect/oof_flowcx3gn.npz
+Downloading oof_flowcx3gn_fr.npz to /tmp/detout/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 11.6MB/s]
+
+Output file downloaded to /tmp/detout/detect/oof_flowcx3gn_fr.npz
+Downloading oof_ident.npz to /tmp/detout/detect
+  0%|          | 0.00/12.4k [00:00<?, ?B/s]100%|██████████| 12.4k/12.4k [00:00<00:00, 23.3MB/s]
+
+Output file downloaded to /tmp/detout/detect/oof_ident.npz
+Downloading sheet_flowcx3gn.jpg to /tmp/detout/detect
+  0%|          | 0.00/82.6k [00:00<?, ?B/s]100%|██████████| 82.6k/82.6k [00:00<00:00, 1.71MB/s]
+
+Output file downloaded to /tmp/detout/detect/sheet_flowcx3gn.jpg
+Downloading sheet_flowcx3gn_fr.jpg to /tmp/detout/detect
+  0%|          | 0.00/82.8k [00:00<?, ?B/s]100%|██████████| 82.8k/82.8k [00:00<00:00, 3.45MB/s]
+
+Output file downloaded to /tmp/detout/detect/sheet_flowcx3gn_fr.jpg
+Downloading sheet_ident.jpg to /tmp/detout/detect
+  0%|          | 0.00/84.2k [00:00<?, ?B/s]100%|██████████| 84.2k/84.2k [00:00<00:00, 3.08MB/s]
+
+Output file downloaded to /tmp/detout/detect/sheet_ident.jpg
+Downloading adapters.cpython-313.pyc to /tmp/detout/root/bench/unified/__pycache__
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 1.54MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to /tmp/detout/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 1.95MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to /tmp/detout/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 1.83MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to /tmp/detout/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 1.78MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/adapters.py
+Downloading core.py to /tmp/detout/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 10.1MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/core.py
+Downloading datasets.py to /tmp/detout/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 17.4MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/detout/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 11.3MB/s]
+
+Output file downloaded to /tmp/detout/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/detout/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 1.71MB/s]
+
+Output file downloaded to /tmp/detout/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to /tmp/detout/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 3.29MB/s]
+
+Output file downloaded to /tmp/detout/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to /tmp/detout/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 2.48MB/s]
+
+Output file downloaded to /tmp/detout/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to /tmp/detout/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 30.0MB/s]
+
+Output file downloaded to /tmp/detout/root/train/export_onnx.py
+Kernel log downloaded to /tmp/detout/eyelock-detect.log 
+total 24
+drwxr-xr-x 3 runner runner  4096 Dec 27 19:52 detect
+-rw-r--r-- 1 runner runner 14776 Dec 27 19:52 eyelock-detect.log
+drwxr-xr-x 5 runner runner  4096 Dec 27 19:52 root
