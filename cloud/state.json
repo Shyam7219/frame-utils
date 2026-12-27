@@ -18,7 +18,7 @@
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-27 19:09 UTC 1/eyelock-flow-v5a: QUEUED -> RUNNING; 3/eyelock-flow-v5b: QUEUED -> RUNNING; 4/eyelock-flow-v5c: QUEUED -> RUNNING",
+ "handled_wake": "2026-12-27 19:30 UTC 2/eyelock-detect: QUEUED -> RUNNING",
  "phase": "A-D launched: eyelock-detect v10 on acc2 (ident, flowcx3gn, flowcx3gn_fr; patch + native 2x detector). v5 a/b/c training on accts 1/3/4.",
  "next_actions": [
   "On eyelock-detect COMPLETE: download detect.json (job script, small), compare meet AUC + native AUC + sharp_core cue for flowcx3gn vs flowcx3gn_fr vs ident; write logs/research_r11/fullres_remap.md; email user if important. If fr meet AUC still >.72 after this: write logs/research_r11/v6_plan.md (resynthesis) + email.",
