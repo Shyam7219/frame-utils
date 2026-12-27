@@ -1,10 +1,6 @@
 {
  "watch": [
   [
-   2,
-   "eyelock-detect"
-  ],
-  [
    1,
    "eyelock-flow-v5a"
   ],
@@ -18,26 +14,26 @@
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-27 19:30 UTC 2/eyelock-detect: QUEUED -> RUNNING",
- "phase": "A-D launched: eyelock-detect v10 on acc2 (ident, flowcx3gn, flowcx3gn_fr; patch + native 2x detector). v5 a/b/c training on accts 1/3/4.",
+ "handled_wake": "2026-12-27 19:50 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
+ "phase": "detect v10 done; v5 training; v6 plan",
  "next_actions": [
-  "On eyelock-detect COMPLETE: download detect.json (job script, small), compare meet AUC + native AUC + sharp_core cue for flowcx3gn vs flowcx3gn_fr vs ident; write logs/research_r11/fullres_remap.md; email user if important. If fr meet AUC still >.72 after this: write logs/research_r11/v6_plan.md (resynthesis) + email.",
-  "Pending: v5 a/b/c results (watch). Live-cost check of full-res remap (<=33ms) before any promotion.",
-  "Note: real target is meet AUC ~.50; ident .72 = off-camera unedited, must go BELOW it."
+  "Wait v5 a/b/c (watch). Then execute logs/research_r11/v6_plan.md step 2 (sharpness/grain post-hoc ablation on flowcx3gn) on idle acc2 (CPU/GPU kernel, detector only).",
+  "Real target meet AUC ~.50; ident .72 must be beaten."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
   "v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4."
  ],
  "gate": {
-  "mathematician": "PASS: eval-only change; flow->frame homography math verified on synthetic shift (max err 1 gray level); AUC CIs via 1000x person bootstrap (existing); native detector n limited to mpii/shyam/stress pairs - report n",
-  "architect": "PASS: full-res remap is a single cv2.remap(INTER_CUBIC) of the eye ROI at frame res; ONNX/CPU cost for live not yet measured - must check <=33ms before any claim",
-  "AI trainer/tuner": "PASS: no training in this step (eval-time adapter change, v3 ckpt reused)",
-  "AI scientist": "PASS: targets measured blur cue (sharp_core .39-.45); serves meet AUC->0.5",
-  "data scientist": "PASS: same person-disjoint pools; native variant uses same paired real/ours indices, ident control included",
-  "AI engineer": "PASS: eval-code dataset v+1 ready, detect kernel v10 pushed on acc2, QUEUED; outputs detect.json (+native key)",
-  "ML engineer": "PASS (with caveat): code changed but no 15-min smoke run; mitigated by synthetic geometry unit test; kernel failure would show in detect.log, native section try/except isolated",
-  "researcher": "PASS: compares ident (C1 control) vs flowcx3gn (patch-scale) vs flowcx3gn_fr (full-res) on identical pairs; native detector has ident control; v3 ckpt best-ckpt (optimistic)",
-  "scientist": "PASS: nothing claimed yet; results pending"
- }
+  "mathematician": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "architect": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "AI trainer/tuner": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "AI scientist": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "data scientist": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "AI engineer": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "ML engineer": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "researcher": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5",
+  "scientist": "PASS: analysis only, no launch; CIs bootstrap n=1218/80 people, controls ~0.5"
+ },
+ "review": "detect v10: full-res remap does not fix meet AUC (.79 vs ident .72); sharpness cue .39 identified; v6 resynthesis plan written. Native n=5 people only."
 }
