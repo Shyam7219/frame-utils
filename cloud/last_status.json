@@ -1,6 +1,6 @@
 {
  "2/eyelock-detect": "QUEUED",
- "1/eyelock-flow-v5a": "QUEUED",
- "3/eyelock-flow-v5b": "QUEUED",
- "4/eyelock-flow-v5c": "QUEUED"
+ "1/eyelock-flow-v5a": "RUNNING",
+ "3/eyelock-flow-v5b": "RUNNING",
+ "4/eyelock-flow-v5c": "RUNNING"
 }

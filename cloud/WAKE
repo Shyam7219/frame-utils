@@ -14,3 +14,4 @@
 2026-12-27 16:47 UTC 1/eyelock-flow-v5a: None -> QUEUED; 3/eyelock-flow-v5b: None -> QUEUED; 4/eyelock-flow-v5c: None -> QUEUED
 2026-12-27 16:47 UTC manual: review of roundtrip conclusion -> do next_actions A-D (full-res remap + native-res detector) on acc2 while v5 trains.
 2026-12-27 17:07 UTC 2/eyelock-detect: COMPLETE -> QUEUED
+2026-12-27 19:09 UTC 1/eyelock-flow-v5a: QUEUED -> RUNNING; 3/eyelock-flow-v5b: QUEUED -> RUNNING; 4/eyelock-flow-v5c: QUEUED -> RUNNING
