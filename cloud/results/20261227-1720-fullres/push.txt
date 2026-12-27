@@ -1,0 +1,2 @@
+Kernel version 10 successfully pushed.  Please check progress at https://www.kaggle.com/code/KUSER2/eyelock-detect
+KUSER2/eyelock-detect has status "KernelWorkerStatus.QUEUED"
