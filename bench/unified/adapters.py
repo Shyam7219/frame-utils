@@ -110,7 +110,28 @@ class FlowTorch(Adapter):
                 flow, gain, res, mask, _ = s.m.fields(x, TF.cond_vec(tgt, ge, one), pr)
             out = ((s.m.warp(raw, flow) + 1) * gain - 1) + mask * res
         s.last_est = np.degrees(ge[0].cpu().numpy().astype(float)); s.last_flow_px = float(flow.abs().mean())
+        s.fields_np = dict(flow=flow[0].cpu().numpy(), gain=gain[0].float().cpu().numpy(), res=res[0].float().cpu().numpy(), mask=mask[0].float().cpu().numpy())
         return np.clip((out[0].clamp(-1, 1).cpu().numpy().transpose(1, 2, 0) + 1) * 127.5 + 0.5, 0, 255).astype(np.uint8)
+
+
+class FlowFullRes(FlowTorch):
+    """Same fields as FlowTorch (predicted on the 256x64 patch) but applied ONCE to the native-resolution frame: flow is carried to frame
+    coordinates through the patch homography and the original frame is resampled with INTER_CUBIC, so interpolation blur sits at frame-pixel
+    scale (far below patch scale when the eye is wider than 256 px). gain/res/mask are upsampled the same way. Eval-time only (no retrain).
+    edit_full(full, We, meta, mask) returns the full frame."""
+    def edit_full(s, full, We, meta, mask):
+        H, Wd = full.shape[:2]; We = We.astype(np.float64); s.edit(cv2.warpPerspective(full, We, (256, 64)), meta); f = s.fields_np
+        Winv = np.linalg.inv(We); up = lambda a: cv2.warpPerspective(a.astype(np.float32), Winv, (Wd, H), flags=cv2.INTER_LINEAR)
+        ys, xs = np.mgrid[0:H, 0:Wd]; Pq = np.stack([xs, ys, np.ones_like(xs)], -1).astype(np.float64) @ We.T; px, py = (Pq[..., 0] / Pq[..., 2]).astype(np.float32), (Pq[..., 1] / Pq[..., 2]).astype(np.float32)
+        fx = cv2.remap(f["flow"][0], px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); fy = cv2.remap(f["flow"][1], px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        Q = np.stack([px + fx, py + fy, np.ones_like(px)], -1).astype(np.float64) @ Winv.T; sx, sy = (Q[..., 0] / Q[..., 2]).astype(np.float32), (Q[..., 1] / Q[..., 2]).astype(np.float32)
+        warped = cv2.remap(full.astype(np.float32), sx, sy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) / 127.5 - 1
+        gain = up(f["gain"][0])[..., None]; res = np.stack([up(f["res"][c]) for c in range(3)], -1); m = up(f["mask"][0])[..., None]
+        # outside the patch support the up-sampled fields are 0: use identity there (gain 1, flow 0 via replicate, res 0)
+        sup = up(np.ones((64, 256), np.float32))[..., None]; gain = gain + (1 - sup)
+        out = (((warped + 1) * gain - 1) + m * res + 1) * 127.5
+        a = up(mask)[..., None]
+        return (full * (1 - a) + out * a).clip(0, 255).astype(np.uint8)
 
 
 class Precomputed(Adapter):
@@ -231,6 +252,7 @@ def make(spec):
     if kind == "onnx": return StedOnnx(name, arg)
     if kind == "pt": return StedTorch(name, arg)
     if kind == "flow": return FlowTorch(name, arg)
+    if kind == "frflow": return FlowFullRes(name, arg)
     if kind == "geowarp": return GeoWarp(name, filtered=(arg != "raw"))
     if kind == "pre": sp, _, path = arg.partition(":"); return Precomputed(name, sp, path)
     raise ValueError(spec)

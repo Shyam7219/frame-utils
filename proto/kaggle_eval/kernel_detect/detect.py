@@ -60,6 +60,8 @@ if _CXP and "DET_CANDS" not in os.environ:
     CANDS = (["ident=identity"] + [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3]) if (_CX3 and os.environ.get("DET_V3_ONLY", "1") == "1") else ["ident=identity", f"flow3gn=flow:{XD}/flow_seed2_best.pt:gn"] + [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")] + ([f"flowcx3gn=flow:{q}:gn" for q in _CX3] if _CX3 else [f"flowcx2gn=flow:{q}:gn" for q in _CXG("flow_cx2_best.pt")])
 _V4 = _CXG("flow_v4*_best.pt")   # v4 candidates (dataset eyelock-eval-cx4): ident + v3 ref + all v4 best ckpts
 if _V4: CANDS = ["ident=identity"] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3[:1]] + [f"{os.path.basename(q)[5:-8]}gn=flow:{q}:gn" for q in _V4]
+if KAG and _CX3 and "DET_CANDS" not in os.environ:   # r11 full-res check: v3 patch-scale vs v3 full-res single remap (twin shares the ckpt)
+    CANDS = ["ident=identity", f"flowcx3gn=flow:{_CX3[0]}:gn", f"flowcx3gn_fr=frflow:{_CX3[0]}:gn"]
 LOG = open(os.path.join(OUT, "detect.log"), "a")
 
 
@@ -70,6 +72,7 @@ def say(*a):
 def h8(s): return int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
 def rgb(b): return cv2.cvtColor(cv2.imdecode(np.frombuffer(b, np.uint8), 1), cv2.COLOR_BGR2RGB)
 def jpg(x, q=90): return rgb(cv2.imencode(".jpg", cv2.cvtColor(x, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, q])[1].tobytes())
+S2 = np.diag([2.0, 2.0, 1.0])
 def warp_e(full, We): return cv2.warpPerspective(full, We, (256, 64))
 
 
@@ -153,19 +156,22 @@ def calibrate(A, P):
         A.calibrate(set_name, cal)
 
 
-def gen(A, it, keep=False):
+def gen(A, it, keep=False, native=False):
     meta = dict(id=it["id"], set=it["set"], pid=it.get("s_pid", it["pid"]), gt=None, seq=None, t=0.0, lmk=None); A.reset()
     if "s" not in it:   # patch-space source
+        if native: return None
         if A.space != "eye256": return None
         eo = A.edit(it["img"], dict(meta, target=np.zeros(2))); m = CMASK[..., None]
         return np.clip(it["img"] * (1 - m) + eo * m + 0.5, 0, 255).astype(np.uint8)
     d = DS.load(it["s"], it["e"]); We, mask, tgt_e, _ = DS.eye_geom(d); meta["lmk"] = it["e"]["lmk512"]
-    if A.space == "eye256":
+    if hasattr(A, "edit_full"): full_out = A.edit_full(d["full"], We, dict(meta, target=tgt_e), mask)   # full-res single remap
+    elif A.space == "eye256":
         full_out = paste_back(d["full"], A.edit(warp_e(d["full"], We), dict(meta, target=tgt_e)), We, mask)
     else:
         crop = DS.crop_of(d)
         if crop is None: return None
         co = A.edit(crop, dict(meta, target=np.zeros(2))); full_out = co if it["set"] == "shyam" else paste_changed(d["full"], crop, co, d["Wc"])
+    if native: return cv2.warpPerspective(full_out, S2 @ We, (512, 128))   # native-res (2x patch) crop straight from the frame: paste blur / full-res artifacts stay visible
     return warp_e(full_out, We)
 
 
@@ -222,6 +228,9 @@ def folds_of(pid, src):
     for s_ in sorted(set(src)):
         for u in sorted({p for p, q in zip(pid, src) if q == s_}, key=h8): f[u] = k % NF; k += 1
     return np.array([f[p] for p in pid])
+
+
+def meet_n(x): return cv2.resize(jpg(cv2.resize(x, (128, 32), interpolation=cv2.INTER_AREA), 60), (512, 128), interpolation=cv2.INTER_CUBIC)   # native-res meet: same 128x32 / q60 bottleneck
 
 
 def meet(x): return cv2.resize(jpg(cv2.resize(x, (128, 32), interpolation=cv2.INTER_AREA), 60), (256, 64), interpolation=cv2.INTER_CUBIC)
@@ -398,6 +407,22 @@ def main():
                            [x["src"] for x in R_] + [oin[i]["src"] for i in keep], [x["mask"] for x in R_] + [oin[i]["mask"] for i in keep], name)
             if A.space == "crop512":   # video clip: calibrate on the shyam camera frames, like the scorecard
                 A.calibrate("video", [(DS.crop_of(DS.load(it["s"], it["e"])), dict(id=it["id"], set="video", pid="shyam", lmk=it["e"]["lmk512"])) for it in P["calib"] if it["set"] == "shyam"])
+            if os.environ.get("DET_NATIVE", "1") == "1" and any("s" in x for x in oin):   # C: native-res detector on frame-sourced items (mpii/shyam/stress), no cues
+                try:
+                    ids = [i for i in keep if "s" in oin[i]]; Xn, Rn = [], []
+                    for i in ids:
+                        o_ = gen(A, oin[i], native=True)
+                        if o_ is None: continue
+                        d_ = DS.load(real[i]["s"], real[i]["e"]); We_ = DS.eye_geom(d_)[0]; Xn.append((cv2.warpPerspective(d_["full"], S2 @ We_, (512, 128)), o_, i))
+                    if len(Xn) >= 20:
+                        Xa = [jpg(a) for a, _, _ in Xn]; Xb = [jpg(b) for _, b, _ in Xn]; ii = [i for _, _, i in Xn]
+                        Xnat = np.stack(Xa + Xb); yn = np.array([0] * len(Xn) + [1] * len(Xn)); pn = np.array([real[i]["pid"] for i in ii] + [oin[i]["pid"] for i in ii]); sn = np.array([real[i]["src"] for i in ii] + [oin[i]["src"] for i in ii])
+                        Mn = [real[i]["mask"] for i in ii] + [oin[i]["mask"] for i in ii]
+                        rn = detector_cv(Xnat, yn, pn, sn, Mn, name + "_native", cues=False)[0]
+                        rn["meet"] = detector_cv(np.stack([meet_n(x) for x in Xnat]), yn, pn, sn, Mn, name + "_native_meet", cues=False, EP=max(1, EP * 2 // 3))[0]["all"]
+                        r["native"] = rn
+                except Exception as ex:
+                    import traceback; say(f"!! native {name}: {ex}\n{traceback.format_exc()[-800:]}"); r["native"] = dict(error=str(ex))
             r["temporal"] = temporal(A, S); r["sec"] = round(time.time() - t1); res[name] = r
         except Exception as ex:
             import traceback; say(f"!! {name} failed: {ex}\n{traceback.format_exc()[-1500:]}"); res[name] = dict(error=str(ex))
