@@ -37,7 +37,14 @@ jobs:
             find "cloud/results/$n" -type f -size +2M -delete
           done
       - name: commit results
+        env:
+          U1: ${{ secrets.KAGGLE_1_USER }}
+          U2: ${{ secrets.KAGGLE_2_USER }}
+          U3: ${{ secrets.KAGGLE_3_USER }}
+          U4: ${{ secrets.KAGGLE_4_USER }}
         run: |
+          # public repo: scrub real Kaggle usernames from results before commit
+          for i in 1 2 3 4; do u=$(printenv U$i); [ -n "$u" ] && grep -rlF "$u" cloud/results 2>/dev/null | xargs -r sed -i "s/$u/KUSER$i/g"; done
           git config user.name kaggle-run; git config user.email actions@users.noreply.github.com
           git add cloud/results
           git diff --cached --quiet && exit 0
