@@ -59,6 +59,8 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
   - something only the user can do: a live camera test, a sign-up or login, or a real decision such as stop/continue or a big direction change.
 - Never notify for routine progress. At most 3 notifications per day.
 
+- **PUBLIC REPO (since 27 Dec):** never commit Kaggle usernames (write KUSER1..4; `kg` and orchestrator fill real names from secrets KAGGLE_n_USER), emails, keys, face data or personal info. Before every commit run: `git grep -nE "KGAT_|@gmail" && exit 1`. Kernel/dataset metadata ids use KUSERn/<slug>.
+
 ## Hard rules
 - Never use `benchdata/resnet18_gaze.onnx` (judge2) for training or model selection.
 - Kaggle kernels and datasets PRIVATE only.

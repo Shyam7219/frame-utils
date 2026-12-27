@@ -9,3 +9,4 @@
 2026-12-27 12:31 UTC 2/eyelock-flow-v5smoke: QUEUED -> RUNNING
 2026-12-27 12:51 UTC 2/eyelock-flow-v5smoke: RUNNING -> COMPLETE
 2026-12-27 16:32 UTC 2/eyelock-detect: QUEUED -> COMPLETE
+2026-12-27 16:36 UTC manual: Actions back (repo public as frame-utils). Do next_actions: revised v5 (v3-A base, W_SPEC 0 vs 1) on free accts 1/3/4 with 9-role gate + smoke, and score v3 B + C/D on full detector (acc2).
