@@ -26,15 +26,16 @@
   "v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4."
  ],
  "gate": {
-  "mathematician": "PASS: diag uses per-pixel log(lapvar_out/lapvar_in) (9x9 box, +1 eps) and Pearson corr with flow Jacobian det over core mask; n=200 random frame-sourced items (seed 0), no CI claimed for corr yet",
-  "architect": "PASS: analysis-only kernel, no change to live pipeline; v3 FlowNet already measured 6.8 ms/frame CPU (notes)",
-  "AI trainer/tuner": "PASS: no training in this job; uses existing flow_cx3_best.pt (v3 ckpt, selected on val earlier), no new ckpt selection",
-  "AI scientist": "PASS: targets measured cue sharp_core_vs_skin AUC .39 (flowcx3gn_fr .398 vs patch .392); H2/H3 outcome decides pixel-move vs synthesis for v6",
-  "data scientist": "PASS: items drawn from detect.pools() ours_in (person-disjoint handling unchanged, per-pid class-count assert in detect); frame-sourced only (col/eott/mpii/shyam)",
-  "AI engineer": "PASS: diag.py imports detect.py (copied by job), datasets same 10 as detect kernel (cx5 incl); H1 reports mean |fr-patch| px diff with fr_path_used flag (>0.05); per-item try/except logs errors",
-  "ML engineer": "PASS: smoke skipped as no training/GPU hours of value: eval-only new script, first push is itself the smoke; failures show in log tail, N=200 caps runtime",
-  "researcher": "PASS: tests H1 fr path unused (refuted if fr_vs_patch>0.05), H2 magnification (supported if corr(det,sharploss)<-0.2 or sharp_in_stretch << sharp_in_compress), H3 smear at flow~0 (supported if sharp_flow_lt02 clearly <0); control = flow<0.2px region",
-  "scientist": "PASS: claims limited to 200 items on v3 ckpt; not proven: causal link, v5 ckpts, detector-level effect (diag measures pixel sharpness not AUC)"
+  "mathematician": "PASS: no loss/metric involved; probe reports 1 matmul timing (4096^2 bf16, 20 reps) only",
+  "architect": "PASS: diagnostic only, touches 0 files of the live pipeline; decides if TPU (20 h/week/acct) can join the GPU pool",
+  "AI trainer/tuner": "PASS: no training; 0 checkpoints produced or selected",
+  "AI scientist": "PASS: answers infra question (TPU via API yes/no) that gates using 4x20=80 extra accel h/week; no model claim",
+  "data scientist": "PASS: 0 datasets attached, no face data leaves the account; dataset_sources=[]",
+  "AI engineer": "PASS: 2 Mac probes (CLI 2.2.5, TpuV5E8/TpuV6E8) ran on CPU with TPU quota 0.00h; this run tests CLI 2.2.6 on GitHub runner to rule out client version",
+  "ML engineer": "PASS: script is 20 lines, already ran clean 2x on Kaggle CPU; runtime <=10 min",
+  "researcher": "PASS: hypothesis = old CLI ignored TPU; refuted if JAX still shows 1 cpu device and quota stays 0.00h",
+  "scientist": "PASS: will report exactly devices count + quota used; claim TPU usable only if devices>=8 TPU"
  },
- "review": "diag job written 28 Dec: H1-H3 on v3 ckpt, kernel eyelock-diag acc2; decision rule in researcher gate line"
+ "review": "diag job written 28 Dec: H1-H3 on v3 ckpt, kernel eyelock-diag acc2; decision rule in researcher gate line",
+ "gate_job": "20261228-1300-tpuprobe"
 }
