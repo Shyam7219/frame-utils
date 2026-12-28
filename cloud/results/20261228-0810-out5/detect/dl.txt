@@ -1,0 +1,129 @@
+Downloading mpii_.pkl to /tmp/o_detect/detect/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 63.0MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cache/mpii_.pkl
+Downloading shyam_.pkl to /tmp/o_detect/detect/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 17.8MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cache/shyam_.pkl
+Downloading stress_.pkl to /tmp/o_detect/detect/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 106MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cache/stress_.pkl
+Downloading video_.pkl to /tmp/o_detect/detect/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 8.64MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cache/video_.pkl
+Downloading cam_C0.npy to /tmp/o_detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 5.12MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cam_C0.npy
+Downloading cam_C1.npy to /tmp/o_detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 6.64MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cam_C1.npy
+Downloading cam_flowcx3gn.npy to /tmp/o_detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 23.2MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cam_flowcx3gn.npy
+Downloading cam_flowcx3gn_fr.npy to /tmp/o_detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 5.03MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cam_flowcx3gn_fr.npy
+Downloading cam_ident.npy to /tmp/o_detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 28.0MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/cam_ident.npy
+Downloading detect.json to /tmp/o_detect/detect
+  0%|          | 0.00/14.8k [00:00<?, ?B/s]100%|██████████| 14.8k/14.8k [00:00<00:00, 13.5MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/detect.json
+Downloading detect.log to /tmp/o_detect/detect
+  0%|          | 0.00/7.57k [00:00<?, ?B/s]100%|██████████| 7.57k/7.57k [00:00<00:00, 42.6MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/detect.log
+Downloading oof_C0.npz to /tmp/o_detect/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 36.6MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/oof_C0.npz
+Downloading oof_C1.npz to /tmp/o_detect/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 33.3MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/oof_C1.npz
+Downloading oof_C2.npz to /tmp/o_detect/detect
+  0%|          | 0.00/3.43k [00:00<?, ?B/s]100%|██████████| 3.43k/3.43k [00:00<00:00, 22.8MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/oof_C2.npz
+Downloading oof_flowcx3gn.npz to /tmp/o_detect/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 52.8MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/oof_flowcx3gn.npz
+Downloading oof_flowcx3gn_fr.npz to /tmp/o_detect/detect
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 53.9MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/oof_flowcx3gn_fr.npz
+Downloading oof_ident.npz to /tmp/o_detect/detect
+  0%|          | 0.00/12.4k [00:00<?, ?B/s]100%|██████████| 12.4k/12.4k [00:00<00:00, 47.8MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/oof_ident.npz
+Downloading sheet_flowcx3gn.jpg to /tmp/o_detect/detect
+  0%|          | 0.00/82.5k [00:00<?, ?B/s]100%|██████████| 82.5k/82.5k [00:00<00:00, 29.5MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/sheet_flowcx3gn.jpg
+Downloading sheet_flowcx3gn_fr.jpg to /tmp/o_detect/detect
+  0%|          | 0.00/82.7k [00:00<?, ?B/s]100%|██████████| 82.7k/82.7k [00:00<00:00, 20.6MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/sheet_flowcx3gn_fr.jpg
+Downloading sheet_ident.jpg to /tmp/o_detect/detect
+  0%|          | 0.00/84.2k [00:00<?, ?B/s]100%|██████████| 84.2k/84.2k [00:00<00:00, 19.2MB/s]
+
+Output file downloaded to /tmp/o_detect/detect/sheet_ident.jpg
+Downloading adapters.cpython-313.pyc to /tmp/o_detect/root/bench/unified/__pycache__
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 17.6MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to /tmp/o_detect/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 53.8MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to /tmp/o_detect/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 38.0MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to /tmp/o_detect/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 44.5MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/adapters.py
+Downloading core.py to /tmp/o_detect/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 52.7MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/core.py
+Downloading datasets.py to /tmp/o_detect/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 53.3MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/o_detect/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 61.2MB/s]
+
+Output file downloaded to /tmp/o_detect/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/o_detect/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 35.6MB/s]
+
+Output file downloaded to /tmp/o_detect/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to /tmp/o_detect/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 6.17MB/s]
+
+Output file downloaded to /tmp/o_detect/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to /tmp/o_detect/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 16.7MB/s]
+
+Output file downloaded to /tmp/o_detect/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to /tmp/o_detect/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 19.6MB/s]
+
+Output file downloaded to /tmp/o_detect/root/train/export_onnx.py
+Kernel log downloaded to /tmp/o_detect/eyelock-detect.log 
+total 24
+drwxr-xr-x 3 runner runner  4096 Dec 28 07:58 detect
+-rw-r--r-- 1 runner runner 14765 Dec 28 07:58 eyelock-detect.log
+drwxr-xr-x 5 runner runner  4096 Dec 28 07:58 root

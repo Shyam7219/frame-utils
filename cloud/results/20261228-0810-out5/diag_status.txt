@@ -1,0 +1,1 @@
+KUSER2/eyelock-diag has status "KernelWorkerStatus.RUNNING"
