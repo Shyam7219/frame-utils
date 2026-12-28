@@ -1,0 +1,7 @@
+total 3528
+-rw-r--r-- 1 runner runner 601529 Dec 28 03:41 flow_v5a0_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 03:41 flow_v5a1_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 03:41 flow_v5b0_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 03:41 flow_v5b1_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 03:41 flow_v5c0_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 03:41 flow_v5c1_best.pt
