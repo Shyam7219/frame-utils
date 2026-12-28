@@ -26,7 +26,8 @@ st = json.load(open(f"{D}/state.json"))
 lp = f"{D}/last_status.json"
 last = json.load(open(lp)) if os.path.exists(lp) else {}
 cur, changes = {}, []
-for n, slug in st.get("watch", []):
+def _pair(w): return (int(w.split("/", 1)[0]), w.split("/", 1)[1]) if isinstance(w, str) else (int(w[0]), w[1])   # accepts "2/slug" too
+for n, slug in map(_pair, st.get("watch", [])):
     k = f"{n}/{slug}"; s = status(n, slug)
     if s == "UNKNOWN": s = last.get(k, "UNKNOWN")  # network blip: keep old value, never wake for it
     cur[k] = s
