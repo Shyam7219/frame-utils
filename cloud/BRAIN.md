@@ -77,3 +77,5 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
   - no exploratory wandering;
   - finish a wake in as few steps as possible.
 - If the Kaggle weekly GPU quota is hit on all accounts, set `wake_at` to the reset time and stop.
+
+- **Output fetch keeps cfg dirs (28 Dec bug):** 2-config kernels write /kaggle/working/cfg0 and cfg1; never `find ... -exec cp` into one dir (v6out lost half the logs). Copy to $OUT/<slug>/cfg$k/.
