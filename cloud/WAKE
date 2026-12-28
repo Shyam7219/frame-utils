@@ -21,3 +21,4 @@
 2026-12-28 05:15 UTC manual: acc2 scoring COMPLETE (watch format was broken) -> re-push v5 scoring + sharpmatch ablation now
 2026-12-28 05:20 UTC manual: run PRIORITY DIAG H1-H3 (why full-res remap did not help) + new no-copy-paste gate rule
 2026-12-28 07:51 UTC 2/eyelock-detect: None -> COMPLETE; 2/eyelock-unified-eval: None -> COMPLETE; 2/eyelock-diag: None -> ERROR
+2026-12-28 07:57 UTC 2/eyelock-diag: ERROR -> RUNNING
