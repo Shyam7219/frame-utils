@@ -10,7 +10,8 @@
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
   "v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4.",
-  "28 Dec v5 unified-eval (mean abs gaze deg, mpii/sj40): flow3gn 5.61/6.47, flowcx3gn 6.24/6.06, v5a0 5.65/5.77, v5a1 5.81/6.06, v5b0 5.66/6.06, v5b1 5.76/6.44, v5c0 5.31/6.30, v5c1 6.07/6.03; before 11.76/12.46. No v5 ckpt reaches 3deg or clearly beats v3 (CIs ~+-0.3 frames). detect.json holds only ident/flowcx3gn(.786 meet)/fr(.789), v5 ckpts NOT detector-scored. Best-ckpt picks are optimistic."
+  "28 Dec v5 unified-eval (mean abs gaze deg, mpii/sj40): flow3gn 5.61/6.47, flowcx3gn 6.24/6.06, v5a0 5.65/5.77, v5a1 5.81/6.06, v5b0 5.66/6.06, v5b1 5.76/6.44, v5c0 5.31/6.30, v5c1 6.07/6.03; before 11.76/12.46. No v5 ckpt reaches 3deg or clearly beats v3 (CIs ~+-0.3 frames). detect.json holds only ident/flowcx3gn(.786 meet)/fr(.789), v5 ckpts NOT detector-scored. Best-ckpt picks are optimistic.",
+  "28 Dec TPU: 7 API variants (incl. Kaggle #1197 recipe, CLI 2.2.6) all ran on CPU, TPU quota 0.00h. Opened github.com/Kaggle/kaggle-cli/issues/1294. On daily run: curl -s https://api.github.com/repos/Kaggle/kaggle-cli/issues/1294/comments ; if a Kaggle staff reply gives a recipe, test it (gate!) and email user. NEVER automate the Kaggle web UI (ToS, ban risk)."
  ],
  "gate": {
   "mathematician": "PASS: diag computes Pearson corr of sharpness loss vs flow divergence over N=200 samples; n=200 gives CI half-width ~0.14 at r=0.3, bootstrap reported",
