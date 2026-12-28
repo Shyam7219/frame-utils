@@ -2,24 +2,17 @@
  "watch": [
   [
    2,
-   "eyelock-detect"
-  ],
-  [
-   2,
-   "eyelock-unified-eval"
-  ],
-  [
-   2,
    "eyelock-diag"
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 05:20 UTC manual: run PRIORITY DIAG H1-H3 (why full-res remap did not help) + new no-copy-paste gate rule",
- "phase": "PRIORITY DIAG pushed (eyelock-diag acc2); v5 scoring still running",
+ "handled_wake": "2026-12-28 07:57 UTC 2/eyelock-diag: ERROR -> RUNNING",
+ "phase": "v5 gaze scored (no gain); diag relaunched after fix (QUEUED acc2)",
  "next_actions": [
   "PRIORITY DIAG (Mac review 28 Dec of detect v10): flowcx3gn_fr = .792 meet / sharp .398 ~= flowcx3gn .788 / .392 even on Columbia (eyes >> 256 px, 56 of 81 ppl) -> interpolation is NOT the main blur. Hypotheses: (H1) fr path silently not used -> AI engineer: report mean |fr - patch-path| pixel diff on 20 samples, must be > 0; (H2) MAGNIFICATION blur: moving the iris stretches sclera/lid texture where flow divergence > 0 -> measure per-pixel sharpness loss vs local flow divergence on 200 samples (corr); (H3) pixel L1/L2 loss regression-to-mean makes the flow smear texture -> compare sharp cue at it 0 vs best ckpt. Cheap CPU/GPU job on acc2, no training. Result decides: H2/H3 true -> pixel-moving cannot be undetectable -> v6 must SYNTHESIZE detail (generator adds high-freq texture in stretched regions), not stronger adversary.",
-  "When detect/unified-eval finish: read results, compare v5 ckpts vs ident .72 + v3 ref, report with CIs (best-ckpt = optimistic).",
-  "Sharpmatch ablation (flowcx3gn+sharpmatch, post-hoc unsharp/grain matched to skin Laplacian var + noise) NOT yet implemented in detect.py; add after v5 scoring, run on idle accts 1/3/4 (CPU/GPU)."
+  "Sharpmatch ablation (flowcx3gn+sharpmatch, post-hoc unsharp/grain matched to skin Laplacian var + noise) NOT yet implemented in detect.py; add after v5 scoring, run on idle accts 1/3/4 (CPU/GPU).",
+  "v5 gaze mpii (4 ppl, CI people): v5c0 5.31 best, v5a0 5.65, v5b0 5.66, v5a1 5.81, v5b1 5.76, v5c1 6.07 vs flow3gn 5.61, flowcx3gn 6.24; floor 3 -> NO real gain (best-ckpt optimistic). detect.json from acc2 is still old (ident/flowcx3gn/_fr only; no v5 keys) -> v5 detect scoring NOT done; relaunch detect with v5 ckpts on an idle acct.",
+  "When eyelock-diag finishes: fetch via job (kg 2 kernels output), decide H1-H3, write logs/research_r11/diag.md, email user the verdict."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
