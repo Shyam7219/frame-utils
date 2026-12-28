@@ -37,3 +37,4 @@
 2026-12-28 17:28 UTC 2/eyelock-detect: QUEUED -> RUNNING; 2/eyelock-unified-eval: QUEUED -> RUNNING; 2/eyelock-pilot-celebagaze: RUNNING -> COMPLETE
 2026-12-28 17:49 UTC 2/eyelock-detect: RUNNING -> COMPLETE; 1/eyelock-flow-v6d: QUEUED -> RUNNING; 3/eyelock-flow-v6e: QUEUED -> RUNNING; 4/eyelock-flow-v6f: QUEUED -> RUNNING; 1/eyelock-resynth-v7a: QUEUED -> RUNNING; 3/eyelock-resynth-v7b: QUEUED -> RUNNING; 4/eyelock-resynth-v7c: QUEUED -> RUNNING
 2026-12-28 18:09 UTC 2/eyelock-unified-eval: RUNNING -> COMPLETE
+2026-12-28 20:52 UTC 1/eyelock-flow-v6d: RUNNING -> COMPLETE; 3/eyelock-flow-v6e: RUNNING -> COMPLETE; 4/eyelock-flow-v6f: RUNNING -> COMPLETE
