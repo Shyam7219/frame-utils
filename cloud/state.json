@@ -1,6 +1,5 @@
 {
  "watch": [
-  "2/eyelock-detect",
   "2/eyelock-unified-eval",
   "1/eyelock-flow-v6d",
   "3/eyelock-flow-v6e",
@@ -10,7 +9,7 @@
   "4/eyelock-resynth-v7c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 17:28 UTC 2/eyelock-detect: QUEUED -> RUNNING; 2/eyelock-unified-eval: QUEUED -> RUNNING; 2/eyelock-pilot-celebagaze: RUNNING -> COMPLETE",
+ "handled_wake": "2026-12-28 17:49 UTC 2/eyelock-detect: RUNNING -> COMPLETE; 1/eyelock-flow-v6d: QUEUED -> RUNNING; 3/eyelock-flow-v6e: QUEUED -> RUNNING; 4/eyelock-flow-v6f: QUEUED -> RUNNING; 1/eyelock-resynth-v7a: QUEUED -> RUNNING; 3/eyelock-resynth-v7b: QUEUED -> RUNNING; 4/eyelock-resynth-v7c: QUEUED -> RUNNING",
  "phase": "data pilot stage 1: 4 CPU kernels launched on acc2 (job 20261228-1700-pilotlaunch); v7 a/b/c + v6d/e/f still watched",
  "next_actions": [
   "PILOT stage1 results (reports in logs/research_r11/pilot_*.json): DIRL gate pass but only 17 frames/5 ppl (face_rate 0.005 on 1080x1920, eyes 124px -> face detector fails on big frames; downscale to ~720p/crop then rerun; mae 4.5deg ok). UTMV gate FAIL (per-camera corr ~0 or negative, mae 13deg; 18% face rate -> fix camera-pose->gaze transform / use cparams per camera, rerun). AVA gate pass but pseudo labels only, 5 near-camera frames of 2357 (little use for near-cam). CelebaGaze still RUNNING. None adopted for ablation yet; next: fix DIRL downscale + UTMV transform, rerun CPU kernels on acc2, then ablations.",
