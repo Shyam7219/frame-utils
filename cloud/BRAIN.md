@@ -42,6 +42,7 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
   - researcher: compare against previous best + controls (real-vs-real ~0.5, identity floor); no cherry-picked ckpt without saying "best-ckpt, optimistic";
   - scientist: claims match evidence; report numbers with CIs; say what is NOT proven.
   - **No copy-paste gate:** each role's line must be DIFFERENT and cite a concrete number, file or check it actually ran. Identical/boilerplate lines = gate FAIL. "Eval-only change" still needs: AI engineer proves the new code path ran (e.g. output pixel diff vs old path > 0), researcher states which hypothesis the run tests and what result would refute it.
+  - **Enforced by the runner:** any job containing `kernels push` or `datasets create/version` runs `cloud/gate_check.py <job>` first. Set `state.json["gate_job"]` = the job file name (no .sh) and write a fresh gate for it. On fail the log says `GATE FAIL` with reasons and nothing launches.
   - At the end of each phase, run a reviewer pass over the whole chain; put the verdict in `state.json["review"]`.
   - Email reports must include a one-line gate summary (e.g. "gate 9/9 PASS").
 - Write results to `logs/research_r11/*.md`.

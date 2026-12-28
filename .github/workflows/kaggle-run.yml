@@ -32,6 +32,9 @@ jobs:
             [ -e "$j" ] || continue
             n=$(basename "$j" .sh); [ -e "cloud/results/$n.log" ] && continue
             mkdir -p "cloud/results/$n"
+            if grep -qE "kernels +push|datasets +(create|version)" "$j" && ! python cloud/gate_check.py "$n" > "/tmp/$n.gate" 2>&1; then
+              { cat "/tmp/$n.gate"; echo "exit=gate"; } > "cloud/results/$n.log"; continue
+            fi
             ( export OUT="cloud/results/$n"; timeout 100m bash -e -c 'source cloud/kg.sh; source "$0"' "$j" ) > "/tmp/$n.log" 2>&1; echo "exit=$?" >> "/tmp/$n.log"
             grep -v -E "KGAT_" "/tmp/$n.log" | tail -300 > "cloud/results/$n.log"
             find "cloud/results/$n" -type f -size +2M -delete
