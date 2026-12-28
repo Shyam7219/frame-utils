@@ -1,0 +1,46 @@
+itch\": {\n"}
+,{"stream_name":"stdout","time":1215.90249581,"data":"      \"slope\": 0.842,\n"}
+,{"stream_name":"stdout","time":1215.902503017,"data":"      \"r\": 0.88\n"}
+,{"stream_name":"stdout","time":1215.902506517,"data":"     },\n"}
+,{"stream_name":"stdout","time":1215.902509883,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":1215.902519441,"data":"      \"slope\": 0.701,\n"}
+,{"stream_name":"stdout","time":1215.902521919,"data":"      \"r\": 0.79\n"}
+,{"stream_name":"stdout","time":1215.9025243,"data":"     }\n"}
+,{"stream_name":"stdout","time":1215.902526563,"data":"    },\n"}
+,{"stream_name":"stdout","time":1215.902528803,"data":"    \"leak_vs_truth\": {\n"}
+,{"stream_name":"stdout","time":1215.902531516,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":1215.902568052,"data":"      \"slope\": 0.177,\n"}
+,{"stream_name":"stdout","time":1215.902571914,"data":"\n"}
+,{"stream_name":"stdout","time":1215.902575298,"data":"\n"}
+,{"stream_name":"stdout","time":1215.902578738,"data":"\u003e\u003e compare mf5_acc1 flow3gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1216.338425958,"data":"{}\n"}
+,{"stream_name":"stdout","time":1216.33845247,"data":"\n"}
+,{"stream_name":"stdout","time":1216.338457746,"data":"\u003e\u003e compare mf5_acc1 flowcx3gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1216.785097592,"data":"{}\n"}
+,{"stream_name":"stdout","time":1216.785134058,"data":"\n"}
+,{"stream_name":"stdout","time":1216.785137708,"data":"\u003e\u003e compare mf5_acc1 v5a0gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1217.221637993,"data":"{}\n"}
+,{"stream_name":"stdout","time":1217.221663036,"data":"\n"}
+,{"stream_name":"stdout","time":1217.221667154,"data":"\u003e\u003e compare mf5_acc1 v5a1gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1217.647753935,"data":"{}\n"}
+,{"stream_name":"stdout","time":1217.647782314,"data":"\n"}
+,{"stream_name":"stdout","time":1217.647785631,"data":"\u003e\u003e compare mf5_acc1 v5b0gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1218.070936343,"data":"{}\n"}
+,{"stream_name":"stdout","time":1218.070963071,"data":"\n"}
+,{"stream_name":"stdout","time":1218.070967501,"data":"\u003e\u003e compare mf5_acc1 v5b1gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1218.525634682,"data":"{}\n"}
+,{"stream_name":"stdout","time":1218.525660826,"data":"\n"}
+,{"stream_name":"stdout","time":1218.525665575,"data":"\u003e\u003e compare mf5_acc1 v5c0gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1218.954894739,"data":"{}\n"}
+,{"stream_name":"stdout","time":1218.954923904,"data":"\n"}
+,{"stream_name":"stdout","time":1218.954928235,"data":"\u003e\u003e compare mf5_acc1 v5c1gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":1219.399041284,"data":"{}\n"}
+,{"stream_name":"stdout","time":1219.399072596,"data":"\n"}
+,{"stream_name":"stdout","time":1219.399086168,"data":"done; outputs in /kaggle/working/unified\n"}
+,{"stream_name":"stderr","time":1221.792131339,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1221.792166202,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1222.061856438,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1222.061904626,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1223.002212285,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1223.593913085,"data":"[NbConvertApp] Writing 308976 bytes to __results__.html\n"}
+]

@@ -1,0 +1,3 @@
+Kernel log downloaded to /tmp/o_diag/eyelock-diag.log 
+total 4
+-rw-r--r-- 1 runner runner 1194 Dec 28 07:52 eyelock-diag.log
