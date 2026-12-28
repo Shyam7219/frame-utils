@@ -1,13 +1,10 @@
 {
- "watch": [
-  "1/eyelock-resynth-v7a",
-  "3/eyelock-resynth-v7b",
-  "4/eyelock-resynth-v7c"
- ],
+ "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-28 20:52 UTC 1/eyelock-flow-v6d: RUNNING -> COMPLETE; 3/eyelock-flow-v6e: RUNNING -> COMPLETE; 4/eyelock-flow-v6f: RUNNING -> COMPLETE",
- "phase": "data pilot stage 1: 4 CPU kernels launched on acc2 (job 20261228-1700-pilotlaunch); v7 a/b/c + v6d/e/f still watched",
+ "handled_wake": "2026-12-28 21:13 UTC 1/eyelock-resynth-v7a: RUNNING -> COMPLETE; 3/eyelock-resynth-v7b: RUNNING -> COMPLETE; 4/eyelock-resynth-v7c: RUNNING -> COMPLETE",
+ "phase": "v6d/e/f + v7a/b/c finished; internal-val summary written (logs/research_r11/v6def_v7abc_val.md); unified-eval/detect scoring pending (needs resynth adapter + gated dataset job)",
  "next_actions": [
+  "28 Dec night: v6d/e/f + v7a/b/c val-only summary shows plateau (cam_deg 3.1-3.7, probe_auc_meet 0.65-0.74, v7 resynth not better than v6). Scoring on held-out sets still TODO: (a) add arch=resynth kind to bench/unified/adapters.py + eval-code dataset (new code path -> needs 15-min smoke), (b) one gated job to version ckpts of v6d/e/f(+v7) into eval dataset, then unified-eval+detect on acc2. Consider whether another run of the same recipe is worth GPU quota; waiting on Shyam's direction.",
   "v6d/e/f scoring: in ONE job download cfg0/cfg1 best ckpts of v6d/e/f, version them into a dataset, run unified-eval + detect on acc2 (smoke-free: eval code unchanged). Compare vs v3 (5.61/6.47) and v6a0 (5.69/6.12). Do together with v7 scoring when v7a/b/c finish to save GPU quota.",
   "PILOT stage1 results (reports in logs/research_r11/pilot_*.json): DIRL gate pass but only 17 frames/5 ppl (face_rate 0.005 on 1080x1920, eyes 124px -> face detector fails on big frames; downscale to ~720p/crop then rerun; mae 4.5deg ok). UTMV gate FAIL (per-camera corr ~0 or negative, mae 13deg; 18% face rate -> fix camera-pose->gaze transform / use cparams per camera, rerun). AVA gate pass but pseudo labels only, 5 near-camera frames of 2357 (little use for near-cam). CelebaGaze still RUNNING. None adopted for ablation yet; next: fix DIRL downscale + UTMV transform, rerun CPU kernels on acc2, then ablations.",
   "SPEED (user: make it fast): main trainers now have PREFETCH. In ALL new launches (v8, data pilot) set env PREFETCH 8 PF_THREADS 3; log line '[speed] it N data_wait X ms/it' shows CPU wait -> report it. Pilot ablations: 2 cfgs per kernel, HOURS 1. If a kernel is QUEUED >2 h while another account has a free slot, move the job there.",
