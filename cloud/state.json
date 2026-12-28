@@ -8,15 +8,13 @@
   "1/eyelock-resynth-v7a",
   "3/eyelock-resynth-v7b",
   "4/eyelock-resynth-v7c",
-  "2/eyelock-pilot-dirl",
-  "2/eyelock-pilot-utmv",
-  "2/eyelock-pilot-ava",
   "2/eyelock-pilot-celebagaze"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28T16:45:29Z wake: data pilot on main, launch CPU sample kernels now (acc2, CPU only)",
+ "handled_wake": "2026-12-28 17:08 UTC 2/eyelock-pilot-dirl: None -> COMPLETE; 2/eyelock-pilot-utmv: None -> COMPLETE; 2/eyelock-pilot-ava: None -> COMPLETE; 2/eyelock-pilot-celebagaze: None -> RUNNING",
  "phase": "data pilot stage 1: 4 CPU kernels launched on acc2 (job 20261228-1700-pilotlaunch); v7 a/b/c + v6d/e/f still watched",
  "next_actions": [
+  "PILOT stage1 results (reports in logs/research_r11/pilot_*.json): DIRL gate pass but only 17 frames/5 ppl (face_rate 0.005 on 1080x1920, eyes 124px -> face detector fails on big frames; downscale to ~720p/crop then rerun; mae 4.5deg ok). UTMV gate FAIL (per-camera corr ~0 or negative, mae 13deg; 18% face rate -> fix camera-pose->gaze transform / use cparams per camera, rerun). AVA gate pass but pseudo labels only, 5 near-camera frames of 2357 (little use for near-cam). CelebaGaze still RUNNING. None adopted for ablation yet; next: fix DIRL downscale + UTMV transform, rerun CPU kernels on acc2, then ablations.",
   "SPEED (user: make it fast): main trainers now have PREFETCH. In ALL new launches (v8, data pilot) set env PREFETCH 8 PF_THREADS 3; log line '[speed] it N data_wait X ms/it' shows CPU wait -> report it. Pilot ablations: 2 cfgs per kernel, HOURS 1. If a kernel is QUEUED >2 h while another account has a free slot, move the job there.",
   "AUTO-TRAIN (user order 28 Dec, no need to ask): the moment any dataset PASSES the pilot adoption rule (cam_deg -0.2 or probe_meet -0.02, nothing worse, judged on sj40+p11/p12+shyam only), launch full training right away in the next free slot: best current model (v7 if it beat v6c, else v6c env) + SaccadeJS (if v8 helped) + every passed dataset at its pilot share, HOURS 3, 2 cfgs/kernel, PREFETCH 8, full 9-role gate. Do not wait for other pilots to finish; add later passers in the next run. Then detector + unified-eval on acc2 and email Shyam. Never promote to the live app without Shyam's live test.",
   "DATA PILOT stage 1 launched (steps 1-3 done; celebagaze now self-downloads via modelscope, may need fix from ms_error/ms_listing in report). NEXT when kernels finish: (4) fetch outputs, commit ONLY report.json per kernel (npz/montage never git); fix UTMV/AVA parsing if report shows errors and rerun; (5) passing sets -> apply train/pilot/apply_trainer_patch.py and run 1 h GPU ablations per data_pilot.md (PREFETCH 8 PF_THREADS 3). Email Shyam pass/fail per dataset.",
