@@ -7,16 +7,16 @@
  ],
  "wake_at": null,
  "handled_wake": "2026-12-28 07:57 UTC 2/eyelock-diag: ERROR -> RUNNING",
- "phase": "v5 gaze scored (no gain); diag relaunched after fix (QUEUED acc2)",
+ "phase": "v5 scored (gaze no gain); waiting on eyelock-diag (acc2 RUNNING)",
  "next_actions": [
-  "PRIORITY DIAG (Mac review 28 Dec of detect v10): flowcx3gn_fr = .792 meet / sharp .398 ~= flowcx3gn .788 / .392 even on Columbia (eyes >> 256 px, 56 of 81 ppl) -> interpolation is NOT the main blur. Hypotheses: (H1) fr path silently not used -> AI engineer: report mean |fr - patch-path| pixel diff on 20 samples, must be > 0; (H2) MAGNIFICATION blur: moving the iris stretches sclera/lid texture where flow divergence > 0 -> measure per-pixel sharpness loss vs local flow divergence on 200 samples (corr); (H3) pixel L1/L2 loss regression-to-mean makes the flow smear texture -> compare sharp cue at it 0 vs best ckpt. Cheap CPU/GPU job on acc2, no training. Result decides: H2/H3 true -> pixel-moving cannot be undetectable -> v6 must SYNTHESIZE detail (generator adds high-freq texture in stretched regions), not stronger adversary.",
-  "Sharpmatch ablation (flowcx3gn+sharpmatch, post-hoc unsharp/grain matched to skin Laplacian var + noise) NOT yet implemented in detect.py; add after v5 scoring, run on idle accts 1/3/4 (CPU/GPU).",
+  "Read eyelock-diag result when COMPLETE (H1-H3) and decide v6 direction; then detect-score v5 ckpts if still relevant.",
   "v5 gaze mpii (4 ppl, CI people): v5c0 5.31 best, v5a0 5.65, v5b0 5.66, v5a1 5.81, v5b1 5.76, v5c1 6.07 vs flow3gn 5.61, flowcx3gn 6.24; floor 3 -> NO real gain (best-ckpt optimistic). detect.json from acc2 is still old (ident/flowcx3gn/_fr only; no v5 keys) -> v5 detect scoring NOT done; relaunch detect with v5 ckpts on an idle acct.",
   "When eyelock-diag finishes: fetch via job (kg 2 kernels output), decide H1-H3, write logs/research_r11/diag.md, email user the verdict."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
-  "v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4."
+  "v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4.",
+  "28 Dec v5 unified-eval (mean abs gaze deg, mpii/sj40): flow3gn 5.61/6.47, flowcx3gn 6.24/6.06, v5a0 5.65/5.77, v5a1 5.81/6.06, v5b0 5.66/6.06, v5b1 5.76/6.44, v5c0 5.31/6.30, v5c1 6.07/6.03; before 11.76/12.46. No v5 ckpt reaches 3deg or clearly beats v3 (CIs ~+-0.3 frames). detect.json holds only ident/flowcx3gn(.786 meet)/fr(.789), v5 ckpts NOT detector-scored. Best-ckpt picks are optimistic."
  ],
  "gate": {
   "mathematician": "PASS: diag computes Pearson corr of sharpness loss vs flow divergence over N=200 samples; n=200 gives CI half-width ~0.14 at r=0.3, bootstrap reported",
