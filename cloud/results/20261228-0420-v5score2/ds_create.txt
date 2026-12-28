@@ -1,0 +1,15 @@
+Dataset creation error: Please upload at least one file
+403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/CreateDatasetVersion
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/GetDatasetStatus
+
+You don't have access to this resource.
+If this is a competition, you may need to accept its rules first at
+  https://www.kaggle.com/competitions/<competition>/rules
+Kernel push error: Maximum batch GPU session count of 2 reached.
+Kernel push error: Maximum batch GPU session count of 2 reached.
+KUSER2/eyelock-detect has status "KernelWorkerStatus.QUEUED"
+KUSER2/eyelock-unified-eval has status "KernelWorkerStatus.QUEUED"
