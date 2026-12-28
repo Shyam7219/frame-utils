@@ -1,12 +1,19 @@
 {
  "watch": [
-  "2/eyelock-detect",
-  "2/eyelock-unified-eval"
+  [
+   2,
+   "eyelock-detect"
+  ],
+  [
+   2,
+   "eyelock-unified-eval"
+  ]
  ],
  "wake_at": null,
  "handled_wake": "2026-12-27 22:33 UTC 1/eyelock-flow-v5a: RUNNING -> COMPLETE; 3/eyelock-flow-v5b: RUNNING -> COMPLETE; 4/eyelock-flow-v5c: RUNNING -> COMPLETE",
  "phase": "v5 ckpts in dataset eyelock-eval-cx5 (6 ckpts v5{a,b,c}{0,1}); scoring kernels running on OLD source (no cx5)",
  "next_actions": [
+  "NOW (Mac 28 Dec 05:15 UTC): both acc2 scoring kernels COMPLETE (old source, no cx5) and acc1/3/4 are IDLE. Re-push kernel_detect + kernel_acc2 with cx5 now. In the SAME detect run add no-train ablation 'flowcx3gn+sharpmatch' (v6 plan step 2: post-hoc unsharp/grain matched to face-skin Laplacian var + noise). Use idle accts 1/3/4 for anything parallelizable. WATCH FORMAT must be [[acc, slug], ...] (strings like '2/slug' break watch.py -> no wake).",
   "When detect/unified-eval on acc2 finish: they ran WITHOUT cx5 (push refused: 2 GPU session cap). Re-push kernel_detect + kernel_acc2 on acc2 (metadata already lists cx5, globs flow_v5*) via job; score v5 vs ident .72 + v3 ref.",
   "Note: stage 1 cx5 dataset made by job 20261228-0450-v5score3.sh (ckpt names are flow_seed{2,4,5}_best per account)."
  ],
