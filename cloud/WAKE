@@ -32,3 +32,4 @@
 2026-12-28 15:46 UTC 2/eyelock-detect: None -> QUEUED; 2/eyelock-unified-eval: None -> QUEUED; 1/eyelock-flow-v6d: None -> QUEUED; 3/eyelock-flow-v6e: None -> QUEUED; 4/eyelock-flow-v6f: None -> QUEUED
 2026-12-28T15:53:07Z wake: v7 code pushed to main -> launch v7a/b/c per next_actions[0]
 2026-12-28 16:07 UTC 1/eyelock-resynth-v7a: None -> QUEUED; 3/eyelock-resynth-v7b: None -> QUEUED; 4/eyelock-resynth-v7c: None -> QUEUED
+2026-12-28T16:45:29Z wake: data pilot on main, launch CPU sample kernels now (acc2, CPU only)
