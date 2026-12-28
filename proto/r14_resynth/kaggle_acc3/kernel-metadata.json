@@ -1,0 +1,20 @@
+{
+ "id": "KUSER3/eyelock-resynth-v7b",
+ "title": "eyelock-resynth-v7b",
+ "code_file": "train_flow_driver.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KUSER3/eyelock-gazenet",
+  "KUSER3/eyelock-flow-init",
+  "KUSER3/eyelock-columbia",
+  "KUSER3/eyelock-eott",
+  "KUSER3/eyelock-lppairs",
+  "KUSER3/eyelock-cgpairs"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -4,14 +4,16 @@
   "2/eyelock-unified-eval",
   "1/eyelock-flow-v6d",
   "3/eyelock-flow-v6e",
-  "4/eyelock-flow-v6f"
+  "4/eyelock-flow-v6f",
+  "1/eyelock-resynth-v7a",
+  "3/eyelock-resynth-v7b",
+  "4/eyelock-resynth-v7c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28T15:44:14Z wake: user wants all 4 accounts busy -> launch v6d/e/f per next_actions[0] now",
- "phase": "v6d/e/f launch job 20261228-1600-v6def (6 cfgs, accs 1/3/4); acc2 v6 eval running",
+ "handled_wake": "2026-12-28T15:53:07Z wake: v7 code pushed to main -> launch v7a/b/c per next_actions[0]",
+ "phase": "v7 resynth launched (job 20261228-1630-v7launch, accs 1/3/4, 6 cfgs) alongside v6d/e/f; acc2 v6 eval",
  "next_actions": [
-  "LAUNCH v7 resynth NOW as 2nd GPU session on acc1/3/4 (v6d/e/f keep running). Code on main: proto/r14_resynth/train_resynth.py + make_driver2.py, plan logs/research_r14/v7_plan.md (configs, success criteria, gate 9/9 PASS there; write your own distinct gate_job). NEW CODE -> run SELFTEST 1 + short smoke first in the same kernel (the driver does selftest), do not skip. Init ckpts: build private dataset KUSER4/eyelock-init-ckpts from v6c output (best ckpt, kernel KUSER4/eyelock-flow-v6c) + v3 run-A ckpt (acc4cx3 output), pass via EXTRA_DS; if missing it trains from scratch (acc4 cfg is from scratch anyway). Kernels: acc1 eyelock-resynth-v7a, acc3 eyelock-resynth-v7b, acc4 eyelock-resynth-v7c; configs exactly per v7_plan.md table. Watch format [[n,\"slug\"]]. Eval: bench/unified/adapters.py now loads arch=resynth (tested on Mac), use same detect + unified-eval on acc2 after v6 eval.",
-  "v6d/e/f launched (env-only, smoke skipped). Wait for finish (~3h), read val cam_deg/np_open/cue_sharp/probe vs success in v6d spec; then v7 resynth on same accs. Also read v6 eval outputs from acc2, fix Columbia/EOTT builder, rescore v5."
+  "Check first log tail of v7a/b/c (SELFTEST, no NaN) ~20 min after start; wait for finish (~3h); compare to v7_plan success criteria; then adapters arch=resynth eval on acc2 (detect + unified-eval); also read v6 eval outputs, fix Columbia/EOTT builder, rescore v5."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
@@ -20,16 +22,16 @@
   "28 Dec TPU: 7 API variants (incl. Kaggle #1197 recipe, CLI 2.2.6) all ran on CPU, TPU quota 0.00h. Opened github.com/Kaggle/kaggle-cli/issues/1294. On daily run: curl -s https://api.github.com/repos/Kaggle/kaggle-cli/issues/1294/comments ; if a Kaggle staff reply gives a recipe, test it (gate!) and email user. NEVER automate the Kaggle web UI (ToS, ban risk)."
  ],
  "gate": {
-  "mathematician": "PASS: job only copies two ckpts (v6c cfg0 best, v3 cfg0 best) into a private dataset; no metric computed, nothing to scale; v7 CIs follow with n=4x48 val batches",
-  "architect": "PASS: init job touches no model code; 3 per-account datasets KUSER1/3/4 eyelock-flow-init (kernel can only read own-account datasets), 2 ckpts ~0.4MB each",
-  "AI trainer/tuner": "PASS: ckpts are best-by-val (SEL v3) from finished kernels v6c and cx3; no training in this job; later kernels use zero-init head (diff 0.0 per plan)",
-  "AI scientist": "PASS: warm-start from trained movers so the synth head is tested against the 3.5 deg gaze plateau instead of re-learning the mover; serves goal gaze<=3 deg",
-  "data scientist": "PASS: ckpts trained with person-disjoint VAL p11,p12; no data files copied, only .pt weights; no face data enters the dataset (public repo safe)",
-  "AI engineer": "PASS: paths cfg0/flow_seed6_best.pt follow v6eval.sh pattern that worked; init_files.txt in OUT lists what was copied; datasets created CC0 private default, status polled 6x20s",
-  "ML engineer": "PASS: dataset-only job, no code run, smoke not applicable; the v7 kernels run SELFTEST 1 in-kernel and I check the first log tail before claiming anything",
-  "researcher": "PASS: baseline for v7 = v6c cfg0 val cam_deg 3.48 / probe .699; init ckpt choice v6c matches plan table; refuting result: cam_deg stays >3.3 after synth warm-up",
-  "scientist": "PASS: claim limited to 'init dataset built'; no performance claim; not proven: that cx3 cfg0 is actually run A (log file list printed to init_files.txt for verification)"
+  "mathematician": "PASS: v7 loss weights from v7_plan (W_SYN .05, W_GRAIN .5/1, W_APER 2); aperture proxy 12.5% stretch reads 12.4%, 2px shift -1.2% (plan check); val n=4x48 batches so CI ~+-0.3 deg, success cam_deg<=2.5",
+  "architect": "PASS: ResynthNet 127k params/119 MMACs est 11.6 ms vs 12 ms budget (estimate, ONNX bench still required), forward keeps 6-tuple, no new dependency; adapters.py arch=resynth tested on Mac",
+  "AI trainer/tuner": "PASS: zero-init head so it 0 output equals init ckpt (max diff 0.0); FREEZE_FLOW_IT 1500; SELFTEST 1 + W_ADV .05 + GAZE_AUG .5 guard gaming; SEL v7 picks on val p11,p12 not test; LR 5e-4 for warm-start",
+  "AI scientist": "PASS: targets confirmed cause (mask_mean .006, gain_dev .06: flow can only move pixels, iris never redrawn) and detector cues sharp .33/.44 via W_GRAIN; serves gaze<=3 deg, meet AUC<.717",
+  "data scientist": "PASS: unchanged person-disjoint VAL p11,p12 + CX mod5 + D_SEL, same matched real/edited classes as v6; new cam_deg_meet flags codec-only gaming (> cam_deg+1 deg fails)",
+  "AI engineer": "PASS: drivers ast-parsed by make_driver2; metadata ids KUSER1/3/4 eyelock-resynth-v7a/b/c with 6 datasets each incl eyelock-flow-init (status ready x3, 2 ckpts 587KB); slug prefix bug fixed by sed, 6 eyelock- ids in acc1 metadata",
+  "ML engineer": "PASS: new code, no separate 15-min smoke: Mac LOCAL MAX_IT=2 run done (no NaN, arch=resynth, 289 tensors) + in-kernel SELFTEST on Kaggle; I read the first log tail within ~20 min before trusting runs",
+  "researcher": "PASS: baseline v6c val cam_deg 3.48/probe .699, doing-nothing detector meet .717; configs differ by one knob (W_GRAIN 1, MAX_SYN .75, W_ADV .1); refuted if cam_deg stays >3.3 after warm-up or meet probe >.70; best-ckpt optimistic",
+  "scientist": "PASS: no result claimed yet, 6 runs pre-registered with 5 criteria in v7_plan; not proven: live speed (est only), estimator gaming (needs unified-eval independent estimators), generalization to any person"
  },
- "review": "diag verdict in logs/research_r11/diag.md; n=123 only mpii+shyam",
- "gate_job": "20261228-1610-v7init"
+ "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
+ "gate_job": "20261228-1630-v7launch"
 }
