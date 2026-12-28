@@ -1,0 +1,30 @@
+{
+ "dataset": "TabletGaze",
+ "people": 51,
+ "raw_frames": 82482,
+ "kept_frames": 41443,
+ "npz_frames": 41443,
+ "raw_label_corr_median": 0.494,
+ "raw_label_corr_p10_p90": [
+  0.369,
+  0.604
+ ],
+ "people_raw_corr_ge_0_8": 0,
+ "cleaned_corr_median_CIRCULAR": 0.955,
+ "bias_deg_median": [
+  -1.67,
+  2.18
+ ],
+ "bias_deg_max_abs": [
+  7.6,
+  5.2
+ ],
+ "near_camera_frames_lt4deg": 1156,
+ "per_person_gaze_range_deg_median": [
+  25.899999618530273,
+  38.900001525878906
+ ],
+ "gate_pass_as_labelled": false,
+ "verdict": "LOOKS-only (estimator-conditioned) source: 51 extra identities, no trustworthy labels",
+ "licence": "not stated on the Rice page; IRB consent says released for research"
+}

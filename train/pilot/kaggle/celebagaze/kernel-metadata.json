@@ -1,0 +1,16 @@
+{
+ "id": "KUSER2/eyelock-pilot-celebagaze",
+ "title": "eyelock-pilot-celebagaze",
+ "code_file": "pilot_celebagaze.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KUSER2/eyelock-gazenet",
+  "KUSER2/eyelock-celebagaze"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

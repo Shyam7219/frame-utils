@@ -1,0 +1,15 @@
+{
+ "id": "KUSER2/eyelock-pilot-utmv",
+ "title": "eyelock-pilot-utmv",
+ "code_file": "pilot_utmv.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KUSER2/eyelock-gazenet"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}
