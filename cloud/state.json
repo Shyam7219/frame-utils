@@ -4,8 +4,13 @@
  "handled_wake": "2026-12-28 08:17 UTC 2/eyelock-diag: RUNNING -> COMPLETE",
  "phase": "diag done (H1 refuted, H2 weak support r~0.3, H3 supported: near-identity edit); v6 = sharpness/detail loss + stronger edit",
  "next_actions": [
-  "Design v6 (sharp-match loss in stretched regions, stronger edit); needs full 9-role gate + smoke before launch.",
-  "Relaunch detect scoring with v5 ckpts on an idle acct (low priority)."
+  "LAUNCH v6 NOW (Mac spec 28 Dec, all 4 accts idle). Cause = H3 near-identity edit (mask .006, cam_deg ~3.7 val, 5-6 deg test). Base = v3 run A env (kaggle_acc4cx3 driver: CAM_W 1, NONE_P .3, W_FMAG .05, W_ADV .05, W_LID 2, NOISE 1.25, WARP bicubic, SEL v3). ENV-ONLY change (train_flow.py byte-identical -> smoke may be skipped, say so in ML-engineer line). 3 accts x 2 cfgs via make_driver2, 3 h:",
+  "  acc1: a0 = CAM_W 3, NONE_P .1, W_FMAG .01 | a1 = a0 + W_SPEC 1",
+  "  acc3: b0 = CAM_W 5, NONE_P .1, W_FMAG .01 | b1 = b0 + W_SPEC 1",
+  "  acc4: c0 = CAM_W 3, NONE_P .1, W_FMAG .01, W_GAZE 10 | c1 = c0 + W_SPEC 1",
+  "  Success (val, in-training): cam_deg <= 2.5 (v3: ~3.7), |eye width| < 1%, cue_sharp_auc >= .45, probe meet AUC not worse than v3 (.74). Then full detector + unified-eval on acc2.",
+  "acc2 meanwhile: fix detect/diag item builder so col + eott sources are included (diag had 0 items for them), rescore v5 ckpts on full detector (never scored).",
+  "Gate for this launch: set gate_job = the launch job name; 9 distinct lines with numbers (runner enforces)."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
