@@ -1,5 +1,8 @@
 {
- "watch": [],
+ "watch": [
+  "2/eyelock-detect",
+  "2/eyelock-unified-eval"
+ ],
  "wake_at": null,
  "handled_wake": "2026-12-28T15:29:43Z wake: v6 done, acc2 idle -> launch v6 detector+unified eval (best ckpts it2500 v6a, it2000 v6c, final v6c) + Columbia/EOTT builder fix; gate_job required",
  "phase": "v6 COMPLETE; eval launch job 20261228-1545-v6eval (cx6 dataset + detect + unified-eval on acc2) pushed",
