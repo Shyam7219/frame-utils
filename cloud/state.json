@@ -14,7 +14,7 @@
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 09:52 UTC manual: launch v6 (stronger edit, env-only) on acc1/3/4 + v5 detector scoring with col/eott fix on acc2 - see next_actions",
+ "handled_wake": "2026-12-28 09:57 UTC 1/eyelock-flow-v6a: None -> QUEUED; 3/eyelock-flow-v6b: None -> QUEUED; 4/eyelock-flow-v6c: None -> QUEUED",
  "phase": "v6 launched 28 Dec (3 accts x 2 cfgs, 3h, queued); acc2 detector col/eott fix + v5 rescore still TODO",
  "next_actions": [
   "v6 running; on completion: read cfg val cam_deg/width/cue_sharp_auc vs success criteria, then detector + unified-eval on acc2 (needs new gate).",
