@@ -1,0 +1,21 @@
+Starting upload for file v6c_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.22MB/s]
+Upload successful: v6c_best.pt (587KB)
+Starting upload for file v3a_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.12MB/s]
+Upload successful: v3a_best.pt (587KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/KUSER1/eyelock-flow-init
+Starting upload for file v6c_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.10MB/s]
+Upload successful: v6c_best.pt (587KB)
+Starting upload for file v3a_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.18MB/s]
+Upload successful: v3a_best.pt (587KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/KUSER3/eyelock-flow-init
+Starting upload for file v6c_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 2.22MB/s]
+Upload successful: v6c_best.pt (587KB)
+Starting upload for file v3a_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 1.96MB/s]
+Upload successful: v3a_best.pt (587KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/KUSER4/eyelock-flow-init

@@ -1,0 +1,32 @@
+v3 src: /tmp/ov3/flow_seed2_best.pt
+total 1176
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:54 v3a_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:54 v6c_best.pt
+/tmp/ov3/flow_seed2_last.pt
+/tmp/ov3/flow_seed2_it12500.pt
+/tmp/ov3/flow_seed2_it7500.pt
+/tmp/ov3/flow_seed2_it3000.pt
+/tmp/ov3/flow_seed2_it8500.pt
+/tmp/ov3/flow_seed2_it500.pt
+/tmp/ov3/flow_seed2_best.pt
+/tmp/ov3/flow_seed2_it13000.pt
+/tmp/ov3/flow_seed2_it6000.pt
+/tmp/ov3/flow_seed2_it9000.pt
+/tmp/ov3/flow_seed2_it2000.pt
+/tmp/ov3/flow_seed2_it11000.pt
+/tmp/ov3/flow_seed2_it5500.pt
+/tmp/ov3/flow_seed2_it2500.pt
+/tmp/ov3/flow_seed2_it7000.pt
+/tmp/ov3/flow_seed2_it10000.pt
+/tmp/ov3/flow_seed2_it4500.pt
+/tmp/ov3/flow_seed2_it4000.pt
+/tmp/ov3/flow_seed2_it1000.pt
+/tmp/ov3/flow_seed2_it11500.pt
+/tmp/ov3/flow_seed2_it1500.pt
+/tmp/ov3/flow_seed2_it12000.pt
+/tmp/ov3/flow_seed2_it3500.pt
+/tmp/ov3/flow_seed2_it5000.pt
+/tmp/ov3/flow_seed2_it9500.pt
+/tmp/ov3/flow_seed2_it10500.pt
+/tmp/ov3/flow_seed2_it8000.pt
+/tmp/ov3/flow_seed2_it6500.pt
