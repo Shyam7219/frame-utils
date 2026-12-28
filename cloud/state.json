@@ -14,10 +14,10 @@
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 09:57 UTC 1/eyelock-flow-v6a: None -> QUEUED; 3/eyelock-flow-v6b: None -> QUEUED; 4/eyelock-flow-v6c: None -> QUEUED",
+ "handled_wake": "2026-12-28 11:19 UTC 1/eyelock-flow-v6a: QUEUED -> RUNNING; 3/eyelock-flow-v6b: QUEUED -> RUNNING; 4/eyelock-flow-v6c: QUEUED -> RUNNING",
  "phase": "v6 launched 28 Dec (3 accts x 2 cfgs, 3h, queued); acc2 detector col/eott fix + v5 rescore still TODO",
  "next_actions": [
-  "v6 running; on completion: read cfg val cam_deg/width/cue_sharp_auc vs success criteria, then detector + unified-eval on acc2 (needs new gate).",
+  "v6a/b/c RUNNING since 28 Dec 11:19 UTC (3h budget); on completion: read cfg val cam_deg/width/cue_sharp_auc vs success criteria, then detector + unified-eval on acc2 (needs new gate).",
   "acc2 (idle): fix detect/diag item builder to include col+eott sources, rescore v5 ckpts on full detector (new gate_job)."
  ],
  "notes": [
