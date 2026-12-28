@@ -1,0 +1,18 @@
+Kaggle CLI 2.2.6
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/KUSER4/eyelock-tpu-gh
+KUSER4/eyelock-tpu-gh has status "KernelWorkerStatus.QUEUED"
+KUSER4/eyelock-tpu-gh has status "KernelWorkerStatus.RUNNING"
+KUSER4/eyelock-tpu-gh has status "KernelWorkerStatus.COMPLETE"
+ENV TPU vars: {}
+JAX devices: 1 ['cpu'] cpu
+JAX matmul 4096 bf16: 1209.73 ms -> 0.1 TFLOPS
+torch_xla fail: ModuleNotFoundError("No module named 'torch_xla'")
+4
+               total        used        free      shared  buff/cache   available
+Mem:              31           1          25           0           4          30
+
+resource  used   remaining  total   refreshAt                  
+--------  -----  ---------  ------  -------------------------  
+GPU       6.88h  23.12h     30.00h  2027-01-02T00:00:00+00:00  
+TPU       0.00h  20.00h     20.00h  2027-01-02T00:00:00+00:00  
+exit=0
