@@ -7,11 +7,15 @@
   [
    2,
    "eyelock-unified-eval"
+  ],
+  [
+   2,
+   "eyelock-diag"
   ]
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 05:15 UTC manual: acc2 scoring COMPLETE (watch format was broken) -> re-push v5 scoring + sharpmatch ablation now",
- "phase": "v5 scoring re-pushed on acc2 WITH cx5 (detect v12, unified-eval v10); smoke skipped: code byte-identical, only dataset attached",
+ "handled_wake": "2026-12-28 05:20 UTC manual: run PRIORITY DIAG H1-H3 (why full-res remap did not help) + new no-copy-paste gate rule",
+ "phase": "PRIORITY DIAG pushed (eyelock-diag acc2); v5 scoring still running",
  "next_actions": [
   "PRIORITY DIAG (Mac review 28 Dec of detect v10): flowcx3gn_fr = .792 meet / sharp .398 ~= flowcx3gn .788 / .392 even on Columbia (eyes >> 256 px, 56 of 81 ppl) -> interpolation is NOT the main blur. Hypotheses: (H1) fr path silently not used -> AI engineer: report mean |fr - patch-path| pixel diff on 20 samples, must be > 0; (H2) MAGNIFICATION blur: moving the iris stretches sclera/lid texture where flow divergence > 0 -> measure per-pixel sharpness loss vs local flow divergence on 200 samples (corr); (H3) pixel L1/L2 loss regression-to-mean makes the flow smear texture -> compare sharp cue at it 0 vs best ckpt. Cheap CPU/GPU job on acc2, no training. Result decides: H2/H3 true -> pixel-moving cannot be undetectable -> v6 must SYNTHESIZE detail (generator adds high-freq texture in stretched regions), not stronger adversary.",
   "When detect/unified-eval finish: read results, compare v5 ckpts vs ident .72 + v3 ref, report with CIs (best-ckpt = optimistic).",
@@ -22,15 +26,15 @@
   "v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4."
  ],
  "gate": {
-  "mathematician": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)",
-  "architect": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)",
-  "AI trainer/tuner": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)",
-  "AI scientist": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)",
-  "data scientist": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)",
-  "AI engineer": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)",
-  "ML engineer": "PASS: no new training code; eval code only changes ckpt glob/dataset (byte-identical otherwise); smoke skipped",
-  "researcher": "PASS: compare to ident .72 + v3 ref in same run; v5 best-ckpt selected on val; picks reported as best-ckpt optimistic",
-  "scientist": "PASS: scoring v5 ckpts only (eval code change = glob v4->v5 + dataset cx5, no training change)"
+  "mathematician": "PASS: diag uses per-pixel log(lapvar_out/lapvar_in) (9x9 box, +1 eps) and Pearson corr with flow Jacobian det over core mask; n=200 random frame-sourced items (seed 0), no CI claimed for corr yet",
+  "architect": "PASS: analysis-only kernel, no change to live pipeline; v3 FlowNet already measured 6.8 ms/frame CPU (notes)",
+  "AI trainer/tuner": "PASS: no training in this job; uses existing flow_cx3_best.pt (v3 ckpt, selected on val earlier), no new ckpt selection",
+  "AI scientist": "PASS: targets measured cue sharp_core_vs_skin AUC .39 (flowcx3gn_fr .398 vs patch .392); H2/H3 outcome decides pixel-move vs synthesis for v6",
+  "data scientist": "PASS: items drawn from detect.pools() ours_in (person-disjoint handling unchanged, per-pid class-count assert in detect); frame-sourced only (col/eott/mpii/shyam)",
+  "AI engineer": "PASS: diag.py imports detect.py (copied by job), datasets same 10 as detect kernel (cx5 incl); H1 reports mean |fr-patch| px diff with fr_path_used flag (>0.05); per-item try/except logs errors",
+  "ML engineer": "PASS: smoke skipped as no training/GPU hours of value: eval-only new script, first push is itself the smoke; failures show in log tail, N=200 caps runtime",
+  "researcher": "PASS: tests H1 fr path unused (refuted if fr_vs_patch>0.05), H2 magnification (supported if corr(det,sharploss)<-0.2 or sharp_in_stretch << sharp_in_compress), H3 smear at flow~0 (supported if sharp_flow_lt02 clearly <0); control = flow<0.2px region",
+  "scientist": "PASS: claims limited to 200 items on v3 ckpt; not proven: causal link, v5 ckpts, detector-level effect (diag measures pixel sharpness not AUC)"
  },
- "review": "detect v10: full-res remap does not fix meet AUC (.79 vs ident .72); sharpness cue .39 identified; v6 resynthesis plan written. Native n=5 people only."
+ "review": "diag job written 28 Dec: H1-H3 on v3 ckpt, kernel eyelock-diag acc2; decision rule in researcher gate line"
 }
