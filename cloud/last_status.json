@@ -1,11 +1,10 @@
 {
- "2/eyelock-detect": "RUNNING",
+ "2/eyelock-detect": "COMPLETE",
  "2/eyelock-unified-eval": "RUNNING",
- "1/eyelock-flow-v6d": "QUEUED",
- "3/eyelock-flow-v6e": "QUEUED",
- "4/eyelock-flow-v6f": "QUEUED",
- "1/eyelock-resynth-v7a": "QUEUED",
- "3/eyelock-resynth-v7b": "QUEUED",
- "4/eyelock-resynth-v7c": "QUEUED",
- "2/eyelock-pilot-celebagaze": "COMPLETE"
+ "1/eyelock-flow-v6d": "RUNNING",
+ "3/eyelock-flow-v6e": "RUNNING",
+ "4/eyelock-flow-v6f": "RUNNING",
+ "1/eyelock-resynth-v7a": "RUNNING",
+ "3/eyelock-resynth-v7b": "RUNNING",
+ "4/eyelock-resynth-v7c": "RUNNING"
 }
