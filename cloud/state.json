@@ -10,6 +10,7 @@
  "handled_wake": "2026-12-28T15:44:14Z wake: user wants all 4 accounts busy -> launch v6d/e/f per next_actions[0] now",
  "phase": "v6d/e/f launch job 20261228-1600-v6def (6 cfgs, accs 1/3/4); acc2 v6 eval running",
  "next_actions": [
+  "LAUNCH v7 resynth NOW as 2nd GPU session on acc1/3/4 (v6d/e/f keep running). Code on main: proto/r14_resynth/train_resynth.py + make_driver2.py, plan logs/research_r14/v7_plan.md (configs, success criteria, gate 9/9 PASS there; write your own distinct gate_job). NEW CODE -> run SELFTEST 1 + short smoke first in the same kernel (the driver does selftest), do not skip. Init ckpts: build private dataset KUSER4/eyelock-init-ckpts from v6c output (best ckpt, kernel KUSER4/eyelock-flow-v6c) + v3 run-A ckpt (acc4cx3 output), pass via EXTRA_DS; if missing it trains from scratch (acc4 cfg is from scratch anyway). Kernels: acc1 eyelock-resynth-v7a, acc3 eyelock-resynth-v7b, acc4 eyelock-resynth-v7c; configs exactly per v7_plan.md table. Watch format [[n,\"slug\"]]. Eval: bench/unified/adapters.py now loads arch=resynth (tested on Mac), use same detect + unified-eval on acc2 after v6 eval.",
   "v6d/e/f launched (env-only, smoke skipped). Wait for finish (~3h), read val cam_deg/np_open/cue_sharp/probe vs success in v6d spec; then v7 resynth on same accs. Also read v6 eval outputs from acc2, fix Columbia/EOTT builder, rescore v5."
  ],
  "notes": [
