@@ -7,14 +7,18 @@
   "4/eyelock-flow-v6f",
   "1/eyelock-resynth-v7a",
   "3/eyelock-resynth-v7b",
-  "4/eyelock-resynth-v7c"
+  "4/eyelock-resynth-v7c",
+  "2/eyelock-pilot-dirl",
+  "2/eyelock-pilot-utmv",
+  "2/eyelock-pilot-ava",
+  "2/eyelock-pilot-celebagaze"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 16:07 UTC 1/eyelock-resynth-v7a: None -> QUEUED; 3/eyelock-resynth-v7b: None -> QUEUED; 4/eyelock-resynth-v7c: None -> QUEUED",
- "phase": "v7 resynth launched (job 20261228-1630-v7launch, accs 1/3/4, 6 cfgs) alongside v6d/e/f; acc2 v6 eval",
+ "handled_wake": "2026-12-28T16:45:29Z wake: data pilot on main, launch CPU sample kernels now (acc2, CPU only)",
+ "phase": "data pilot stage 1: 4 CPU kernels launched on acc2 (job 20261228-1700-pilotlaunch); v7 a/b/c + v6d/e/f still watched",
  "next_actions": [
   "SPEED (user: make it fast): main trainers now have PREFETCH. In ALL new launches (v8, data pilot) set env PREFETCH 8 PF_THREADS 3; log line '[speed] it N data_wait X ms/it' shows CPU wait -> report it. Pilot ablations: 2 cfgs per kernel, HOURS 1. If a kernel is QUEUED >2 h while another account has a free slot, move the job there.",
-  "DATA PILOT (files now on main, Mac OFF): train/pilot/ + logs/research_r14/data_pilot.md (plan, run table, adoption rule, gate text). Steps: (1) copy train/pilot to brain-state; CelebAGaze is NOT uploaded -> edit kaggle/celebagaze kernel to download from https://www.modelscope.cn/datasets/OmniData/CelebAGaze itself (internet on). (2) check acc2 has eyelock-gazenet attached. (3) write a distinct 9-role gate, job runs `kg 2 kernels push -p train/pilot/kaggle/<x>` for dirl, utmv, ava, celebagaze (CPU, no GPU quota). (4) fetch outputs: commit ONLY report.json per kernel (npz/montage = faces, NEVER git). UNTESTED risks: UTMV monitor.txt/gazedata.csv parsing guessed (report prints first lines - fix and rerun), AVA intrinsics assume 4096 px width. TabletGaze already FAILED (raw corr 0.49, 0/51 ppl >=0.8) -> estimator-labels only. (5) passing sets -> apply train/pilot/apply_trainer_patch.py (hooks off by default) and run 1 h GPU ablations per data_pilot.md as slots free (PREFETCH 8). Email Shyam pass/fail per dataset.",
+  "DATA PILOT stage 1 launched (steps 1-3 done; celebagaze now self-downloads via modelscope, may need fix from ms_error/ms_listing in report). NEXT when kernels finish: (4) fetch outputs, commit ONLY report.json per kernel (npz/montage never git); fix UTMV/AVA parsing if report shows errors and rerun; (5) passing sets -> apply train/pilot/apply_trainer_patch.py and run 1 h GPU ablations per data_pilot.md (PREFETCH 8 PF_THREADS 3). Email Shyam pass/fail per dataset.",
   "v8 = v7 + SaccadeJS (user priority: data for strangers). Code on main has SJ_P (sync proto/r13_flow/train_flow.py + proto/r14_resynth/train_resynth.py from main to brain-state drivers). When acc1/3/4 free a slot: attach eyelock-saccadejs (EXTRA_DS), env USE_SJ=1 SJ_P 0.25, best v7 cfg (or v6c env if v7 not done). A/B: acc1 default LOOKS (estimator-conditioned) vs acc3 LOOKS_ONLY=sx,gi,tg (SJ fitted labels drive cond + ~576 ppl near-cam reals for D). Check log line 'SJ 1133 @ 0.25'. Promote only on sj40 held-out + mpii + shyam. Dataset copy to acc3/4: job 20261228-1720-sjcopy.",
   "Check first log tail of v7a/b/c (SELFTEST, no NaN) ~20 min after start; wait for finish (~3h); compare to v7_plan success criteria; then adapters arch=resynth eval on acc2 (detect + unified-eval); also read v6 eval outputs, fix Columbia/EOTT builder, rescore v5.",
   "SPEED (user: use full GPU power, cut time): v6 did only ~1.1 it/s per T4 for a 100k-param net -> GPU likely starved by CPU batch() aug (4 vCPU shared by 2 procs) + eval/probe. In every NEW driver add a thread that appends `nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader` + `uptime` every 60 s to /kaggle/working/gpu_util.txt; also log it/s and data-vs-step time. If util <60%: next code change = prefetch batches in a background thread/DataLoader workers, bigger BS (96-128, LR x sqrt), EVAL_EVERY 1000. Report numbers."
