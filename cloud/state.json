@@ -1,8 +1,17 @@
 {
  "watch": [
-  "KUSER1/eyelock-flow-v6a",
-  "KUSER3/eyelock-flow-v6b",
-  "KUSER4/eyelock-flow-v6c"
+  [
+   1,
+   "eyelock-flow-v6a"
+  ],
+  [
+   3,
+   "eyelock-flow-v6b"
+  ],
+  [
+   4,
+   "eyelock-flow-v6c"
+  ]
  ],
  "wake_at": null,
  "handled_wake": "2026-12-28 09:52 UTC manual: launch v6 (stronger edit, env-only) on acc1/3/4 + v5 detector scoring with col/eott fix on acc2 - see next_actions",
