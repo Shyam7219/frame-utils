@@ -59,7 +59,7 @@ if _X and _CX2:
 _CX3 = (_g2.glob("/kaggle/input/**/flow_cx3_best.pt", recursive=True) or [""])[0]   # v3 (fresh matched noise + adversarial D + lid term) vs flow3gn / v1
 if _X and _CX3:
     CANDS = [f"flow3gn=flow:{_X}/flow_seed2_best.pt:gn"] + ([f"flowcxgn=flow:{_CX}:gn"] if _CX else []) + [f"flowcx3gn=flow:{_CX3}:gn", f"fcx3c=cal:flow:{_CX3}:gn"]
-_V4 = sorted(_g2.glob("/kaggle/input/**/flow_v4*_best.pt", recursive=True))   # v4 candidates (dataset eyelock-eval-cx4)
+_V4 = sorted(_g2.glob("/kaggle/input/**/flow_v5*_best.pt", recursive=True))   # v4 candidates (dataset eyelock-eval-cx4)
 if _X and _V4:
     CANDS = [f"flow3gn=flow:{_X}/flow_seed2_best.pt:gn"] + ([f"flowcx3gn=flow:{_CX3}:gn"] if _CX3 else []) + [f"{q.split('/')[-1][5:-8]}gn=flow:{q}:gn" for q in _V4]
 _p = lambda a: a if a.startswith("/") else f"{ROOT}/{a}"
