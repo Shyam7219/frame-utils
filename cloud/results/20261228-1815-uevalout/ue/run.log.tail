@@ -1,0 +1,40 @@
+>> compare mf5_acc1 v6a1_it2500gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6a1_lastgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6b1_bestgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6b1_lastgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6c0_bestgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6c0_it2000gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6c0_lastgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6c1_bestgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6c1_it2000gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6c1_lastgn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
