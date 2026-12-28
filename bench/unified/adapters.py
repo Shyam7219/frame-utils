@@ -86,7 +86,11 @@ class FlowTorch(Adapter):
         path, _, mode = arg.partition(":"); s.mode = mode or "est"; assert s.mode in ("est", "estnp", "none", "gn", "gnnp"), s.mode
         ck = torch.load(path if os.path.isabs(path) else os.path.join(ROOT, path), map_location="cpu", weights_only=False)
         s.dev = "cuda" if torch.cuda.is_available() and os.environ.get("UNI_GPU", "1") == "1" else "cpu"
-        s.m = TF.FlowNet(max_flow=ck["cfg"].get("max_flow", 8.0), warp_mode=ck["cfg"].get("warp", "bilinear"), hp_sigma=ck["cfg"].get("hp_sigma", 0.0), noise=ck["cfg"].get("noise", 0.0), noise_edge=ck["cfg"].get("noise_edge", 0.15), sharp=ck["cfg"].get("sharp", 0.0)); s.m.load_state_dict(ck["flownet"]); s.m = s.m.to(s.dev).eval()
+        s.rs = ck["cfg"].get("arch") == "resynth"
+        if s.rs:   # r14 v7: same fields() as FlowNet + SynthHead painted on top inside the eye mask
+            sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TF
+            s.m = TF.ResynthNet(syn_ch=tuple(ck["cfg"].get("syn_ch", (12, 24, 48))), max_syn=ck["cfg"].get("max_syn", 1.25), alpha_bias=ck["cfg"].get("alpha_bias", -3.0), max_flow=ck["cfg"].get("max_flow", 8.0), warp_mode=ck["cfg"].get("warp", "bilinear"), hp_sigma=ck["cfg"].get("hp_sigma", 0.0), noise=ck["cfg"].get("noise", 0.0), noise_edge=ck["cfg"].get("noise_edge", 0.15), sharp=ck["cfg"].get("sharp", 0.0)); s.m.load_state_dict(ck["flownet"]); s.m = s.m.to(s.dev).eval()
+        else: s.m = TF.FlowNet(max_flow=ck["cfg"].get("max_flow", 8.0), warp_mode=ck["cfg"].get("warp", "bilinear"), hp_sigma=ck["cfg"].get("hp_sigma", 0.0), noise=ck["cfg"].get("noise", 0.0), noise_edge=ck["cfg"].get("noise_edge", 0.15), sharp=ck["cfg"].get("sharp", 0.0)); s.m.load_state_dict(ck["flownet"]); s.m = s.m.to(s.dev).eval()
         s.name, s.torch, s.TF, s.k = name, torch, TF, ck["cfg"].get("prior_k", 18.0); s.last_est = None; s.last_flow_px = None
         if s.mode.startswith("gn"):
             import torchvision
@@ -109,6 +113,10 @@ class FlowTorch(Adapter):
                 one = T.ones(1, 1, device=s.dev); pr = TF.proxy_prior(tgt, ge, one, s.k) if s.mode in ("est", "gn") else zp
                 flow, gain, res, mask, _ = s.m.fields(x, TF.cond_vec(tgt, ge, one), pr)
             out = ((s.m.warp(raw, flow) + 1) * gain - 1) + mask * res
+            if s.rs:   # synth input as trained (equalised src + its warp); additive residual applied on the raw base (keeps camera grain)
+                y0, z = s.m._yz; s.m._yz = None; sm = s.m.smask.to(x.dtype)
+                base_x = ((s.m.warp(x, flow) + 1) * gain - 1) + mask * res
+                alpha, rsyn = s.m.syn(T.cat([base_x, x, flow / s.m.mf, sm, y0], 1), z); out = out + alpha * sm * rsyn
         s.last_est = np.degrees(ge[0].cpu().numpy().astype(float)); s.last_flow_px = float(flow.abs().mean())
         return np.clip((out[0].clamp(-1, 1).cpu().numpy().transpose(1, 2, 0) + 1) * 127.5 + 0.5, 0, 255).astype(np.uint8)
 
