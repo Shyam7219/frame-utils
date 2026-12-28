@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'repr'
+rm: cannot remove 'proto/kaggle_eval/kernel_diag/detect.py': No such file or directory
+exit=0
