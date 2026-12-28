@@ -1,17 +1,11 @@
 {
- "watch": [
-  [
-   2,
-   "eyelock-diag"
-  ]
- ],
+ "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-28 07:57 UTC 2/eyelock-diag: ERROR -> RUNNING",
- "phase": "v5 scored (gaze no gain); waiting on eyelock-diag (acc2 RUNNING)",
+ "handled_wake": "2026-12-28 08:17 UTC 2/eyelock-diag: RUNNING -> COMPLETE",
+ "phase": "diag done (H1 refuted, H2 weak support r~0.3, H3 supported: near-identity edit); v6 = sharpness/detail loss + stronger edit",
  "next_actions": [
-  "Read eyelock-diag result when COMPLETE (H1-H3) and decide v6 direction; then detect-score v5 ckpts if still relevant.",
-  "v5 gaze mpii (4 ppl, CI people): v5c0 5.31 best, v5a0 5.65, v5b0 5.66, v5a1 5.81, v5b1 5.76, v5c1 6.07 vs flow3gn 5.61, flowcx3gn 6.24; floor 3 -> NO real gain (best-ckpt optimistic). detect.json from acc2 is still old (ident/flowcx3gn/_fr only; no v5 keys) -> v5 detect scoring NOT done; relaunch detect with v5 ckpts on an idle acct.",
-  "When eyelock-diag finishes: fetch via job (kg 2 kernels output), decide H1-H3, write logs/research_r11/diag.md, email user the verdict."
+  "Design v6 (sharp-match loss in stretched regions, stronger edit); needs full 9-role gate + smoke before launch.",
+  "Relaunch detect scoring with v5 ckpts on an idle acct (low priority)."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
@@ -29,6 +23,6 @@
   "researcher": "PASS: tests H1 fr unused (refuted if diff >0), H2 magnification blur (supported if |corr|>0.3), H3 regression-to-mean (supported if sharp cue worse at best than it 0); controls ident .72/C0 .487",
   "scientist": "PASS: will report corr with 95% CI and n=200; will NOT claim causality or that v6 synthesis works, only which hypothesis survives"
  },
- "review": "diag job written 28 Dec: H1-H3 on v3 ckpt, kernel eyelock-diag acc2; decision rule in researcher gate line",
+ "review": "diag verdict in logs/research_r11/diag.md; n=123 only mpii+shyam",
  "gate_job": "20261228-0754-diagfix"
 }
