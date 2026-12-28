@@ -6,5 +6,9 @@
  "4/eyelock-flow-v6f": "QUEUED",
  "1/eyelock-resynth-v7a": "QUEUED",
  "3/eyelock-resynth-v7b": "QUEUED",
- "4/eyelock-resynth-v7c": "QUEUED"
+ "4/eyelock-resynth-v7c": "QUEUED",
+ "2/eyelock-pilot-dirl": "COMPLETE",
+ "2/eyelock-pilot-utmv": "COMPLETE",
+ "2/eyelock-pilot-ava": "COMPLETE",
+ "2/eyelock-pilot-celebagaze": "RUNNING"
 }
