@@ -1,6 +1,5 @@
 {
  "watch": [
-  "2/eyelock-unified-eval",
   "1/eyelock-flow-v6d",
   "3/eyelock-flow-v6e",
   "4/eyelock-flow-v6f",
@@ -9,7 +8,7 @@
   "4/eyelock-resynth-v7c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-28 17:49 UTC 2/eyelock-detect: RUNNING -> COMPLETE; 1/eyelock-flow-v6d: QUEUED -> RUNNING; 3/eyelock-flow-v6e: QUEUED -> RUNNING; 4/eyelock-flow-v6f: QUEUED -> RUNNING; 1/eyelock-resynth-v7a: QUEUED -> RUNNING; 3/eyelock-resynth-v7b: QUEUED -> RUNNING; 4/eyelock-resynth-v7c: QUEUED -> RUNNING",
+ "handled_wake": "2026-12-28 18:09 UTC 2/eyelock-unified-eval: RUNNING -> COMPLETE",
  "phase": "data pilot stage 1: 4 CPU kernels launched on acc2 (job 20261228-1700-pilotlaunch); v7 a/b/c + v6d/e/f still watched",
  "next_actions": [
   "PILOT stage1 results (reports in logs/research_r11/pilot_*.json): DIRL gate pass but only 17 frames/5 ppl (face_rate 0.005 on 1080x1920, eyes 124px -> face detector fails on big frames; downscale to ~720p/crop then rerun; mae 4.5deg ok). UTMV gate FAIL (per-camera corr ~0 or negative, mae 13deg; 18% face rate -> fix camera-pose->gaze transform / use cparams per camera, rerun). AVA gate pass but pseudo labels only, 5 near-camera frames of 2357 (little use for near-cam). CelebaGaze still RUNNING. None adopted for ablation yet; next: fix DIRL downscale + UTMV transform, rerun CPU kernels on acc2, then ablations.",
@@ -26,7 +25,8 @@
   "28 Dec v5 unified-eval (mean abs gaze deg, mpii/sj40): flow3gn 5.61/6.47, flowcx3gn 6.24/6.06, v5a0 5.65/5.77, v5a1 5.81/6.06, v5b0 5.66/6.06, v5b1 5.76/6.44, v5c0 5.31/6.30, v5c1 6.07/6.03; before 11.76/12.46. No v5 ckpt reaches 3deg or clearly beats v3 (CIs ~+-0.3 frames). detect.json holds only ident/flowcx3gn(.786 meet)/fr(.789), v5 ckpts NOT detector-scored. Best-ckpt picks are optimistic.",
   "28 Dec TPU: 7 API variants (incl. Kaggle #1197 recipe, CLI 2.2.6) all ran on CPU, TPU quota 0.00h. Opened github.com/Kaggle/kaggle-cli/issues/1294. On daily run: curl -s https://api.github.com/repos/Kaggle/kaggle-cli/issues/1294/comments ; if a Kaggle staff reply gives a recipe, test it (gate!) and email user. NEVER automate the Kaggle web UI (ToS, ban risk).",
   "28 Dec v6 per-cfg (refetch 1640): W_SPEC 1 (cfg1) HURTS everywhere: sharp .29-.35 vs .44, eye width 1.8-2.1% vs 1.0-1.1%, probe meet .77-.78 vs .70-.74 -> drop W_SPEC. Earlier v6 table = cfg0 for a,c (the good ones), cfg1 for b. v6b cfg0 has NO log (crashed? check). v7a init = v6c cfg0 best = correct choice.",
-  "28 Dec pilot CelebAGaze: kernel COMPLETE but blocked (\"eyelock-celebagaze dataset not attached\"); needs dataset attach in kernel metadata then rerun. eyelock-detect + unified-eval now RUNNING on acc2."
+  "28 Dec pilot CelebAGaze: kernel COMPLETE but blocked (\"eyelock-celebagaze dataset not attached\"); needs dataset attach in kernel metadata then rerun. eyelock-detect + unified-eval now RUNNING on acc2.",
+  "28 Dec v6 unified-eval fetched: no v6 ckpt beats v3 on gaze (see logs/research_r11/v6_unified_eval.md). Waiting on v6d/e/f + v7a/b/c."
  ],
  "gate": {
   "mathematician": "PASS labels are FAZE (pitch,yaw) of -(Rn g); camera-look gives exactly (0,0) in 3-image Columbia smoke test; gate corr>=0.8 and abs(bias)<=10 deg",
