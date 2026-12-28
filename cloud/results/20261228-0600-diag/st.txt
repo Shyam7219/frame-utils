@@ -1,0 +1,7 @@
+KUSER2/eyelock-detect has status "KernelWorkerStatus.QUEUED"
+KUSER2/eyelock-unified-eval has status "KernelWorkerStatus.QUEUED"
+404 Client Error: Not Found for url: https://api.kaggle.com/v1/kernels.KernelsApiService/GetKernelSessionStatus
+
+The resource was not found. Check the spelling of the reference you passed.
+References are usually '<owner>/<slug>', which you can find in the resource's URL.
+To search for one, try 'kaggle search <query>'.
