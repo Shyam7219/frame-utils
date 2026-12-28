@@ -1,0 +1,15 @@
+total 8232
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:31 flow_v6a0_best_best.pt
+-rw-r--r-- 1 runner runner 601907 Dec 28 15:31 flow_v6a0_it2500_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:31 flow_v6a0_last_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:31 flow_v6a1_best_best.pt
+-rw-r--r-- 1 runner runner 601907 Dec 28 15:31 flow_v6a1_it2500_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:31 flow_v6a1_last_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:31 flow_v6b1_best_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:31 flow_v6b1_last_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:32 flow_v6c0_best_best.pt
+-rw-r--r-- 1 runner runner 601907 Dec 28 15:32 flow_v6c0_it2000_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:32 flow_v6c0_last_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:32 flow_v6c1_best_best.pt
+-rw-r--r-- 1 runner runner 601907 Dec 28 15:32 flow_v6c1_it2000_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 28 15:32 flow_v6c1_last_best.pt
