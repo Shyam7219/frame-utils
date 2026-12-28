@@ -1,0 +1,69 @@
+Downloading mpii_.pkl to /tmp/odiag/detect/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:00, 7.40MB/s] 47%|████▋     | 2.00M/4.22M [00:00<00:00, 8.43MB/s] 95%|█████████▍| 4.00M/4.22M [00:00<00:00, 12.1MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 11.3MB/s]
+
+Output file downloaded to /tmp/odiag/detect/cache/mpii_.pkl
+Downloading shyam_.pkl to /tmp/odiag/detect/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s] 74%|███████▍  | 1.00M/1.36M [00:00<00:00, 2.42MB/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 3.04MB/s]
+
+Output file downloaded to /tmp/odiag/detect/cache/shyam_.pkl
+Downloading stress_.pkl to /tmp/odiag/detect/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s] 59%|█████▊    | 1.00M/1.70M [00:00<00:00, 2.17MB/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 3.12MB/s]
+
+Output file downloaded to /tmp/odiag/detect/cache/stress_.pkl
+Downloading detect.log to /tmp/odiag/detect
+  0%|          | 0.00/1.08k [00:00<?, ?B/s]100%|██████████| 1.08k/1.08k [00:00<00:00, 8.18MB/s]
+
+Output file downloaded to /tmp/odiag/detect/detect.log
+Downloading diag.json to /tmp/odiag/detect
+  0%|          | 0.00/1.07k [00:00<?, ?B/s]100%|██████████| 1.07k/1.07k [00:00<00:00, 8.35MB/s]
+
+Output file downloaded to /tmp/odiag/detect/diag.json
+Downloading adapters.cpython-313.pyc to /tmp/odiag/root/bench/unified/__pycache__
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 837kB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to /tmp/odiag/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 923kB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to /tmp/odiag/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 1.34MB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to /tmp/odiag/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 1.61MB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/adapters.py
+Downloading core.py to /tmp/odiag/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/core.py
+Downloading datasets.py to /tmp/odiag/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 64.9MB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/odiag/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 15.7MB/s]
+
+Output file downloaded to /tmp/odiag/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/odiag/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 1.49MB/s]
+
+Output file downloaded to /tmp/odiag/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to /tmp/odiag/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 3.08MB/s]
+
+Output file downloaded to /tmp/odiag/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to /tmp/odiag/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 2.10MB/s]
+
+Output file downloaded to /tmp/odiag/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to /tmp/odiag/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 31.4MB/s]
+
+Output file downloaded to /tmp/odiag/root/train/export_onnx.py
+Kernel log downloaded to /tmp/odiag/eyelock-diag.log 
+total 20
+drwxr-xr-x 3 runner runner 4096 Dec 28 08:18 detect
+-rw-r--r-- 1 runner runner 8870 Dec 28 08:18 eyelock-diag.log
+drwxr-xr-x 5 runner runner 4096 Dec 28 08:18 root

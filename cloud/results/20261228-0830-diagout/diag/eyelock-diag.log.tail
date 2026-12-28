@@ -1,0 +1,55 @@
+[{"stream_name":"stdout","time":12.956187354,"data":"pip onnxruntime-gpu 0\n"}
+,{"stream_name":"stdout","time":15.203803638,"data":"pip h5py 0\n"}
+,{"stream_name":"stdout","time":17.298494724,"data":"pip scikit-image 0\n"}
+,{"stream_name":"stdout","time":21.936899853,"data":"pip mediapipe\u003e=0.10.30,\u003c1 0\n"}
+,{"stream_name":"stderr","time":52.077322554,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":52.077364207,"data":"I0000 00:00:1798444665.200820       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":69.299403116,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":69.299451516,"data":"I0000 00:00:1798444682.424623       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":77.075239659,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":77.075296419,"data":"W0000 00:00:1798444690.200528     114 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.\n"}
+,{"stream_name":"stderr","time":77.681770635,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":77.686775887,"data":"W0000 00:00:1798444690.812087     117 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stderr","time":77.724362791,"data":"W0000 00:00:1798444690.849608     117 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stderr","time":91.710305238,"data":"\u001b[1;31m2026-12-28 07:58:24.835592843 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider\u0026 onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /usr/local/lib/python3.13/dist-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory\n"}
+,{"stream_name":"stderr","time":91.710375106,"data":"\u001b[m\n"}
+,{"stream_name":"stderr","time":91.710382264,"data":"\u001b[0;93m2026-12-28 07:58:24.835649164 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:1241 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 13.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.\u001b[m\n"}
+,{"stream_name":"stderr","time":92.356455095,"data":"\u001b[1;31m2026-12-28 07:58:25.481808743 [E:onnxruntime:Default, provider_bridge_ort.cc:2436 operator()] /onnxruntime_src/onnxruntime/core/session/provider_bridge_ort.cc:2059 onnxruntime::Provider\u0026 onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /usr/local/lib/python3.13/dist-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: libcublasLt.so.13: cannot open shared object file: No such file or directory\n"}
+,{"stream_name":"stderr","time":92.35649824,"data":"\u001b[m\n"}
+,{"stream_name":"stderr","time":92.356504783,"data":"\u001b[0;93m2026-12-28 07:58:25.481858984 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:1241 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 13.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.\u001b[m\n"}
+,{"stream_name":"stdout","time":92.620605226,"data":"  cache mpii: 0/539\n"}
+,{"stream_name":"stdout","time":113.285411603,"data":"  cache mpii: 50/539\n"}
+,{"stream_name":"stdout","time":135.338071281,"data":"  cache mpii: 100/539\n"}
+,{"stream_name":"stdout","time":156.472509715,"data":"  cache mpii: 150/539\n"}
+,{"stream_name":"stdout","time":178.615701329,"data":"  cache mpii: 200/539\n"}
+,{"stream_name":"stdout","time":203.851658713,"data":"  cache mpii: 250/539\n"}
+,{"stream_name":"stdout","time":230.416897625,"data":"  cache mpii: 300/539\n"}
+,{"stream_name":"stdout","time":257.382725905,"data":"  cache mpii: 350/539\n"}
+,{"stream_name":"stdout","time":280.696060429,"data":"  cache mpii: 400/539\n"}
+,{"stream_name":"stdout","time":303.89490171,"data":"  cache mpii: 450/539\n"}
+,{"stream_name":"stdout","time":325.93491171,"data":"  cache mpii: 500/539\n"}
+,{"stream_name":"stdout","time":383.615867568,"data":"  cache shyam: 0/176\n"}
+,{"stream_name":"stdout","time":391.314788467,"data":"  cache shyam: 50/176\n"}
+,{"stream_name":"stdout","time":398.863183102,"data":"  cache shyam: 100/176\n"}
+,{"stream_name":"stdout","time":406.61893606,"data":"  cache shyam: 150/176\n"}
+,{"stream_name":"stdout","time":420.892862468,"data":"  cache stress: 0/221\n"}
+,{"stream_name":"stdout","time":430.377436156,"data":"  cache stress: 50/221\n"}
+,{"stream_name":"stdout","time":439.982084354,"data":"  cache stress: 100/221\n"}
+,{"stream_name":"stdout","time":449.50882636,"data":"  cache stress: 150/221\n"}
+,{"stream_name":"stdout","time":458.991193828,"data":"  cache stress: 200/221\n"}
+,{"stream_name":"stdout","time":465.604338842,"data":"diag items 123 of frame-sourced 123; srcs {'col': 0, 'eott': 0, 'mpii': 69, 'shyam': 54}\n"}
+,{"stream_name":"stdout","time":523.576908051,"data":"{\"n\": 123, \"H1\": {\"fr_vs_patch\": 0.324854077604728, \"patch_vs_real\": 3.754170084871897, \"fr_vs_real\": 3.7974039699003947, \"flow_px\": 0.7512389847902747, \"n\": 123, \"fr_path_used\": true}, \"H2_patch\": {\"corr_det_sharploss\": 0.3057405800116821, \"sharp_in_stretch\": -0.38538005866292047, \"sharp_in_compress\": -0.1367291362853948, \"sharp_flow_lt02\": -0.20814648620616338, \"sharp_flow_gt1\": -0.28636865492728425, \"sharp_all\": -0.26548476743541904, \"frac_stretch\": 0.43229350771768593}, \"H2_patch_n\": 123, \"H2_fr\": {\"corr_det_sharploss\": 0.341373219317893, \"sharp_in_stretch\": -0.09007918229515899, \"sharp_in_compress\": 0.1765968783804011, \"sharp_flow_lt02\": 0.04512402990100081, \"sharp_flow_gt1\": 0.03662793179860384, \"sharp_all\": 0.03443301624355353, \"frac_stretch\": 0.43229350771768593}, \"H2_fr_n\": 123, \"H3_fields\": {\"gain_dev\": 0.060126952372673084, \"res_abs\": 0.3559396010104234, \"mask_mean\": 0.005782823101522749}, \"bysrc_H1\": {\"col\": null, \"eott\": null, \"mpii\": 0.2879550219445989, \"shyam\": 0.37200287094822637}}\n"}
+,{"stream_name":"stderr","time":524.62522641,"data":"Exception ignored in: \u003cfunction FaceLandmarker.__del__ at 0x78b2d476c4a0\u003e\n"}
+,{"stream_name":"stderr","time":524.625277603,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":524.62528561,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3353, in __del__\n"}
+,{"stream_name":"stderr","time":524.625291889,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3328, in close\n"}
+,{"stream_name":"stderr","time":524.6252975,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/core/serial_dispatcher.py\", line 74, in shutdown_aware_handler\n"}
+,{"stream_name":"stderr","time":524.625326358,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/core/mediapipe_c_utils.py\", line 126, in dispatcher_wrapper\n"}
+,{"stream_name":"stderr","time":524.625330662,"data":"TypeError: 'NoneType' object is not callable\n"}
+,{"stream_name":"stderr","time":529.44423318,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":529.444294556,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":529.73965946,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":529.739708851,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":530.722606799,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":531.493551439,"data":"[NbConvertApp] Writing 360658 bytes to __results__.html\n"}
+]
