@@ -19,3 +19,4 @@
 2026-12-27 19:50 UTC 2/eyelock-detect: RUNNING -> COMPLETE
 2026-12-27 22:33 UTC 1/eyelock-flow-v5a: RUNNING -> COMPLETE; 3/eyelock-flow-v5b: RUNNING -> COMPLETE; 4/eyelock-flow-v5c: RUNNING -> COMPLETE
 2026-12-28 05:15 UTC manual: acc2 scoring COMPLETE (watch format was broken) -> re-push v5 scoring + sharpmatch ablation now
+2026-12-28 05:20 UTC manual: run PRIORITY DIAG H1-H3 (why full-res remap did not help) + new no-copy-paste gate rule

@@ -41,6 +41,7 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
   - ML engineer: 15-min smoke run before any full run (skip ONLY if code is byte-identical and only env values changed — say so);
   - researcher: compare against previous best + controls (real-vs-real ~0.5, identity floor); no cherry-picked ckpt without saying "best-ckpt, optimistic";
   - scientist: claims match evidence; report numbers with CIs; say what is NOT proven.
+  - **No copy-paste gate:** each role's line must be DIFFERENT and cite a concrete number, file or check it actually ran. Identical/boilerplate lines = gate FAIL. "Eval-only change" still needs: AI engineer proves the new code path ran (e.g. output pixel diff vs old path > 0), researcher states which hypothesis the run tests and what result would refute it.
   - At the end of each phase, run a reviewer pass over the whole chain; put the verdict in `state.json["review"]`.
   - Email reports must include a one-line gate summary (e.g. "gate 9/9 PASS").
 - Write results to `logs/research_r11/*.md`.

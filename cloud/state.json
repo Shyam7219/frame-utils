@@ -13,6 +13,7 @@
  "handled_wake": "2026-12-28 05:15 UTC manual: acc2 scoring COMPLETE (watch format was broken) -> re-push v5 scoring + sharpmatch ablation now",
  "phase": "v5 scoring re-pushed on acc2 WITH cx5 (detect v12, unified-eval v10); smoke skipped: code byte-identical, only dataset attached",
  "next_actions": [
+  "PRIORITY DIAG (Mac review 28 Dec of detect v10): flowcx3gn_fr = .792 meet / sharp .398 ~= flowcx3gn .788 / .392 even on Columbia (eyes >> 256 px, 56 of 81 ppl) -> interpolation is NOT the main blur. Hypotheses: (H1) fr path silently not used -> AI engineer: report mean |fr - patch-path| pixel diff on 20 samples, must be > 0; (H2) MAGNIFICATION blur: moving the iris stretches sclera/lid texture where flow divergence > 0 -> measure per-pixel sharpness loss vs local flow divergence on 200 samples (corr); (H3) pixel L1/L2 loss regression-to-mean makes the flow smear texture -> compare sharp cue at it 0 vs best ckpt. Cheap CPU/GPU job on acc2, no training. Result decides: H2/H3 true -> pixel-moving cannot be undetectable -> v6 must SYNTHESIZE detail (generator adds high-freq texture in stretched regions), not stronger adversary.",
   "When detect/unified-eval finish: read results, compare v5 ckpts vs ident .72 + v3 ref, report with CIs (best-ckpt = optimistic).",
   "Sharpmatch ablation (flowcx3gn+sharpmatch, post-hoc unsharp/grain matched to skin Laplacian var + noise) NOT yet implemented in detect.py; add after v5 scoring, run on idle accts 1/3/4 (CPU/GPU)."
  ],
