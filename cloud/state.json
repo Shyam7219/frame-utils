@@ -27,16 +27,16 @@
   "28 Dec v6 per-cfg (refetch 1640): W_SPEC 1 (cfg1) HURTS everywhere: sharp .29-.35 vs .44, eye width 1.8-2.1% vs 1.0-1.1%, probe meet .77-.78 vs .70-.74 -> drop W_SPEC. Earlier v6 table = cfg0 for a,c (the good ones), cfg1 for b. v6b cfg0 has NO log (crashed? check). v7a init = v6c cfg0 best = correct choice."
  ],
  "gate": {
-  "mathematician": "PASS copy only, 13 npz shards 1.2 GB, byte-identical to acc1 version; 0 label or math change",
-  "architect": "PASS 1 runner job, kg download acc1 then create on acc3+acc4, status poll 20x30 s; no kernel push",
-  "AI trainer/tuner": "PASS enables USE_SJ=1 with SJ_P 0.25 later on 3 of 4 accounts; no training launched by this job",
-  "AI scientist": "PASS hypothesis: 86 -> ~1,219 train identities cuts stranger gaze error; tested later on sj40 held-out 40 ppl",
-  "data scientist": "PASS data already gated 11 Dec: 1,224/1,943 kept, median residual 2.07 deg, corr >=0.8; held-out sh* excluded",
-  "AI engineer": "PASS dataset private (Kaggle default), licence 'other', KUSERn placeholders only, 0 secrets in job file",
-  "ML engineer": "PASS runner disk ~14 GB free vs 1.2 GB x2 (zip+unzip); timeout 30 min covers ~10 min upload per acc",
-  "researcher": "PASS SaccadeJS access granted 10 Dec for personal research; same terms on our own 4 accounts, no publishing",
-  "scientist": "PASS falsifiable: status must read ready on 2 accs within 600 s, else log FAIL and retry once next wake"
+  "mathematician": "PASS labels are FAZE (pitch,yaw) of -(Rn g); camera-look gives exactly (0,0) in 3-image Columbia smoke test; gate corr>=0.8 and abs(bias)<=10 deg",
+  "architect": "PASS 4 CPU-only kernels on acc2 (0 GPU h), outputs report.json plus private npz; trainer hooks default OFF (6 anchors per trainer verified in dry-run)",
+  "AI trainer/tuner": "PASS no training in this launch; the later ablation is 1 h, seed 6, share XP_P 0.15 so one new source cannot exceed 15% of draws",
+  "AI scientist": "PASS hypothesis per dataset: +identities cut held-out cam_deg by >=0.2 deg (more people = any-person goal); falsified if not; targets 3 deg gaze floor",
+  "data scientist": "PASS person-disjoint by dataset id; TabletGaze already fails (raw corr 0.49, 0/51 ppl >=0.8) so LOOKS-only; CelebAGaze unpaired so D-only",
+  "AI engineer": "PASS KUSER2 placeholders only, datasets private, celebagaze kernel now downloads via modelscope itself (dataset_sources has 1 entry: eyelock-gazenet); face npz never committed",
+  "ML engineer": "PASS these 4 CPU kernels ARE the smoke test (UTMV monitor.txt parsing and AVA 4096 px intrinsics untested, report prints first lines); largest sample 3.8 GB in /kaggle/temp",
+  "researcher": "PASS licences DIRL/UTMV/CelebA non-commercial, AVA CC BY-NC 4.0, personal research only; controls: TabletGaze fail is the negative control; what would refute: corr<0.8",
+  "scientist": "PASS adoption rule fixed before results (>=0.2 deg or >=0.02 AUC, no metric worse than seed noise); nothing is claimed yet, only data checks launched"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261228-1720-sjcopy"
+ "gate_job": "20261228-1700-pilotlaunch"
 }
