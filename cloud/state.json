@@ -1,24 +1,10 @@
 {
- "watch": [
-  [
-   1,
-   "eyelock-flow-v6a"
-  ],
-  [
-   3,
-   "eyelock-flow-v6b"
-  ],
-  [
-   4,
-   "eyelock-flow-v6c"
-  ]
- ],
+ "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-28 11:19 UTC 1/eyelock-flow-v6a: QUEUED -> RUNNING; 3/eyelock-flow-v6b: QUEUED -> RUNNING; 4/eyelock-flow-v6c: QUEUED -> RUNNING",
- "phase": "v6 launched 28 Dec (3 accts x 2 cfgs, 3h, queued); acc2 detector col/eott fix + v5 rescore still TODO",
+ "handled_wake": "2026-12-28 15:02 UTC 1/eyelock-flow-v6a: RUNNING -> COMPLETE; 3/eyelock-flow-v6b: RUNNING -> COMPLETE; 4/eyelock-flow-v6c: RUNNING -> COMPLETE",
+ "phase": "v6 COMPLETE 28 Dec: final cam_deg 3.5-3.6 (best-ckpt ~3.0 optimistic); detector+unified eval TODO",
  "next_actions": [
-  "v6a/b/c RUNNING since 28 Dec 11:19 UTC (3h budget); on completion: read cfg val cam_deg/width/cue_sharp_auc vs success criteria, then detector + unified-eval on acc2 (needs new gate).",
-  "acc2 (idle): fix detect/diag item builder to include col+eott sources, rescore v5 ckpts on full detector (new gate_job)."
+  "acc2: unified-eval + detector on v6 ckpts (new gate_job), plus fix detect col+eott builder and rescore v5."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
