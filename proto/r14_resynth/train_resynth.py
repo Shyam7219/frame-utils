@@ -680,9 +680,20 @@ def main():
     def seeded(f):   # fixed torch RNG for eval (fresh noise / prior sampling) -> comparable across checkpoints
         with torch.random.fork_rng(devices=[torch.cuda.current_device()] if DEV == "cuda" else []): torch.manual_seed(123); return f()
     if it == 0 and VB: v0 = seeded(evaluate); v0.update(seeded(adv_eval) if ADV else {}); log.append(dict(it=0, val=v0)); print("it 0 VAL", {k: round(x, 4) for k, x in v0.items()}, flush=True)
+    PF = int(os.environ.get("PREFETCH", "0"))   # speed: N train batches built ahead by PF_THREADS threads (cv2/numpy release the GIL) so the GPU never waits on CPU aug; 0 = old path
+    if PF:
+        import queue, threading; _pq = queue.Queue(PF)
+        def _pf():
+            while True: _pq.put(batch(TRAIN, BS))
+        for _ in range(int(os.environ.get("PF_THREADS", "3"))): threading.Thread(target=_pf, daemon=True).start()
+    _tw = [0.0, 0]
+    def next_batch():
+        t_ = time.time(); r = _pq.get() if PF else batch(TRAIN, BS); _tw[0] += time.time() - t_; _tw[1] += 1
+        if _tw[1] % 500 == 0: print(f"[speed] it {it} data_wait {_tw[0] / 500 * 1000:.1f} ms/it PREFETCH {PF}", flush=True); _tw[0] = 0.0
+        return r
     while time.time() - t0 < HOURS * 3600 and (not MAX_IT or it < MAX_IT):
         if not LOCAL and time.time() - chunk_start > CHUNK_MIN * 60: save_state(); print(f"chunk end at it {it}, rss {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6:.1f} GB", flush=True); sys.exit(3)
-        net.train(); a, b, la, lb, lab = batch(TRAIN, BS)
+        net.train(); a, b, la, lb, lab = next_batch()
         if FREEZE_FLOW_IT:   # synthesis-only warm-up on a pretrained mover (re-applied every it: survives chunk resume)
             for q in FLOW_P: q.requires_grad_(it >= FREEZE_FLOW_IT)
         frac = (it / MAX_IT) if MAX_IT else min(1, (time.time() - t0) / (HOURS * 3600))
