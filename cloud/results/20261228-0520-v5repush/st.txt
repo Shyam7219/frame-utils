@@ -1,0 +1,2 @@
+KUSER2/eyelock-detect has status "KernelWorkerStatus.COMPLETE"
+KUSER2/eyelock-unified-eval has status "KernelWorkerStatus.COMPLETE"
