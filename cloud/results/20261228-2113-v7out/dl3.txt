@@ -1,0 +1,244 @@
+Downloading flow_seed2_best.pt to /tmp/o3/cfg0
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 3.67MB/s]100%|██████████| 730k/730k [00:00<00:00, 3.67MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_best.pt
+Downloading flow_seed2_it1000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.74MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it1000.pt
+Downloading flow_seed2_it10000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.08MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.08MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it10000.pt
+Downloading flow_seed2_it1500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.31MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.30MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it1500.pt
+Downloading flow_seed2_it2000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.80MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.80MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it2000.pt
+Downloading flow_seed2_it2500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.95MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.94MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it2500.pt
+Downloading flow_seed2_it3000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.06MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.05MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it3000.pt
+Downloading flow_seed2_it3500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.26MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.25MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it3500.pt
+Downloading flow_seed2_it4000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.19MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.19MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it4000.pt
+Downloading flow_seed2_it4500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.70MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it4500.pt
+Downloading flow_seed2_it500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.10MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.10MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it500.pt
+Downloading flow_seed2_it5000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.97MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it5000.pt
+Downloading flow_seed2_it5500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.50MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it5500.pt
+Downloading flow_seed2_it6000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 9.07MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it6000.pt
+Downloading flow_seed2_it6500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.72MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.71MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it6500.pt
+Downloading flow_seed2_it7000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.59MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.59MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it7000.pt
+Downloading flow_seed2_it7500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.73MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.73MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it7500.pt
+Downloading flow_seed2_it8000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.96MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.95MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it8000.pt
+Downloading flow_seed2_it8500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.92MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it8500.pt
+Downloading flow_seed2_it9000.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.53MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.52MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it9000.pt
+Downloading flow_seed2_it9500.pt to /tmp/o3/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.43MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.42MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_it9500.pt
+Downloading flow_seed2_last.pt to /tmp/o3/cfg0
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 4.79MB/s]100%|██████████| 730k/730k [00:00<00:00, 4.79MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_last.pt
+Downloading flow_seed2_log.json to /tmp/o3/cfg0
+  0%|          | 0.00/108k [00:00<?, ?B/s]100%|██████████| 108k/108k [00:00<00:00, 1.24MB/s]
+
+Output file downloaded to /tmp/o3/cfg0/flow_seed2_log.json
+Downloading flow_seed2_best.pt to /tmp/o3/cfg1
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 4.39MB/s]100%|██████████| 730k/730k [00:00<00:00, 4.38MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_best.pt
+Downloading flow_seed2_it1000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.37MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.36MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it1000.pt
+Downloading flow_seed2_it10000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.27MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.27MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it10000.pt
+Downloading flow_seed2_it10500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.76MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.76MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it10500.pt
+Downloading flow_seed2_it1500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.89MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.88MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it1500.pt
+Downloading flow_seed2_it2000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 7.77MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it2000.pt
+Downloading flow_seed2_it2500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.75MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.74MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it2500.pt
+Downloading flow_seed2_it3000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.85MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it3000.pt
+Downloading flow_seed2_it3500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.87MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.86MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it3500.pt
+Downloading flow_seed2_it4000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.62MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.62MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it4000.pt
+Downloading flow_seed2_it4500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.53MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.53MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it4500.pt
+Downloading flow_seed2_it500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.68MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.67MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it500.pt
+Downloading flow_seed2_it5000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.39MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it5000.pt
+Downloading flow_seed2_it5500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.72MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it5500.pt
+Downloading flow_seed2_it6000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.11MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.11MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it6000.pt
+Downloading flow_seed2_it6500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.64MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.64MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it6500.pt
+Downloading flow_seed2_it7000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 6.38MB/s]100%|██████████| 731k/731k [00:00<00:00, 6.37MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it7000.pt
+Downloading flow_seed2_it7500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.11MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.10MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it7500.pt
+Downloading flow_seed2_it8000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.55MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.55MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it8000.pt
+Downloading flow_seed2_it8500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.74MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.73MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it8500.pt
+Downloading flow_seed2_it9000.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.21MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.21MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it9000.pt
+Downloading flow_seed2_it9500.pt to /tmp/o3/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.76MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_it9500.pt
+Downloading flow_seed2_last.pt to /tmp/o3/cfg1
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 8.44MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_last.pt
+Downloading flow_seed2_log.json to /tmp/o3/cfg1
+  0%|          | 0.00/113k [00:00<?, ?B/s]100%|██████████| 113k/113k [00:00<00:00, 2.57MB/s]
+
+Output file downloaded to /tmp/o3/cfg1/flow_seed2_log.json
+Kernel log downloaded to /tmp/o3/eyelock-resynth-v7b.log 
+/tmp/o3:
+cfg0
+cfg1
+eyelock-resynth-v7b.log
+
+/tmp/o3/cfg0:
+flow_seed2_best.pt
+flow_seed2_it1000.pt
+flow_seed2_it10000.pt
+flow_seed2_it1500.pt
+flow_seed2_it2000.pt
+flow_seed2_it2500.pt
+flow_seed2_it3000.pt
+flow_seed2_it3500.pt
+flow_seed2_it4000.pt
+flow_seed2_it4500.pt
+flow_seed2_it500.pt
+flow_seed2_it5000.pt
+flow_seed2_it5500.pt
+flow_seed2_it6000.pt
+flow_seed2_it6500.pt
+flow_seed2_it7000.pt
+flow_seed2_it7500.pt
+flow_seed2_it8000.pt
+flow_seed2_it8500.pt
+flow_seed2_it9000.pt
+flow_seed2_it9500.pt
+flow_seed2_last.pt
+flow_seed2_log.json
+
+/tmp/o3/cfg1:
+flow_seed2_best.pt
+flow_seed2_it1000.pt
+flow_seed2_it10000.pt
+flow_seed2_it10500.pt
+flow_seed2_it1500.pt
+flow_seed2_it2000.pt
+flow_seed2_it2500.pt
+flow_seed2_it3000.pt
+flow_seed2_it3500.pt
+flow_seed2_it4000.pt
+flow_seed2_it4500.pt
+flow_seed2_it500.pt
+flow_seed2_it5000.pt
+flow_seed2_it5500.pt
+flow_seed2_it6000.pt
+flow_seed2_it6500.pt
+flow_seed2_it7000.pt
+flow_seed2_it7500.pt
+flow_seed2_it8000.pt
+flow_seed2_it8500.pt
+flow_seed2_it9000.pt
+flow_seed2_it9500.pt
+flow_seed2_last.pt
+flow_seed2_log.json
