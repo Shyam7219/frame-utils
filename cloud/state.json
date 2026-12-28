@@ -13,6 +13,7 @@
  "handled_wake": "2026-12-28 16:07 UTC 1/eyelock-resynth-v7a: None -> QUEUED; 3/eyelock-resynth-v7b: None -> QUEUED; 4/eyelock-resynth-v7c: None -> QUEUED",
  "phase": "v7 resynth launched (job 20261228-1630-v7launch, accs 1/3/4, 6 cfgs) alongside v6d/e/f; acc2 v6 eval",
  "next_actions": [
+  "v8 = v7 + SaccadeJS (user priority: data for strangers). Code on main has SJ_P (sync proto/r13_flow/train_flow.py + proto/r14_resynth/train_resynth.py from main to brain-state drivers). When acc1/3/4 free a slot: attach eyelock-saccadejs (EXTRA_DS), env USE_SJ=1 SJ_P 0.25, best v7 cfg (or v6c env if v7 not done). A/B: acc1 default LOOKS (estimator-conditioned) vs acc3 LOOKS_ONLY=sx,gi,tg (SJ fitted labels drive cond + ~576 ppl near-cam reals for D). Check log line 'SJ 1133 @ 0.25'. Promote only on sj40 held-out + mpii + shyam. Dataset copy to acc3/4: job 20261228-1720-sjcopy.",
   "Check first log tail of v7a/b/c (SELFTEST, no NaN) ~20 min after start; wait for finish (~3h); compare to v7_plan success criteria; then adapters arch=resynth eval on acc2 (detect + unified-eval); also read v6 eval outputs, fix Columbia/EOTT builder, rescore v5.",
   "SPEED (user: use full GPU power, cut time): v6 did only ~1.1 it/s per T4 for a 100k-param net -> GPU likely starved by CPU batch() aug (4 vCPU shared by 2 procs) + eval/probe. In every NEW driver add a thread that appends `nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader` + `uptime` every 60 s to /kaggle/working/gpu_util.txt; also log it/s and data-vs-step time. If util <60%: next code change = prefetch batches in a background thread/DataLoader workers, bigger BS (96-128, LR x sqrt), EVAL_EVERY 1000. Report numbers."
  ],
@@ -24,16 +25,16 @@
   "28 Dec v6 per-cfg (refetch 1640): W_SPEC 1 (cfg1) HURTS everywhere: sharp .29-.35 vs .44, eye width 1.8-2.1% vs 1.0-1.1%, probe meet .77-.78 vs .70-.74 -> drop W_SPEC. Earlier v6 table = cfg0 for a,c (the good ones), cfg1 for b. v6b cfg0 has NO log (crashed? check). v7a init = v6c cfg0 best = correct choice."
  ],
  "gate": {
-  "mathematician": "PASS: v7 loss weights from v7_plan (W_SYN .05, W_GRAIN .5/1, W_APER 2); aperture proxy 12.5% stretch reads 12.4%, 2px shift -1.2% (plan check); val n=4x48 batches so CI ~+-0.3 deg, success cam_deg<=2.5",
-  "architect": "PASS: ResynthNet 127k params/119 MMACs est 11.6 ms vs 12 ms budget (estimate, ONNX bench still required), forward keeps 6-tuple, no new dependency; adapters.py arch=resynth tested on Mac",
-  "AI trainer/tuner": "PASS: zero-init head so it 0 output equals init ckpt (max diff 0.0); FREEZE_FLOW_IT 1500; SELFTEST 1 + W_ADV .05 + GAZE_AUG .5 guard gaming; SEL v7 picks on val p11,p12 not test; LR 5e-4 for warm-start",
-  "AI scientist": "PASS: targets confirmed cause (mask_mean .006, gain_dev .06: flow can only move pixels, iris never redrawn) and detector cues sharp .33/.44 via W_GRAIN; serves gaze<=3 deg, meet AUC<.717",
-  "data scientist": "PASS: unchanged person-disjoint VAL p11,p12 + CX mod5 + D_SEL, same matched real/edited classes as v6; new cam_deg_meet flags codec-only gaming (> cam_deg+1 deg fails)",
-  "AI engineer": "PASS: drivers ast-parsed by make_driver2; metadata ids KUSER1/3/4 eyelock-resynth-v7a/b/c with 6 datasets each incl eyelock-flow-init (status ready x3, 2 ckpts 587KB); slug prefix bug fixed by sed, 6 eyelock- ids in acc1 metadata",
-  "ML engineer": "PASS: new code, no separate 15-min smoke: Mac LOCAL MAX_IT=2 run done (no NaN, arch=resynth, 289 tensors) + in-kernel SELFTEST on Kaggle; I read the first log tail within ~20 min before trusting runs",
-  "researcher": "PASS: baseline v6c val cam_deg 3.48/probe .699, doing-nothing detector meet .717; configs differ by one knob (W_GRAIN 1, MAX_SYN .75, W_ADV .1); refuted if cam_deg stays >3.3 after warm-up or meet probe >.70; best-ckpt optimistic",
-  "scientist": "PASS: no result claimed yet, 6 runs pre-registered with 5 criteria in v7_plan; not proven: live speed (est only), estimator gaming (needs unified-eval independent estimators), generalization to any person"
+  "mathematician": "PASS copy only, 13 npz shards 1.2 GB, byte-identical to acc1 version; 0 label or math change",
+  "architect": "PASS 1 runner job, kg download acc1 then create on acc3+acc4, status poll 20x30 s; no kernel push",
+  "AI trainer/tuner": "PASS enables USE_SJ=1 with SJ_P 0.25 later on 3 of 4 accounts; no training launched by this job",
+  "AI scientist": "PASS hypothesis: 86 -> ~1,219 train identities cuts stranger gaze error; tested later on sj40 held-out 40 ppl",
+  "data scientist": "PASS data already gated 11 Dec: 1,224/1,943 kept, median residual 2.07 deg, corr >=0.8; held-out sh* excluded",
+  "AI engineer": "PASS dataset private (Kaggle default), licence 'other', KUSERn placeholders only, 0 secrets in job file",
+  "ML engineer": "PASS runner disk ~14 GB free vs 1.2 GB x2 (zip+unzip); timeout 30 min covers ~10 min upload per acc",
+  "researcher": "PASS SaccadeJS access granted 10 Dec for personal research; same terms on our own 4 accounts, no publishing",
+  "scientist": "PASS falsifiable: status must read ready on 2 accs within 600 s, else log FAIL and retry once next wake"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261228-1630-v7launch"
+ "gate_job": "20261228-1720-sjcopy"
 }
