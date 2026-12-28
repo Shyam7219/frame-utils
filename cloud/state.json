@@ -20,16 +20,16 @@
   "28 Dec TPU: 7 API variants (incl. Kaggle #1197 recipe, CLI 2.2.6) all ran on CPU, TPU quota 0.00h. Opened github.com/Kaggle/kaggle-cli/issues/1294. On daily run: curl -s https://api.github.com/repos/Kaggle/kaggle-cli/issues/1294/comments ; if a Kaggle staff reply gives a recipe, test it (gate!) and email user. NEVER automate the Kaggle web UI (ToS, ban risk)."
  ],
  "gate": {
-  "mathematician": "PASS: loss weights unchanged from v6c (CAM_W 3, W_GAZE 10, W_FMAG .01); only MAX_FLOW 8->12/16, LR 1e-3->5e-4, W_LID 2->4, SEED 6->7; val n=4 batches x48 so CI ~+-0.3 deg, f0 vs v6c measures seed noise directly",
-  "architect": "PASS: train_flow.py byte-identical (git diff empty), FlowNet size unchanged so 6.8 ms/frame CPU measured earlier still holds; larger MAX_FLOW only rescales the tanh bound, ONNX export path untouched, no new dependency",
-  "AI trainer/tuner": "PASS: SELFTEST=1 probe stays on, LR 5e-4 is the only LR change (half), MAX_FLOW 12/16 vs 8 px; best-ckpt selection stays SEL=v3 on val p11,p12 not test; 6 configs x 3h, v6c had no NaN or collapse",
-  "AI scientist": "PASS: tests if the 8 px flow bound caps gaze at ~3.5 deg (v6 val cam_deg 3.48-3.62); refuted if d0/d1 cam_deg stays >3.3 with MAX_FLOW 12/16; success is cam_deg<=2.5, np_open_abs_pct<1.2, probe_auc_meet<=.70",
-  "data scientist": "PASS: same person-disjoint split as v6 (train p00-p03, val p11/p12, CX_VAL mod5 = 11 held-out Columbia people), same 4 attached datasets per account; no new data source, so no new shortcut",
-  "AI engineer": "PASS: make_driver2 wrote 3 drivers, ast.parse ok, metadata ids KUSER1/3/4 eyelock-flow-v6d/e/f, 5 dataset_sources each (gazenet, columbia, eott, lppairs, cgpairs) as in v6c; env diffs verified: grep of MAX_FLOW/LR/SEED in each driver",
-  "ML engineer": "PASS: smoke skipped by rule: train_flow.py byte-identical to v6 run that finished 12000 it, only env values change (MAX_FLOW, LR, W_LID, SEED); say so in results; 1 kernel per acc leaves second GPU slot free",
-  "researcher": "PASS: baseline = v6c cfg0 (val cam_deg 3.48, probe .70) and v3 .74; control f0 = same env as v6c with SEED 7 separates real gain from seed noise; best-ckpt picks will be labelled optimistic",
-  "scientist": "PASS: claims limited: training-val only n=192 samples, no detector AUC or live test yet, v6 eval on acc2 still pending; nothing here is proven for any person or the meeting codec"
+  "mathematician": "PASS: job only copies two ckpts (v6c cfg0 best, v3 cfg0 best) into a private dataset; no metric computed, nothing to scale; v7 CIs follow with n=4x48 val batches",
+  "architect": "PASS: init job touches no model code; 3 per-account datasets KUSER1/3/4 eyelock-flow-init (kernel can only read own-account datasets), 2 ckpts ~0.4MB each",
+  "AI trainer/tuner": "PASS: ckpts are best-by-val (SEL v3) from finished kernels v6c and cx3; no training in this job; later kernels use zero-init head (diff 0.0 per plan)",
+  "AI scientist": "PASS: warm-start from trained movers so the synth head is tested against the 3.5 deg gaze plateau instead of re-learning the mover; serves goal gaze<=3 deg",
+  "data scientist": "PASS: ckpts trained with person-disjoint VAL p11,p12; no data files copied, only .pt weights; no face data enters the dataset (public repo safe)",
+  "AI engineer": "PASS: paths cfg0/flow_seed6_best.pt follow v6eval.sh pattern that worked; init_files.txt in OUT lists what was copied; datasets created CC0 private default, status polled 6x20s",
+  "ML engineer": "PASS: dataset-only job, no code run, smoke not applicable; the v7 kernels run SELFTEST 1 in-kernel and I check the first log tail before claiming anything",
+  "researcher": "PASS: baseline for v7 = v6c cfg0 val cam_deg 3.48 / probe .699; init ckpt choice v6c matches plan table; refuting result: cam_deg stays >3.3 after synth warm-up",
+  "scientist": "PASS: claim limited to 'init dataset built'; no performance claim; not proven: that cx3 cfg0 is actually run A (log file list printed to init_files.txt for verification)"
  },
  "review": "diag verdict in logs/research_r11/diag.md; n=123 only mpii+shyam",
- "gate_job": "20261228-1600-v6def"
+ "gate_job": "20261228-1610-v7init"
 }
