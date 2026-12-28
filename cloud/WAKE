@@ -28,3 +28,4 @@
 2026-12-28 11:19 UTC 1/eyelock-flow-v6a: QUEUED -> RUNNING; 3/eyelock-flow-v6b: QUEUED -> RUNNING; 4/eyelock-flow-v6c: QUEUED -> RUNNING
 2026-12-28 15:02 UTC 1/eyelock-flow-v6a: RUNNING -> COMPLETE; 3/eyelock-flow-v6b: RUNNING -> COMPLETE; 4/eyelock-flow-v6c: RUNNING -> COMPLETE
 2026-12-28T15:29:43Z wake: v6 done, acc2 idle -> launch v6 detector+unified eval (best ckpts it2500 v6a, it2000 v6c, final v6c) + Columbia/EOTT builder fix; gate_job required
+2026-12-28T15:44:14Z wake: user wants all 4 accounts busy -> launch v6d/e/f per next_actions[0] now

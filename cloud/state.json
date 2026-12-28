@@ -7,6 +7,7 @@
  "handled_wake": "2026-12-28T15:29:43Z wake: v6 done, acc2 idle -> launch v6 detector+unified eval (best ckpts it2500 v6a, it2000 v6c, final v6c) + Columbia/EOTT builder fix; gate_job required",
  "phase": "v6 COMPLETE; eval launch job 20261228-1545-v6eval (cx6 dataset + detect + unified-eval on acc2) pushed",
  "next_actions": [
+  "LAUNCH NOW v6d (env-only on v6c env = v3-runA + CAM_W 3, NONE_P .1, W_FMAG .01, W_GAZE 10; train_flow.py byte-identical -> smoke skipped, say so; one kernel per acc, keeps 2nd GPU slot free for v7): acc1 eyelock-flow-v6d: d0 MAX_FLOW 12, d1 MAX_FLOW 16 (test: is 8px bound capping gaze at ~3.5 deg?); acc3 eyelock-flow-v6e: e0 LR 5e-4, e1 MAX_FLOW 12 + W_LID 4 (keep eye width <1%); acc4 eyelock-flow-v6f: f0 SEED 7 (is v6c .70 vs v3 .74 real or noise?), f1 SEED 7 + MAX_FLOW 12. Success: val cam_deg <=2.5, np_open_abs_pct <1.2, cue_sharp_auc >=.44, probe_auc_meet <=.70. Watch format [[n,\"slug\"]]. Then v7 resynth (code being written) on same accs.",
   "wait watch: eyelock-detect/unified-eval on acc2; read outputs; TODO fix Columbia/EOTT builder and rescore v5"
  ],
  "notes": [
