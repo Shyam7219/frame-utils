@@ -1,11 +1,14 @@
 {
- "watch": [],
+ "watch": [
+  "2/eyelock-detect",
+  "2/eyelock-unified-eval"
+ ],
  "wake_at": null,
  "handled_wake": "2026-12-27 22:33 UTC 1/eyelock-flow-v5a: RUNNING -> COMPLETE; 3/eyelock-flow-v5b: RUNNING -> COMPLETE; 4/eyelock-flow-v5c: RUNNING -> COMPLETE",
- "phase": "v5 scoring launched (detect + unified-eval on acc2)",
+ "phase": "v5 ckpts in dataset eyelock-eval-cx5 (6 ckpts v5{a,b,c}{0,1}); scoring kernels running on OLD source (no cx5)",
  "next_actions": [
-  "Score v5 a/b/c best ckpts with kernel_detect + kernel_acc2 (needs ckpt dataset push from kernels, in-script) vs ident .72; then v6 plan step 2 on idle acc.",
-  "Training probes: cue_sharp/noise ~.45-.47 on one arm per kernel; see logs/research_r11/v5_train_done.md"
+  "When detect/unified-eval on acc2 finish: they ran WITHOUT cx5 (push refused: 2 GPU session cap). Re-push kernel_detect + kernel_acc2 on acc2 (metadata already lists cx5, globs flow_v5*) via job; score v5 vs ident .72 + v3 ref.",
+  "Note: stage 1 cx5 dataset made by job 20261228-0450-v5score3.sh (ckpt names are flow_seed{2,4,5}_best per account)."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
