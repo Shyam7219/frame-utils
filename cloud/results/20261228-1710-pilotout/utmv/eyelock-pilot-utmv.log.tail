@@ -1,0 +1,40 @@
+,{"stream_name":"stderr","time":47.158060313,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":47.158331265,"data":"INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stdout","time":99.272455975,"data":"ut s00 0 0 / 8\n"}
+,{"stream_name":"stdout","time":103.089611228,"data":"ut s00 20 25 / 168\n"}
+,{"stream_name":"stdout","time":106.989474188,"data":"ut s00 40 59 / 328\n"}
+,{"stream_name":"stdout","time":110.901499584,"data":"ut s00 60 92 / 488\n"}
+,{"stream_name":"stdout","time":114.899509773,"data":"ut s00 80 123 / 648\n"}
+,{"stream_name":"stdout","time":118.861133978,"data":"ut s00 100 157 / 808\n"}
+,{"stream_name":"stdout","time":122.733812568,"data":"ut s00 120 189 / 968\n"}
+,{"stream_name":"stdout","time":126.574795717,"data":"ut s00 140 218 / 1128\n"}
+,{"stream_name":"stdout","time":130.336140733,"data":"ut s01 0 245 / 1288\n"}
+,{"stream_name":"stdout","time":133.712748597,"data":"ut s01 20 247 / 1448\n"}
+,{"stream_name":"stdout","time":137.070917425,"data":"ut s01 40 249 / 1608\n"}
+,{"stream_name":"stdout","time":140.38798841,"data":"ut s01 60 250 / 1768\n"}
+,{"stream_name":"stdout","time":143.734826189,"data":"ut s01 80 250 / 1928\n"}
+,{"stream_name":"stdout","time":147.04452741,"data":"ut s01 100 250 / 2088\n"}
+,{"stream_name":"stdout","time":150.354478662,"data":"ut s01 120 250 / 2248\n"}
+,{"stream_name":"stdout","time":153.695727734,"data":"ut s01 140 250 / 2408\n"}
+,{"stream_name":"stdout","time":157.042671275,"data":"ut s02 0 253 / 2568\n"}
+,{"stream_name":"stdout","time":161.20361645,"data":"ut s02 20 304 / 2728\n"}
+,{"stream_name":"stdout","time":165.255223948,"data":"ut s02 40 352 / 2888\n"}
+,{"stream_name":"stdout","time":169.256390327,"data":"ut s02 60 395 / 3048\n"}
+,{"stream_name":"stdout","time":173.556913119,"data":"ut s02 80 455 / 3208\n"}
+,{"stream_name":"stdout","time":177.857791908,"data":"ut s02 100 519 / 3368\n"}
+,{"stream_name":"stdout","time":182.238997084,"data":"ut s02 120 586 / 3528\n"}
+,{"stream_name":"stdout","time":186.495861914,"data":"ut s02 140 647 / 3688\n"}
+,{"stream_name":"stdout","time":199.197525093,"data":"REPORT {\"dataset\": \"UTMultiview\", \"subjects\": [\"s00\", \"s01\", \"s02\"], \"licence\": \"non-commercial scientific use, cite Sugano et al. CVPR 2014\", \"zip_bytes\": 3814812945, \"dl_s\": 50, \"zip_entries\": 51260, \"zip_head\": [\"s00/\", \"s00/raw/\", \"s00/raw/gazedata.csv\", \"s00/raw/img000/\", \"s00/raw/img000/cparams/\", \"s00/raw/img000/cparams/00000000.txt\", \"s00/raw/img000/cparams/00000001.txt\", \"s00/raw/img000/cparams/00000002.txt\", \"s00/raw/img000/cparams/00000003.txt\", \"s00/raw/img000/cparams/00000004.txt\", \"s00/raw/img000/cparams/00000005.txt\", \"s00/raw/img000/cparams/00000006.txt\"], \"format_samples\": {\"s00\": {\"monitor_head\": \"MonitorPose\\r\\n[ 509.13201593 -120.17664071  138.67884402]\\r\\n[[-0.89930096 -0.02878745  0.43638178]\\r\\n [-0.00610714  0.99856052  0.05328788]\\r\\n [-0.43728764  0.04525679 -0.89818224]]\\r\\n\", \"gaze_head\": [\"img,gx [mm],gy [mm]\", \"0,108.974,192.465\", \"1,279.542,281.295\"]}, \"s01\": {\"monitor_head\": \"MonitorPose\\r\\n[ 511.16378242 -120.54972862  129.22216777]\\r\\n[[-0.90197243 -0.02814003  0.43087571]\\r\\n [-0.00549413  0.99854132  0.05371255]\\r\\n [-0.43175868  0.04607995 -0.90081135]]\\r\\n\", \"gaze_head\": [\"img,gx [mm],gy [mm]\", \"0,251.114,74.025\", \"1,165.83,192.465\"]}, \"s02\": {\"monitor_head\": \"MonitorPose\\r\\n[ 507.41369389 -119.90263223  131.40218482]\\r\\n[[-0.90263426 -0.02634265  0.42960152]\\r\\n [-0.0054258   0.9987424   0.04984156]\\r\\n [-0.43037421  0.04265777 -0.90164203]]\\r\\n\", \"gaze_head\": [\"img,gx [mm],gy [mm]\", \"0,80.546,251.685\", \"1,336.398,222.075\"]}}, \"people\": 3, \"frames\": 705, \"face_rate\": 0.184, \"eye_px\": {\"median\": 65.5, \"p10\": 61.0, \"p90\": 82.6}, \"image_size\": [1024, 1280], \"label_range_deg\": {\"pitch\": [-43.0, 21.6], \"yaw\": [-38.0, 14.6]}, \"agree_all\": {\"n\": 705, \"corr\": [0.823, 0.686], \"bias_deg\": [0.52, 12.6], \"mae_deg\": 13.47}, \"gate_pass\": false, \"agree_within_25deg\": {\"n\": 229, \"corr\": [0.863, 0.672], \"bias_deg\": [-4.48, -1.35], \"mae_deg\": 8.32}, \"per_camera\": {\"0\": {\"n\": 25, \"corr\": [-0.06, 0.008], \"bias_deg\": [1.76, 23.68], \"mae_deg\": 15.41}, \"1\": {\"n\": 10, \"corr\": [0.173, -0.457], \"bias_deg\": [-5.5, 2.26], \"mae_deg\": 10.45}, \"2\": {\"n\": 9, \"corr\": [-0.199, -0.693], \"bias_deg\": [13.71, 19.43], \"mae_deg\": 15.84}, \"3\": {\"n\": 277, \"corr\": [-0.334, -0.492], \"bias_deg\": [9.29, 10.55], \"mae_deg\": 12.7}, \"4\": {\"n\": 90, \"corr\": [-0.047, -0.155], \"bias_deg\": [10.24, 13.44], \"mae_deg\": 14.65}, \"5\": {\"n\": 2}, \"6\": {\"n\": 138, \"corr\": [0.051, -0.083], \"bias_deg\": [-11.51, 4.54], \"mae_deg\": 10.48}, \"7\": {\"n\": 154, \"corr\": [-0.372, 0.175], \"bias_deg\": [-9.61, 20.68], \"mae_deg\": 16.59}}, \"camera_look_frames(label\u003c4deg)\": 0, \"saved_frames\": 705, \"runtime_s\": 150}\n"}
+,{"stream_name":"stderr","time":200.245198208,"data":"Exception ignored in: \u003cfunction FaceLandmarker.__del__ at 0x7e74828b71a0\u003e\n"}
+,{"stream_name":"stderr","time":200.245257852,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":200.245262397,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3369, in __del__\n"}
+,{"stream_name":"stderr","time":200.24526595,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3346, in close\n"}
+,{"stream_name":"stderr","time":200.245269235,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/core/async_result_dispatcher.py\", line 283, in close\n"}
+,{"stream_name":"stderr","time":200.245276373,"data":"AttributeError: 'NoneType' object has no attribute 'SHUTTING_DOWN'\n"}
+,{"stream_name":"stderr","time":204.159058113,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":204.159094122,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":204.444220883,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":204.444251342,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":205.385556574,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":206.10845927,"data":"[NbConvertApp] Writing 363851 bytes to __results__.html\n"}
+]

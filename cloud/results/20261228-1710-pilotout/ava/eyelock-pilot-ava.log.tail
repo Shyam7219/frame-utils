@@ -1,0 +1,38 @@
+[{"stream_name":"stderr","time":11.977151875,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":11.977271714,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":11.977278953999999,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":14.717793415,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":14.717827512,"data":"I0000 00:00:1798476445.014932       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":33.636823561,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":33.636864937,"data":"I0000 00:00:1798476463.936418       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":54.088066452,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":54.088113707,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d4f800049e0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":54.088121245,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":54.088788818,"data":"INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":54.089598531,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":54.091519343,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":54.09155261,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d4f800ed690, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":54.091562053,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":54.093216433,"data":"INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stderr","time":54.110137509,"data":"INFO: [environment.cc:36] Creating LiteRT environment with options\n"}
+,{"stream_name":"stderr","time":54.110204603,"data":"INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7d4f8020b5d0, name=CpuAccelerator\n"}
+,{"stream_name":"stderr","time":54.110211404,"data":"INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.\n"}
+,{"stream_name":"stderr","time":54.11038633,"data":"INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.\n"}
+,{"stream_name":"stdout","time":304.6346757,"data":"ava 20230405--1635--AAN112 401045 428 / 428\n"}
+,{"stream_name":"stdout","time":435.423115124,"data":"ava 20230405--1635--AAN112 401031 857 / 857\n"}
+,{"stream_name":"stdout","time":773.761324153,"data":"ava 20230831--0814--ADL311 401875 1607 / 1607\n"}
+,{"stream_name":"stdout","time":1008.194884374,"data":"ava 20230831--0814--ADL311 402040 2357 / 2357\n"}
+,{"stream_name":"stdout","time":1026.103938555,"data":"REPORT {\"dataset\": \"AVA-256\", \"captures\": [\"AAN112\", \"ADL311\"], \"licence\": \"CC BY-NC 4.0\", \"label\": \"pseudo (our estimator) - no geometric gaze targets\", \"camera_pick\": {\"AAN112\": {\"401045\": {\"head_deg\": 3.1, \"eye_px\": 76.3}, \"401031\": {\"head_deg\": 6.6, \"eye_px\": 71.9}}, \"ADL311\": {\"401875\": {\"head_deg\": 10.4, \"eye_px\": 58.4}, \"402040\": {\"head_deg\": 12.6, \"eye_px\": 62.6}}}, \"probe_faces\": {\"AAN112\": \"51/80\", \"ADL311\": \"52/80\"}, \"people\": 2, \"frames\": 2357, \"face_rate\": 1.0, \"eye_px\": {\"median\": 66.8, \"p10\": 60.4, \"p90\": 81.0}, \"ear_dropped\": 1017, \"frames_open_eyes\": 1340, \"within_segment_std_deg\": {\"median\": 2.01, \"p90\": 5.47}, \"between_target_spread_deg\": [18.6, 18.8, 22.5, 23.1], \"est_range_deg\": {\"pitch\": [-22.2, 0.8], \"yaw\": [-29.7, 25.5]}, \"near_camera_frames(est\u003c4deg)\": 5, \"gate_pass\": true, \"saved_frames\": 1340, \"runtime_s\": 965}\n"}
+,{"stream_name":"stderr","time":1027.146905037,"data":"Exception ignored in: \u003cfunction FaceLandmarker.__del__ at 0x7d4fb79e71a0\u003e\n"}
+,{"stream_name":"stderr","time":1027.146988119,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1027.14699847,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3369, in __del__\n"}
+,{"stream_name":"stderr","time":1027.147004375,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3346, in close\n"}
+,{"stream_name":"stderr","time":1027.147009631,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/core/async_result_dispatcher.py\", line 283, in close\n"}
+,{"stream_name":"stderr","time":1027.147015101,"data":"AttributeError: 'NoneType' object has no attribute 'SHUTTING_DOWN'\n"}
+,{"stream_name":"stderr","time":1031.749756268,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1031.749824227,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1032.086351562,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1032.086408503,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1033.160127163,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1033.972887876,"data":"[NbConvertApp] Writing 369419 bytes to __results__.html\n"}
+]

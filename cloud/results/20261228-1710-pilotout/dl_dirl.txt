@@ -1,0 +1,18 @@
+Downloading dirl_pose0.npz to /tmp/p_dirl
+  0%|          | 0.00/137k [00:00<?, ?B/s]100%|██████████| 137k/137k [00:00<00:00, 1.66MB/s]
+
+Output file downloaded to /tmp/p_dirl/dirl_pose0.npz
+Downloading montage.jpg to /tmp/p_dirl
+  0%|          | 0.00/124k [00:00<?, ?B/s]100%|██████████| 124k/124k [00:00<00:00, 2.97MB/s]
+
+Output file downloaded to /tmp/p_dirl/montage.jpg
+Downloading report.json to /tmp/p_dirl
+  0%|          | 0.00/1.35k [00:00<?, ?B/s]100%|██████████| 1.35k/1.35k [00:00<00:00, 10.9MB/s]
+
+Output file downloaded to /tmp/p_dirl/report.json
+Kernel log downloaded to /tmp/p_dirl/eyelock-pilot-dirl.log 
+total 280
+-rw-r--r-- 1 runner runner 140256 Dec 28 16:51 dirl_pose0.npz
+-rw-r--r-- 1 runner runner   5928 Dec 28 17:09 eyelock-pilot-dirl.log
+-rw-r--r-- 1 runner runner 127396 Dec 28 16:51 montage.jpg
+-rw-r--r-- 1 runner runner   1381 Dec 28 16:51 report.json
