@@ -8,6 +8,7 @@
  "handled_wake": "2026-12-29 14:35 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
  "phase": "29 Dec 12:15: v9 launched (SJ_P .7/.85, 3 seeds, 5h, scratch); next: detect-score v8 ckpts on acc2, sj89 stranger eval",
  "next_actions": [
+  "NOW 29 Dec 17:30 UTC (session Claude): acc2 idle since 14:36 UTC - violates SPEED rule 3. Launch on acc2 immediately (both GPUs): 1 h realism ablations from v8b0 init: cfg0 W_ADV detector-feedback, cfg1 grain/seam match outside mask (per 14:40 review: detector ignores iris, cue is texture/seam). Score in-kernel (meet AUC on stranger split md5%5==0). 9-role gate applies.",
   "29 Dec 14:40 v8 scored (logs/research_r11/v8_detect.md): meet AUC 0.84-0.89 > flowcx3 0.78, no gain. acc2 free: needs code smoke (in-kernel scoring + W_ADV/grain ablation, 1h), gate_job fresh. Waiting v9 (acc1/3/4).",
   "Shyam 29 Dec SPEED (BRAIN.md rule SPEED): (a) add in-kernel scoring to the training driver template now and use it for every launch after v9; (b) acc2: launch detect-v8 + sj89 now, then 1 h realism ablations (W_ADV/detector-feedback, mask-tight synthesis, grain match) on acc2 and on any freed slot; (c) never leave a slot idle.",
   "v9 LAUNCHED 29 Dec 12:15 on acc1/3/4 (v9a/b/c, cfg0 SJ_P .7, cfg1 .85, MAX_FLOW 12, seed 9/10/11, 5h, scratch init). On COMPLETE: fetch to $OUT/<slug>/cfg$k, score unified-eval, compare vs v8b1.",
