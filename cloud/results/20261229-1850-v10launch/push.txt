@@ -1,0 +1,3 @@
+The following are not valid dataset sources and could not be added to the kernel: ['KUSER2/eyelock-cgpairs']
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/KUSER2/eyelock-resynth-v10a
+KUSER2/eyelock-resynth-v10a has status "KernelWorkerStatus.QUEUED"
