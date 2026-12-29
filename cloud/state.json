@@ -4,7 +4,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 19:00 UTC 3/eyelock-flow-v9b: RUNNING -> COMPLETE",
+ "handled_wake": "2026-12-29 19:20 UTC 2/eyelock-detect: None -> QUEUED",
  "phase": "v9 scoring: detect (cx9) pushed on acc2; unified-eval blocked (acc2 has 2 GPU sessions)",
  "next_actions": [
   "v9 ckpts in dataset KUSER2/eyelock-eval-cx9 (6 files v9{a,b,c}{0,1}). detect pushed 19:05 on acc2. TODO: when acc2 has a free GPU slot, push proto/kaggle_eval/kernel_acc2 (already edited to flow_v9*, cx9 attached) for unified-eval. acc1/3/4 are FREE: launch 1h ablations (W_ADV/grain) - needs gated launch job; datasets are KUSER2-owned so ablations need cx9 copy or acc2-only inputs.",
