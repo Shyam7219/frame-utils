@@ -1,19 +1,17 @@
 {
  "watch": [
   "KUSER1/eyelock-flow-v9a",
-  "KUSER2/eyelock-detect",
   "KUSER3/eyelock-flow-v9b",
   "KUSER4/eyelock-flow-v9c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 13:34 UTC 2/eyelock-detect: QUEUED -> RUNNING",
+ "handled_wake": "2026-12-29 14:35 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
  "phase": "29 Dec 12:15: v9 launched (SJ_P .7/.85, 3 seeds, 5h, scratch); next: detect-score v8 ckpts on acc2, sj89 stranger eval",
  "next_actions": [
+  "29 Dec 14:40 v8 scored (logs/research_r11/v8_detect.md): meet AUC 0.84-0.89 > flowcx3 0.78, no gain. acc2 free: needs code smoke (in-kernel scoring + W_ADV/grain ablation, 1h), gate_job fresh. Waiting v9 (acc1/3/4).",
   "Shyam 29 Dec SPEED (BRAIN.md rule SPEED): (a) add in-kernel scoring to the training driver template now and use it for every launch after v9; (b) acc2: launch detect-v8 + sj89 now, then 1 h realism ablations (W_ADV/detector-feedback, mask-tight synthesis, grain match) on acc2 and on any freed slot; (c) never leave a slot idle.",
-  "29 Dec 13:00: detect kernel v8-scoring launched on acc2 (fixed detect.py override). On COMPLETE: fetch eyelock-detect output to $OUT, write v8 meet/raw AUC table, review.",
   "v9 LAUNCHED 29 Dec 12:15 on acc1/3/4 (v9a/b/c, cfg0 SJ_P .7, cfg1 .85, MAX_FLOW 12, seed 9/10/11, 5h, scratch init). On COMPLETE: fetch to $OUT/<slug>/cfg$k, score unified-eval, compare vs v8b1.",
   "Shyam 29 Dec: run the 9-role review (BRAIN.md rule) on v8 + detect v15 now, and on every later step incl. failures; feed fixes into v9/v10 specs.",
-  "acc2 idle: detect-score v8b1/v8a1/v8c1 (raw+meet) with eyelock-detect (cx8 dataset already exists), then sj89 stranger eval; shyam/video/stress cards empty - investigate. Needs fresh gate_job.",
   "TODO code change (needs smoke): INIT_CKPT support + nvidia-smi util log.",
   "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO."
  ],

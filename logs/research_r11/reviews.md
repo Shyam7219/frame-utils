@@ -9,3 +9,14 @@
 - ML engineer: eval-only change, no training code touched; first rerun doubles as the check (expect 8 ckpt rows + ident + cx3 = 10 candidates, ~3 h?); no smoke possible cheaper.
 - researcher: hypothesis = v8b1/c1 meet AUC < 0.79 (cx3 ref); refuted if all v8 rows >= 0.78. Controls real-vs-real .487/.506 already ok.
 - scientist: proven: gaze 5.0-5.6 deg on sj40/mpii, not 3. NOT proven: any v8 detector AUC, live feel, shyam/video/stress. No promotion.
+
+## 29 Dec 14:40 v8 detect scored
+- mathematician: raw AUC saturated 0.99 (CI width ~0.01) so raw cannot rank ckpts; rank on meet AUC and native_meet; add n for mpii (4 people only, CI +-0.1).
+- architect: no latency change; keep. Realism must come from synthesis, not heavier net.
+- AI trainer: v8 meet 0.84-0.89 worse than flowcx3 0.78 -> longer training/more seeds not helping; try W_ADV detector-feedback 1h ablation.
+- AI scientist: detector cues (iris gradcam enrichment 0.67-0.74, i.e. detector ignores iris; colour/sharp cues ~0.5) so detection is from something else: check seam/outside-mask texture/grain diff in v8 outputs.
+- data scientist: native (5 people) is tiny; need stranger split (md5%5==0) scoring for CI < 0.03.
+- AI engineer: fetch worked; in-kernel scoring still TODO, costs 1 h per detect round (3628 s).
+- ML engineer: do smoke for INIT_CKPT/in-kernel scoring before v10.
+- researcher: control shows detector OK; refute test: if grain-match ablation leaves meet >0.85 then texture is not the cue.
+- scientist: claim only "v8 no improvement"; not proven that v9 (scratch, SJ_P .7/.85) differs.
