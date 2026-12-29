@@ -1,0 +1,5 @@
+total 2352
+-rw-r--r-- 1 runner runner 601529 Dec 29 05:39 flow_v6d0_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 29 05:39 flow_v6d1_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 29 05:40 flow_v6e0_best.pt
+-rw-r--r-- 1 runner runner 601529 Dec 29 05:40 flow_v6e1_best.pt
