@@ -5,7 +5,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 19:41 UTC 2/eyelock-resynth-v10a: QUEUED -> RUNNING; 3/eyelock-unified-eval3: None -> QUEUED",
+ "handled_wake": "2026-12-29 20:01 UTC 2/eyelock-detect: QUEUED -> RUNNING",
  "phase": "v9 scoring: unified-eval3 pushed on acc3 (all 11 datasets attached); detect+v10a on acc2",
  "next_actions": [
   "29 Dec 23:00: unified-eval3 on acc3 pushed (in watch). acc1 and acc4 STILL IDLE: (1) acc1 PIPELINE TRACE diag code not yet written (needs per-substep identity AUC script + kernel); (2) acc4 v10b needs datasets gazenet/eott/lppairs/columbia/saccadejs/eval-cx8 copied to acc4 (same copy method as 20261229-2210-acc3eval; use --dir-mode zip for folder datasets). Gate each.",
