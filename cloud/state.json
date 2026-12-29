@@ -5,7 +5,7 @@
   "KUSER4/eyelock-flow-v9c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29T11:49:55Z",
+ "handled_wake": "2026-12-29 11:52 UTC 1/eyelock-flow-v9a: None -> QUEUED; 3/eyelock-flow-v9b: None -> QUEUED; 4/eyelock-flow-v9c: None -> QUEUED",
  "phase": "29 Dec 12:15: v9 launched (SJ_P .7/.85, 3 seeds, 5h, scratch); next: detect-score v8 ckpts on acc2, sj89 stranger eval",
  "next_actions": [
   "v9 LAUNCHED 29 Dec 12:15 on acc1/3/4 (v9a/b/c, cfg0 SJ_P .7, cfg1 .85, MAX_FLOW 12, seed 9/10/11, 5h, scratch init). On COMPLETE: fetch to $OUT/<slug>/cfg$k, score unified-eval, compare vs v8b1.",
