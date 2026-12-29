@@ -1,1 +1,7 @@
-{}
+{
+ "1/eyelock-flow-v8a": "RUNNING",
+ "3/eyelock-flow-v8b": "RUNNING",
+ "4/eyelock-flow-v8c": "RUNNING",
+ "2/eyelock-unified-eval": "RUNNING",
+ "2/eyelock-detect": "RUNNING"
+}
