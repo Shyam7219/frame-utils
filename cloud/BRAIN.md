@@ -79,3 +79,5 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
 - If the Kaggle weekly GPU quota is hit on all accounts, set `wake_at` to the reset time and stop.
 
 - **Output fetch keeps cfg dirs (28 Dec bug):** 2-config kernels write /kaggle/working/cfg0 and cfg1; never `find ... -exec cp` into one dir (v6out lost half the logs). Copy to $OUT/<slug>/cfg$k/.
+
+- **STRANGER EVAL (29 Dec):** new datasets split by person (md5(pid)%5==0 = eval-only, never trained); promotion needs an out-of-domain held-out win (mpii or new-dataset split), not only sj. See state next_actions.
