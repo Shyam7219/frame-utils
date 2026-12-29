@@ -5,9 +5,10 @@
   "KUSER4/eyelock-flow-v9c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 14:35 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
+ "handled_wake": "2026-12-29T17:27:14Z",
  "phase": "29 Dec 12:15: v9 launched (SJ_P .7/.85, 3 seeds, 5h, scratch); next: detect-score v8 ckpts on acc2, sj89 stranger eval",
  "next_actions": [
+  "29 Dec 17:45 blocker found: train_flow.py has NO INIT_CKPT (no warm start from v8b0), no grain/seam loss, no in-kernel scoring. Dev needed BEFORE acc2 launch: (1) INIT_CKPT env loads state dict, (2) GRAIN_W loss = match high-pass energy outside mask real vs out, (3) post-train score.json (meet AUC on md5%5==0 split). W_ADV already exists. Then 15-min smoke on acc2, then 1h ablation, fresh gate + gate_job. Needs a code session; a bare wake cannot verify it without GPU.",
   "NOW 29 Dec 17:30 UTC (session Claude): acc2 idle since 14:36 UTC - violates SPEED rule 3. Launch on acc2 immediately (both GPUs): 1 h realism ablations from v8b0 init: cfg0 W_ADV detector-feedback, cfg1 grain/seam match outside mask (per 14:40 review: detector ignores iris, cue is texture/seam). Score in-kernel (meet AUC on stranger split md5%5==0). 9-role gate applies.",
   "29 Dec 14:40 v8 scored (logs/research_r11/v8_detect.md): meet AUC 0.84-0.89 > flowcx3 0.78, no gain. acc2 free: needs code smoke (in-kernel scoring + W_ADV/grain ablation, 1h), gate_job fresh. Waiting v9 (acc1/3/4).",
   "Shyam 29 Dec SPEED (BRAIN.md rule SPEED): (a) add in-kernel scoring to the training driver template now and use it for every launch after v9; (b) acc2: launch detect-v8 + sj89 now, then 1 h realism ablations (W_ADV/detector-feedback, mask-tight synthesis, grain match) on acc2 and on any freed slot; (c) never leave a slot idle.",
