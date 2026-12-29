@@ -1,5 +1,7 @@
 {
  "2/eyelock-resynth-v10a": "RUNNING",
  "3/eyelock-unified-eval3": "QUEUED",
- "2/eyelock-detect": "RUNNING"
+ "2/eyelock-detect": "RUNNING",
+ "4/eyelock-resynth-v10b": "QUEUED",
+ "1/eyelock-resynth-v10c": "QUEUED"
 }
