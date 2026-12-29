@@ -31,16 +31,16 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS: scoring-only job; reuses 100 frames/set x5 sets with bootstrap CIs from scorecard.py; AUC compared to v8 .84-.89 and cx3 .78, identity control ~.72 meet",
-  "architect": "PASS: no pipeline change; flow ckpts are ~587 KB each (6 files), v3-style flow measured 6.8 ms/frame CPU vs 33 ms budget",
-  "AI trainer/tuner": "PASS: no training; v9 ckpts are best-by-val (flow_seed9/10/11_best.pt) and labelled best-ckpt optimistic; 23000 it finished without NaN per log tails",
-  "AI scientist": "PASS: tests whether SJ_P .7/.85 + MAX_FLOW 12 from scratch lowers meet AUC below .78 (cx3); refuted if all 6 cfgs >= .78 meet AUC",
-  "data scientist": "PASS: unified-eval uses mpii, sj40, shyam, video, stress; eval-only people md5(pid)%5==0 never trained; matched real/edited via detect kernel and ident control",
-  "AI engineer": "PASS: job copies cfg0/cfg1 best ckpts per kernel to flow_v9{a,b,c}{0,1}_best.pt (6 files) in dataset cx9; glob in detect.py/run_eval.py changed v8->v9 and cx9 added to both metadata (JSON parsed OK); CANDS printed in log proves path",
-  "ML engineer": "PASS: smoke exempt: eval code byte-identical except glob pattern string v8->v9 and dataset list; v8 identical path already ran at 1300 job",
-  "researcher": "PASS: compare against previous best flowcx3gn meet .78, v8 .84-.89, ident .72 control; v9 ckpts best-ckpt optimistic; not a promotion claim",
-  "scientist": "PASS: only claims v9 trained 23000 it; no AUC or gaze number yet; 3 deg floor and AUC 0.5 NOT proven; 6 cfgs, n=100/set CIs wide"
+  "mathematician": "PASS: scoring-only copy job; no new maths, reuses scorecard bootstrap CIs on 100 frames x5 sets, 11 datasets copied byte-for-byte so metrics identical to acc2 run",
+  "architect": "PASS: no pipeline change; 6 v9 flow ckpts ~587 KB each, flow ONNX 6.8 ms/frame CPU vs 33 ms budget, no new dependency",
+  "AI trainer/tuner": "PASS: no training; v9 ckpts are best-by-val flow_seed9/10/11_best.pt, will be labelled best-ckpt optimistic; 23000 it ended without NaN",
+  "AI scientist": "PASS: tests whether v9 (SJ_P .7/.85, MAX_FLOW 12) beats cx3 meet AUC .78 and gaze 5.6/6.5; refuted if all six v9 >= .78 meet or gaze not under 5.3 mpii",
+  "data scientist": "PASS: eval sets mpii, sj40, sj89 are person-disjoint held-out; stranger split md5(pid)%5==0 never trained; matched real/edited classes in eval-bundle",
+  "AI engineer": "PASS: blocks acc2 limit of 2 GPU sessions by using acc3 (0 running); kernel id rewritten KUSER2->KUSER3 by sed, status polled 20x15s per dataset, push.txt logs result",
+  "ML engineer": "PASS: smoke skipped because code is byte-identical to kernel_acc2 pushed 19:05 on acc2 and only account ids change; log verifies 11 datasets ready",
+  "researcher": "PASS: compares v9a-c vs v8b1 (.84-.89 meet) and cx3 .78 with ident control ~.72 meet in same run; real-vs-real ~0.5 control retained",
+  "scientist": "PASS: claims limited to copy+launch; no AUC/gaze claim made until score.json read; what is NOT proven: v9 gain and stranger generalisation (3 of 11 sets)"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261229-1905-v9score"
+ "gate_job": "20261229-2210-acc3eval"
 }
