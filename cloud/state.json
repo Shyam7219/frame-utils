@@ -42,7 +42,7 @@
   "ai engineer": "PASS glob flow_v6[def]* -> flow_v8* in run_eval.py and detect.py (grep count 1 each), cx7->cx8 in both kernel-metadata; job copies cfg0/cfg1 separately to avoid v6out bug; CANDS print must list 6 v8 ckpts",
   "ml engineer": "PASS-waiver: smoke skipped, code identical to cx7 scoring run that ran OK today at 06:49 UTC except glob string and dataset slug; failure would show in first CANDS print",
   "researcher": "PASS compares v8 vs v3 and v6a0 plus c0 control (USE_SJ 0) and identity detect control ~0.5; hypothesis SJ in-domain sampling helps strangers; a0/a1 not beating c0 refutes it; v7 still unscored",
-  "scientist": "PASS no result claimed yet; only scoring launched; numbers with CIs reported after fetch, mpii out-of-domain required for promotion, nothing about live use or other people proven"
+  "scientist": "PASS no result claimed yet; only scoring of 6 ckpts launched; numbers with 95% CIs reported after fetch, mpii out-of-domain required for promotion, live use and other people not proven"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
  "gate_job": "20261229-0940-v8-score"
