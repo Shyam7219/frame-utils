@@ -102,9 +102,7 @@ class FlowNet(nn.Module):
             edge = (gr / s.nze).clamp(0, 1)
             amp = s.nz * sig.view(N, C, 1, 1) * (1 - kept).clamp(min=0).sqrt() * gate * (1 - edge)
         sh_ = tuple(w.shape); kw = dict(device=w.device, dtype=torch.float32)   # contiguous fresh tensors: randn_like on a strided view SIGFPEd on CPU (detect kernel)
-        _g = np.random.default_rng()   # numpy RNG: torch.randn SIGFPEd on the Kaggle CPU in the detect kernel
-        rn = lambda shp: torch.from_numpy(_g.standard_normal(shp, dtype=np.float32)).to(w.device)
-        n = rho.sqrt() * rn((sh_[0], 1) + sh_[2:]) + (1 - rho).sqrt() * rn(sh_)   # channel correlation = rho, unit variance
+        n = rho.sqrt() * torch.randn((sh_[0], 1) + sh_[2:], **kw) + (1 - rho).sqrt() * torch.randn(sh_, **kw)   # channel correlation = rho, unit variance
         return torch.nan_to_num(n * amp, nan=0.0, posinf=0.0, neginf=0.0).to(w.dtype)
 
     @staticmethod
@@ -163,27 +161,6 @@ class Disc(nn.Module):
         for co in ch: L += [sn(nn.Conv2d(ci, co, 4, 2, 1)), nn.LeakyReLU(0.2, True)]; ci = co
         s.f = nn.Sequential(*L, sn(nn.Conv2d(ci, 1, 3, 1, 1)))
     def forward(s, x): return s.f(x.float()).mean((1, 2, 3))
-
-
-class DiscRes(nn.Module):
-    """v5 stronger eye-patch discriminator: ResNet18-style (stem + 4 residual stages, GroupNorm-free, optional SN), global-pool logit. (N,3,64,256)->(N,)"""
-    def __init__(s, ch=48, sn=False):
-        super().__init__(); S = nn.utils.spectral_norm if sn else (lambda m: m)
-        s.stem = nn.Sequential(S(nn.Conv2d(3, ch, 3, 1, 1)), nn.LeakyReLU(0.2, True)); s.blocks = nn.ModuleList(); s.skips = nn.ModuleList(); ci = ch
-        for co in (ch, 2 * ch, 4 * ch, 4 * ch):
-            s.blocks.append(nn.Sequential(S(nn.Conv2d(ci, co, 3, 2, 1)), nn.LeakyReLU(0.2, True), S(nn.Conv2d(co, co, 3, 1, 1))))
-            s.skips.append(S(nn.Conv2d(ci, co, 1, 2, 0))); ci = co
-        s.out = S(nn.Conv2d(ci, 1, 3, 1, 1))
-    def forward(s, x):
-        x = s.stem(x.float())
-        for b, k in zip(s.blocks, s.skips): x = F.leaky_relu(b(x) + k(x), 0.2)
-        return s.out(x).mean((1, 2, 3))
-
-
-def hf_energy(x, w, k=5):
-    """Mean squared high-pass (x - box blur) energy of x under soft weight w, per image: (N,). Noise/grain level of a region."""
-    hp = x.float() - F.avg_pool2d(x.float(), k, 1, k // 2, count_include_pad=False)
-    return (hp.pow(2).mean(1, keepdim=True) * w).sum((1, 2, 3)) / w.sum((1, 2, 3)).clamp(min=1e-6)
 
 
 def jpeg_t(x, q):
@@ -322,11 +299,12 @@ def main():
     VAL = os.environ.get("VAL_SET", "p11,p12").split(",")          # checkpoint selection on people the lab test does not use (scientist.md: p13/p14 leak)
     TRAIN = [p for p in DATA if p not in VAL and p not in LAB and p not in ME]
     MP = [p for p in TRAIN if p[:1] == "p"]; OTH = [p for p in TRAIN if p[:1] != "p"]; MPII_P = float(os.environ.get("MPII_P", "0.6"))
+    SJ = [p for p in OTH if p[:2] in ("sj", "sx")]; _sjs = set(SJ); OTH = [p for p in OTH if p not in _sjs]; NSJ = [p for p in TRAIN if p not in _sjs]; SJ_P = float(os.environ.get("SJ_P", "0.25"))   # SaccadeJS (~1.1k people) gets its own share, else it would take ~93 % of draws; empty when USE_SJ=0 -> behaviour + RNG stream unchanged
     LOOKS = tuple(os.environ.get("LOOKS_ONLY", "sj,sx,gi,tg").split(","))   # estimated labels: drive the condition by the training estimator instead (see below)
     HEAD_TOL = math.radians(float(os.environ.get("HEAD_TOL", "6")))   # pairs must share head pose: the mover should only explain the EYE change
     MAXD = math.radians(float(os.environ.get("MAXD", "25")))         # eye-contact regime: |target - current| up to ~25 deg
     ID_P = float(os.environ.get("ID_P", "0.1")); CAM_P = float(os.environ.get("CAM_P", "0.3"))
-    print("DEV", DEV, "TRAIN people", len(TRAIN), f"(MPII {len(MP)}, other {len(OTH)}) VAL {VAL} teacher sets {len(TP)}", flush=True)
+    print("DEV", DEV, "TRAIN people", len(TRAIN), f"(MPII {len(MP)}, other {len(OTH)}, SJ {len(SJ)} @ {SJ_P if SJ else 0}) VAL {VAL} teacher sets {len(TP)}", flush=True)
 
     def prep(x):   # ST-ED preprocessing: equalise luma, RGB in [-1, 1] (same as inner_twoeye.py)
         y = cv2.cvtColor(x, cv2.COLOR_RGB2YCrCb); y[:, :, 0] = cv2.equalizeHist(y[:, :, 0]); return (cv2.cvtColor(y, cv2.COLOR_YCrCb2RGB).astype(np.float32) / 127.5 - 1).transpose(2, 0, 1)
@@ -345,8 +323,9 @@ def main():
                 q = random.choice(TP); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
             else:
                 if ME and aug and random.random() < ME_P: p = random.choice(ME)
+                elif aug and SJ and random.random() < SJ_P: p = random.choice(SJ)
                 elif aug and OTH and random.random() > MPII_P: p = random.choice(OTH)
-                else: p = random.choice(pids)
+                else: p = random.choice(NSJ if (aug and SJ and pids is TRAIN) else pids)
                 X, Y = DATA[p]; i = np.random.randint(len(Y)); j = i if random.random() < ID_P else partner(p, i, Y)
                 a, b, ya, yb, lab = X[i], X[j], Y[i], Y[j], 0. if p.startswith(LOOKS) else 1.
             if aug and random.random() < .5:   # colour/brightness jitter, identical for the pair
@@ -398,7 +377,7 @@ def main():
     wl1 = lambda x, y: ((x - y).abs() * EWM).mean() / EWM.mean()
     Wt = dict(l1=float(os.environ.get("W_L1", "2")), lp=float(os.environ.get("W_LP", "1")), gaze=float(os.environ.get("W_GAZE", "5")), tv=float(os.environ.get("W_TV", "0.05")),
               gtv=float(os.environ.get("W_GTV", "0.5")), res=float(os.environ.get("W_RES", "0.5")), cyc=float(os.environ.get("W_CYC", "0.2")), aux=float(os.environ.get("W_AUX", "0.5")),
-              cam=float(os.environ.get("CAM_W", "0")), fmag=float(os.environ.get("W_FMAG", "0.05")), open=float(os.environ.get("W_OPEN", "0")), lid=float(os.environ.get("W_LID", "0")), spec=float(os.environ.get("W_SPEC", "0")))
+              cam=float(os.environ.get("CAM_W", "0")), fmag=float(os.environ.get("W_FMAG", "0.05")), open=float(os.environ.get("W_OPEN", "0")), lid=float(os.environ.get("W_LID", "0")))
     LIDW = [torch.exp(-0.5 * ((xx - cx) / 16) ** 2 - 0.5 * ((yy - 26) / 12) ** 2).view(1, 1, 64, 256).to(DEV) for cx in EYE_CX]   # lid-slope windows (eyes sit ~y 22-32)
     OPB = [torch.exp(-((xx - cx) / 20) ** 2 - ((yy - 32) / 10) ** 2).view(1, 1, 64, 256).to(DEV) for cx in EYE_CX]   # per-eye lid-aperture window
     def open_ratio(flow):   # vertical stretch of each eye: backward flow with d(fy)/dy < 0 magnifies -> eye looks wider. (N,2) = aperture ratio - 1
@@ -436,9 +415,6 @@ def main():
         op = open_ratio(flow); m["open_pct"] = 100 * op.mean().item(); m["open_abs_pct"] = 100 * op.abs().mean().item()   # + = eyes opened wider than the input
         lr_ = lid_ratio(flow, S, LIDW); m["lid_pct"] = 100 * lr_.mean().item()
         loss = Wt["lid"] * lr_.abs().mean() + Wt["open"] * op.abs().mean() + Wt["l1"] * l1 + Wt["lp"] * lpv + Wt["tv"] * tv + Wt["gtv"] * gtv + Wt["res"] * rs + Wt["aux"] * aux + Wt["fmag"] * fmag
-        if Wt["spec"] > 0:   # v5: grain of the repainted eye region must match the same frame's untouched skin (detector cue: edited eyes are smoother/sharper than their surround)
-            ew = EYE.expand(out.shape[0], 1, -1, -1); rw = (1 - EYE).clamp(min=0).expand(out.shape[0], 1, -1, -1) * (F.avg_pool2d(EYE, 15, 1, 7) < 0.02).float()
-            sp = (torch.log(hf_energy(out, ew) + 1e-5) - torch.log(hf_energy(S, rw).detach() + 1e-5)).abs().mean(); loss = loss + Wt["spec"] * sp; m["spec"] = sp.item()
         if GN is not None:
             go_ = gaze_of(out); gl = (go_ - gaze_of(D).detach()).abs().mean(); loss = loss + Wt["gaze"] * gl; m["gaze_deg"] = math.degrees(gl.item())
             with torch.no_grad():   # does the output FOLLOW the request? estimator change vs label change (0 = identity, 1 = full move)
@@ -483,7 +459,7 @@ def main():
     assert not (set(D_TR) & set(D_SEL)) and not ((set(D_TR) | set(D_SEL)) & HELD), "person leak"
     if ADV: print("ADV pools: D_TR", len(D_TR), "people", sum(len(DP[p]) for p in D_TR), "pairs | D_SEL", len(D_SEL), "people", sum(len(DP[p]) for p in D_SEL), "pairs", D_SEL, flush=True)
     _dc = int(os.environ.get("D_CH", "32"))   # smoke: SN + 32 ch was too weak (online AUC 0.65 vs fresh probe 0.82) -> D_SN=0, D_CH=48 (R1 keeps it stable)
-    Dn = (DiscRes(ch=_dc, sn=os.environ.get("D_SN", "1") == "1") if os.environ.get("D_ARCH", "patch") == "res" else Disc(ch=(_dc, 2 * _dc, 4 * _dc, 4 * _dc), sn=os.environ.get("D_SN", "1") == "1")).to(DEV) if ADV else None
+    Dn = Disc(ch=(_dc, 2 * _dc, 4 * _dc, 4 * _dc), sn=os.environ.get("D_SN", "1") == "1").to(DEV) if ADV else None
     optD = torch.optim.Adam(Dn.parameters(), lr=float(os.environ.get("D_LR", "2e-4")), betas=(0.5, 0.99)) if ADV else None
     CM = EYE   # canonical soft eye mask: the edit is blended into the patch (live path / detector compositing)
     def dbatch(pool, n):
@@ -596,9 +572,20 @@ def main():
     def seeded(f):   # fixed torch RNG for eval (fresh noise / prior sampling) -> comparable across checkpoints
         with torch.random.fork_rng(devices=[torch.cuda.current_device()] if DEV == "cuda" else []): torch.manual_seed(123); return f()
     if it == 0 and VB: v0 = seeded(evaluate); v0.update(seeded(adv_eval) if ADV else {}); log.append(dict(it=0, val=v0)); print("it 0 VAL", {k: round(x, 4) for k, x in v0.items()}, flush=True)
+    PF = int(os.environ.get("PREFETCH", "0"))   # speed: N train batches built ahead by PF_THREADS threads (cv2/numpy release the GIL) so the GPU never waits on CPU aug; 0 = old path
+    if PF:
+        import queue, threading; _pq = queue.Queue(PF)
+        def _pf():
+            while True: _pq.put(batch(TRAIN, BS))
+        for _ in range(int(os.environ.get("PF_THREADS", "3"))): threading.Thread(target=_pf, daemon=True).start()
+    _tw = [0.0, 0]
+    def next_batch():
+        t_ = time.time(); r = _pq.get() if PF else batch(TRAIN, BS); _tw[0] += time.time() - t_; _tw[1] += 1
+        if _tw[1] % 500 == 0: print(f"[speed] it {it} data_wait {_tw[0] / 500 * 1000:.1f} ms/it PREFETCH {PF}", flush=True); _tw[0] = 0.0
+        return r
     while time.time() - t0 < HOURS * 3600 and (not MAX_IT or it < MAX_IT):
         if not LOCAL and time.time() - chunk_start > CHUNK_MIN * 60: save_state(); print(f"chunk end at it {it}, rss {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6:.1f} GB", flush=True); sys.exit(3)
-        net.train(); a, b, la, lb, lab = batch(TRAIN, BS)
+        net.train(); a, b, la, lb, lab = next_batch()
         frac = (it / MAX_IT) if MAX_IT else min(1, (time.time() - t0) / (HOURS * 3600))
         for g_ in opt.param_groups: g_["lr"] = LR * min(1, (it + 1) / WARM) * 0.5 * (1 + math.cos(math.pi * frac))
         with torch.autocast("cuda", dtype=torch.float16, enabled=AMP): loss, m = step(a, b, la, lb, lab)

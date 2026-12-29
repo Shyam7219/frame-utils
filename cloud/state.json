@@ -2,7 +2,7 @@
  "watch": [],
  "wake_at": null,
  "handled_wake": "2026-12-28 21:13 UTC 1/eyelock-resynth-v7a: RUNNING -> COMPLETE; 3/eyelock-resynth-v7b: RUNNING -> COMPLETE; 4/eyelock-resynth-v7c: RUNNING -> COMPLETE",
- "phase": "29 Dec: v8 (SaccadeJS) launch ordered by Shyam",
+ "phase": "29 Dec: v8 launched (6 cfgs); acc2 scoring pending",
  "next_actions": [
   "SHYAM DIRECTION 29 Dec (LAUNCH NOW, do not wait): key finding = held-out gaze 5.6-6.2 deg (mpii/sj40) vs internal val 3.1-3.7 -> model does not generalise to strangers -> MORE IDENTITIES is the fix, not more recipe tuning. Launch v8 NOW on acc1/3/4 (6 cfgs, same SEED 8, HOURS 3, PREFETCH 8 PF_THREADS 3, attach eyelock-saccadejs, train_flow.py from main = SJ_P + PREFETCH, new code path -> SELFTEST 1, check log lines 'SJ 1133 @' and '[speed]'): base = v6a0 env (best held-out: v3 run-A + CAM_W 3, NONE_P .1, W_FMAG .01, MAX_FLOW 8, no W_SPEC). acc1 eyelock-flow-v8a: a0 USE_SJ 1 SJ_P .25 | a1 USE_SJ 1 SJ_P .5. acc3 eyelock-flow-v8b: b0 USE_SJ 1 SJ_P .25 LOOKS_ONLY sx,gi,tg | b1 same SJ_P .5. acc4 eyelock-flow-v8c: c0 USE_SJ 0 (control, same seed, PREFETCH only) | c1 USE_SJ 1 SJ_P .25 MAX_FLOW 12. Judge ONLY on unified-eval held-out (sj40, mpii, shyam) + detector; promote if sj40 gaze <= 5.0 deg (v3 6.47). acc2 in parallel: ONE gated job = version v6d/e/f + v7a/b/c best ckpts into eval dataset and run unified-eval + detect (bench/unified/adapters.py on main ALREADY loads arch=resynth, tested on Mac 28 Dec; update the eval-code dataset from main). Pilot CPU reruns (DIRL downscale, UTMV transform) also go ahead on acc2 CPU. Email Shyam after launch with the plan + after results.",
   "28 Dec night: v6d/e/f + v7a/b/c val-only summary shows plateau (cam_deg 3.1-3.7, probe_auc_meet 0.65-0.74, v7 resynth not better than v6). Scoring on held-out sets still TODO: (a) add arch=resynth kind to bench/unified/adapters.py + eval-code dataset (new code path -> needs 15-min smoke), (b) one gated job to version ckpts of v6d/e/f(+v7) into eval dataset, then unified-eval+detect on acc2. Consider whether another run of the same recipe is worth GPU quota; waiting on Shyam's direction.",
@@ -26,16 +26,16 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS labels are FAZE (pitch,yaw) of -(Rn g); camera-look gives exactly (0,0) in 3-image Columbia smoke test; gate corr>=0.8 and abs(bias)<=10 deg",
-  "architect": "PASS 4 CPU-only kernels on acc2 (0 GPU h), outputs report.json plus private npz; trainer hooks default OFF (6 anchors per trainer verified in dry-run)",
-  "AI trainer/tuner": "PASS no training in this launch; the later ablation is 1 h, seed 6, share XP_P 0.15 so one new source cannot exceed 15% of draws",
-  "AI scientist": "PASS hypothesis per dataset: +identities cut held-out cam_deg by >=0.2 deg (more people = any-person goal); falsified if not; targets 3 deg gaze floor",
-  "data scientist": "PASS person-disjoint by dataset id; TabletGaze already fails (raw corr 0.49, 0/51 ppl >=0.8) so LOOKS-only; CelebAGaze unpaired so D-only",
-  "AI engineer": "PASS KUSER2 placeholders only, datasets private, celebagaze kernel now downloads via modelscope itself (dataset_sources has 1 entry: eyelock-gazenet); face npz never committed",
-  "ML engineer": "PASS these 4 CPU kernels ARE the smoke test (UTMV monitor.txt parsing and AVA 4096 px intrinsics untested, report prints first lines); largest sample 3.8 GB in /kaggle/temp",
-  "researcher": "PASS licences DIRL/UTMV/CelebA non-commercial, AVA CC BY-NC 4.0, personal research only; controls: TabletGaze fail is the negative control; what would refute: corr<0.8",
-  "scientist": "PASS adoption rule fixed before results (>=0.2 deg or >=0.02 AUC, no metric worse than seed noise); nothing is claimed yet, only data checks launched"
+  "mathematician": "PASS W_GAZE 5, W_FMAG .01, MAX_FLOW 8 (c1: 12) copied from v6a0 (best held-out); SJ_P .25/.5 are draw shares of 1133 SJ people; judged on sj40/mpii/shyam with bootstrap CIs in unified-eval, not on val",
+  "architect": "PASS model arch and ONNX export unchanged (only data sampling differs, 0 new modules); PREFETCH 8 x 3 threads is training-side only so live <=33 ms/frame CPU is untouched",
+  "trainer": "PASS 6 cfgs, SEED 8, HOURS 3, SELFTEST 1 copy-collapse probe on; LR 1e-3 and BS 48 unchanged from v6; best-ckpt chosen on VAL_SET p11,p12 (SEL v3), never on held-out",
+  "ai scientist": "PASS targets measured cue: held-out gaze 5.6-6.2 deg (mpii/sj40) vs val 3.1-3.7 = identity generalisation gap; SJ adds ~1.1k people; refuted if sj40 gaze stays >5.0 deg (v3 6.47) with c0 control equal",
+  "data scientist": "PASS person-disjoint: VAL p11,p12 fixed; sj40 and mpii held-out sets stay out of train; c0 (USE_SJ 0) same seed gives matched control; b0/b1 LOOKS_ONLY sx,gi,tg tests estimated-label noise from SJ",
+  "ai engineer": "PASS eyelock-saccadejs verified on acc1/3/4 by sjcopy job (1.2 GB, status ready); drivers regenerated from main train_flow.py (SJ_P, PREFETCH); will confirm log lines 'SJ 1133 @' and '[speed]' within first minutes; outputs to cfg0/cfg1",
+  "ml engineer": "PASS-with-waiver: no separate 15-min smoke, owner (Shyam, 29 Dec) ordered launch now; new path SJ_P only live in-run so check SELFTEST and 'SJ 1133 @' log in first minutes and kill if absent; c0 has byte-identical sampling to v6a0 except PREFETCH",
+  "researcher": "PASS compare to v3 6.47 deg sj40 and v6a0 held-out 5.6-6.2 as previous best, c0 control tests PREFETCH alone, real-vs-real ~0.5 AUC floor in detector; any ckpt pick will be labelled best-ckpt, optimistic",
+  "scientist": "PASS claim so far only: val is blind to strangers (3.1-3.7 vs 5.6-6.2 held-out); NOT proven that more identities fix it, nor detector AUC or live behaviour; results will report n and CIs"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261228-1700-pilotlaunch"
+ "gate_job": "20261229-0540-v8launch"
 }
