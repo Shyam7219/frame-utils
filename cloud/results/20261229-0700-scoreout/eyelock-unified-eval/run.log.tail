@@ -1,0 +1,40 @@
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.868,
+      "r": 0.88
+     },
+     "yaw": {
+      "slope": 0.802,
+      "r": 0.92
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.196,
+  
+
+(exit 0, 112s)
+>> compare mf5_acc1 flow3gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 flowcx3gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6d0gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6d1gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6e0gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v6e1gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)

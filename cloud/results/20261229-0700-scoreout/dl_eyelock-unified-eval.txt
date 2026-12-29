@@ -1,0 +1,237 @@
+Downloading adapters.cpython-313.pyc to /tmp/o_eyelock-unified-eval/root/bench/unified/__pycache__
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 5.79MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to /tmp/o_eyelock-unified-eval/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 5.34MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to /tmp/o_eyelock-unified-eval/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 3.73MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to /tmp/o_eyelock-unified-eval/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 4.39MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/adapters.py
+Downloading core.py to /tmp/o_eyelock-unified-eval/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 62.5MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/core.py
+Downloading datasets.py to /tmp/o_eyelock-unified-eval/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 61.5MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/o_eyelock-unified-eval/root/bench/unified
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]100%|██████████| 14.9k/14.9k [00:00<00:00, 75.7MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/o_eyelock-unified-eval/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 3.78MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to /tmp/o_eyelock-unified-eval/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 7.21MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to /tmp/o_eyelock-unified-eval/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 5.86MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to /tmp/o_eyelock-unified-eval/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 24.4MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/root/train/export_onnx.py
+Downloading mpii_per100_pidsp11-p12-p13-p14.pkl to /tmp/o_eyelock-unified-eval/unified/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:00, 5.85MB/s] 95%|█████████▍| 4.00M/4.22M [00:00<00:00, 15.4MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 14.3MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cache/mpii_per100_pidsp11-p12-p13-p14.pkl
+Downloading shyam_.pkl to /tmp/o_eyelock-unified-eval/unified/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 16.0MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cache/shyam_.pkl
+Downloading sj40_.pkl to /tmp/o_eyelock-unified-eval/unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 35.4MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cache/sj40_.pkl
+Downloading stress_nclip45.pkl to /tmp/o_eyelock-unified-eval/unified/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 44.7MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cache/stress_nclip45.pkl
+Downloading video_.pkl to /tmp/o_eyelock-unified-eval/unified/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 7.60MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cache/video_.pkl
+Downloading cmp_mf5_acc1__flow3gn.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 20.2kB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cmp_mf5_acc1__flow3gn.json
+Downloading cmp_mf5_acc1__flowcx3gn.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 20.2kB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cmp_mf5_acc1__flowcx3gn.json
+Downloading cmp_mf5_acc1__v6d0gn.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 18.9kB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cmp_mf5_acc1__v6d0gn.json
+Downloading cmp_mf5_acc1__v6d1gn.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 19.8kB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cmp_mf5_acc1__v6d1gn.json
+Downloading cmp_mf5_acc1__v6e0gn.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 18.9kB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cmp_mf5_acc1__v6e0gn.json
+Downloading cmp_mf5_acc1__v6e1gn.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 19.7kB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/cmp_mf5_acc1__v6e1gn.json
+Downloading flow3gn.card.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 4.04MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flow3gn.card.json
+Downloading flow3gn__mpii.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 6.09MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flow3gn__mpii.json
+Downloading flow3gn__shyam.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 4.44MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flow3gn__shyam.json
+Downloading flow3gn__sj40.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 7.37MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flow3gn__sj40.json
+Downloading flow3gn__stress.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/102k [00:00<?, ?B/s]100%|██████████| 102k/102k [00:00<00:00, 7.14MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flow3gn__stress.json
+Downloading flow3gn__video.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 5.67MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flow3gn__video.json
+Downloading flowcx3gn.card.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 3.93MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flowcx3gn.card.json
+Downloading flowcx3gn__mpii.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 9.81MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flowcx3gn__mpii.json
+Downloading flowcx3gn__shyam.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 5.11MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flowcx3gn__shyam.json
+Downloading flowcx3gn__sj40.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 6.16MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flowcx3gn__sj40.json
+Downloading flowcx3gn__stress.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/101k [00:00<?, ?B/s]100%|██████████| 101k/101k [00:00<00:00, 4.83MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flowcx3gn__stress.json
+Downloading flowcx3gn__video.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 5.61MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/flowcx3gn__video.json
+Downloading run.log to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/40.7k [00:00<?, ?B/s]100%|██████████| 40.7k/40.7k [00:00<00:00, 5.20MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/run.log
+Downloading v6d0gn.card.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 4.47MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d0gn.card.json
+Downloading v6d0gn__mpii.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 8.13MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d0gn__mpii.json
+Downloading v6d0gn__shyam.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 4.94MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d0gn__shyam.json
+Downloading v6d0gn__sj40.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 4.58MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d0gn__sj40.json
+Downloading v6d0gn__stress.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/102k [00:00<?, ?B/s]100%|██████████| 102k/102k [00:00<00:00, 5.48MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d0gn__stress.json
+Downloading v6d0gn__video.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 4.90MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d0gn__video.json
+Downloading v6d1gn.card.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 4.27MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d1gn.card.json
+Downloading v6d1gn__mpii.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 3.29MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d1gn__mpii.json
+Downloading v6d1gn__shyam.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 4.72MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d1gn__shyam.json
+Downloading v6d1gn__sj40.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 7.64MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d1gn__sj40.json
+Downloading v6d1gn__stress.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/101k [00:00<?, ?B/s]100%|██████████| 101k/101k [00:00<00:00, 7.77MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d1gn__stress.json
+Downloading v6d1gn__video.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 4.89MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6d1gn__video.json
+Downloading v6e0gn.card.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 4.38MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e0gn.card.json
+Downloading v6e0gn__mpii.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 7.63MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e0gn__mpii.json
+Downloading v6e0gn__shyam.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 4.62MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e0gn__shyam.json
+Downloading v6e0gn__sj40.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 7.33MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e0gn__sj40.json
+Downloading v6e0gn__stress.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/102k [00:00<?, ?B/s]100%|██████████| 102k/102k [00:00<00:00, 8.06MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e0gn__stress.json
+Downloading v6e0gn__video.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 5.74MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e0gn__video.json
+Downloading v6e1gn.card.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 4.34MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e1gn.card.json
+Downloading v6e1gn__mpii.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 10.8MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e1gn__mpii.json
+Downloading v6e1gn__shyam.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 5.23MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e1gn__shyam.json
+Downloading v6e1gn__sj40.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 7.19MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e1gn__sj40.json
+Downloading v6e1gn__stress.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/101k [00:00<?, ?B/s]100%|██████████| 101k/101k [00:00<00:00, 4.72MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e1gn__stress.json
+Downloading v6e1gn__video.json to /tmp/o_eyelock-unified-eval/unified
+  0%|          | 0.00/33.3k [00:00<?, ?B/s]100%|██████████| 33.3k/33.3k [00:00<00:00, 4.96MB/s]
+
+Output file downloaded to /tmp/o_eyelock-unified-eval/unified/v6e1gn__video.json
+Kernel log downloaded to /tmp/o_eyelock-unified-eval/eyelock-unified-eval.log 
