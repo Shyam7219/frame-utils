@@ -1,27 +1,15 @@
 {
- "watch": [
-  "2/eyelock-detect"
- ],
+ "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-29 11:25 UTC 2/eyelock-unified-eval: RUNNING -> COMPLETE",
- "phase": "29 Dec: v8 gaze scored (logs/research_r11/v8_scored.md); best v8b1 sj40 5.08 mpii 4.95; awaiting detect v15",
+ "handled_wake": "2026-12-29 11:45 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
+ "phase": "29 Dec 12:00: v8 gaze + detect v15 scored (v8_scored.md). Detector AUC 0.99 raw / 0.79 meet for flowcx3gn; v8 ckpts not detect-scored",
  "next_actions": [
-  "v8 gaze scored: v8b1 best (sj40 5.08, mpii 4.95). When detect v15 COMPLETE fetch (scoreout style, eyelock-detect only), add meet AUC to v8_scored.md, email Shyam. Then sj89 + stranger eval, shyam/video/stress cards empty - investigate.",
-  "v8 scoring running on acc2 (unified-eval v13, detect v15, cx8 ckpts flow_v8{a,b,c}{0,1}). When COMPLETE: fetch outputs, compare vs v3 (sj40 6.47) and c0 control, promote only if sj40<=5.0 AND mpii win; email Shyam; then sj89 + stranger eval.",
+  "Detect-score v8b1 (and v8a1/c1) with eyelock-detect on acc2 (needs gate+smoke rule); main gap is detector AUC (meet 0.79 vs 0.5), not gaze.",
+  "Then sj89 + stranger eval; shyam/video/stress cards empty - investigate.",
   "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO.",
   "NOTE: cx7 has only v6d/e ckpts (v6f missing: acc4 download failed in job; retry v6f later). Scoring kernels pushed on acc2 (unified-eval v12, detect v14), now in watch.",
   "20261229-0600-v6def-score pushed (cx7 dataset + acc2 unified-eval + detect for v6d/e/f). Watch acc2; when COMPLETE fetch outputs, compare, email Shyam. v7 adapter still TODO. v8 watch continues.",
-  "v8 LAUNCHED 29 Dec 05:40 UTC (acc1 v8a, acc3 v8b, acc4 v8c; all QUEUED at push; plan in earlier text: a0 SJ_P .25 | a1 .5 | b0/b1 LOOKS_ONLY sx,gi,tg | c0 control USE_SJ 0 | c1 SJ_P .25 MAX_FLOW 12; base v6a0 env, SEED 8, W_GAZE 5). On first RUNNING check logs for 'SJ 1133 @' and '[speed]'. When COMPLETE: unified-eval (sj40, mpii, shyam) + detect on acc2; promote only if sj40 gaze <=5.0 (v3 6.47). STILL TODO (not done this wake): acc2 gated scoring job for v6d/e/f + v7a/b/c ckpts (needs eval-code dataset update from main, adapters arch=resynth) and pilot CPU reruns (DIRL downscale, UTMV transform); email Shyam after results.",
-  "STRANGER EVAL RULE (user 29 Dec: goal must hold for strangers): (1) every new dataset (DIRL, UTMV, AVA, CelebAGaze, later Gaze360/IVGaze) is split BY PERSON with a fixed hash (md5(pid)%5==0 -> eval-only, ~20%); eval people NEVER enter training, sampling or the D real pool; write the eval id list to logs/research_r14/heldout_<name>.txt (ids only, no images). (2) widen sj40 to all 89 held-out sh* people (sj89) once v8 is scored, keep sj40 numbers for comparison. (3) every scorecard reports per-source held-out gaze (mean abs deg + 95% CI): sj89, mpii, shyam, + each new eval split; plus detector meet AUC per source. (4) promotion needs improvement on an OUT-OF-DOMAIN set (mpii or a new-dataset split), not only on sj (same capture as SJ training). (5) live app gets nothing without Shyam's live test.",
-  "28 Dec night: v6d/e/f + v7a/b/c val-only summary shows plateau (cam_deg 3.1-3.7, probe_auc_meet 0.65-0.74, v7 resynth not better than v6). Scoring on held-out sets still TODO: (a) add arch=resynth kind to bench/unified/adapters.py + eval-code dataset (new code path -> needs 15-min smoke), (b) one gated job to version ckpts of v6d/e/f(+v7) into eval dataset, then unified-eval+detect on acc2. Consider whether another run of the same recipe is worth GPU quota; waiting on Shyam's direction.",
-  "v6d/e/f scoring: in ONE job download cfg0/cfg1 best ckpts of v6d/e/f, version them into a dataset, run unified-eval + detect on acc2 (smoke-free: eval code unchanged). Compare vs v3 (5.61/6.47) and v6a0 (5.69/6.12). Do together with v7 scoring when v7a/b/c finish to save GPU quota.",
-  "PILOT stage1 results (reports in logs/research_r11/pilot_*.json): DIRL gate pass but only 17 frames/5 ppl (face_rate 0.005 on 1080x1920, eyes 124px -> face detector fails on big frames; downscale to ~720p/crop then rerun; mae 4.5deg ok). UTMV gate FAIL (per-camera corr ~0 or negative, mae 13deg; 18% face rate -> fix camera-pose->gaze transform / use cparams per camera, rerun). AVA gate pass but pseudo labels only, 5 near-camera frames of 2357 (little use for near-cam). CelebaGaze still RUNNING. None adopted for ablation yet; next: fix DIRL downscale + UTMV transform, rerun CPU kernels on acc2, then ablations.",
-  "SPEED (user: make it fast): main trainers now have PREFETCH. In ALL new launches (v8, data pilot) set env PREFETCH 8 PF_THREADS 3; log line '[speed] it N data_wait X ms/it' shows CPU wait -> report it. Pilot ablations: 2 cfgs per kernel, HOURS 1. If a kernel is QUEUED >2 h while another account has a free slot, move the job there.",
-  "AUTO-TRAIN (user order 28 Dec, no need to ask): the moment any dataset PASSES the pilot adoption rule (cam_deg -0.2 or probe_meet -0.02, nothing worse, judged on sj40+p11/p12+shyam only), launch full training right away in the next free slot: best current model (v7 if it beat v6c, else v6c env) + SaccadeJS (if v8 helped) + every passed dataset at its pilot share, HOURS 3, 2 cfgs/kernel, PREFETCH 8, full 9-role gate. Do not wait for other pilots to finish; add later passers in the next run. Then detector + unified-eval on acc2 and email Shyam. Never promote to the live app without Shyam's live test.",
-  "DATA PILOT stage 1 launched (steps 1-3 done; celebagaze now self-downloads via modelscope, may need fix from ms_error/ms_listing in report). NEXT when kernels finish: (4) fetch outputs, commit ONLY report.json per kernel (npz/montage never git); fix UTMV/AVA parsing if report shows errors and rerun; (5) passing sets -> apply train/pilot/apply_trainer_patch.py and run 1 h GPU ablations per data_pilot.md (PREFETCH 8 PF_THREADS 3). Email Shyam pass/fail per dataset.",
-  "v8 = v7 + SaccadeJS (user priority: data for strangers). Code on main has SJ_P (sync proto/r13_flow/train_flow.py + proto/r14_resynth/train_resynth.py from main to brain-state drivers). When acc1/3/4 free a slot: attach eyelock-saccadejs (EXTRA_DS), env USE_SJ=1 SJ_P 0.25, best v7 cfg (or v6c env if v7 not done). A/B: acc1 default LOOKS (estimator-conditioned) vs acc3 LOOKS_ONLY=sx,gi,tg (SJ fitted labels drive cond + ~576 ppl near-cam reals for D). Check log line 'SJ 1133 @ 0.25'. Promote only on sj40 held-out + mpii + shyam. Dataset copy to acc3/4: job 20261228-1720-sjcopy.",
-  "Check first log tail of v7a/b/c (SELFTEST, no NaN) ~20 min after start; wait for finish (~3h); compare to v7_plan success criteria; then adapters arch=resynth eval on acc2 (detect + unified-eval); also read v6 eval outputs, fix Columbia/EOTT builder, rescore v5.",
-  "SPEED (user: use full GPU power, cut time): v6 did only ~1.1 it/s per T4 for a 100k-param net -> GPU likely starved by CPU batch() aug (4 vCPU shared by 2 procs) + eval/probe. In every NEW driver add a thread that appends `nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader` + `uptime` every 60 s to /kaggle/working/gpu_util.txt; also log it/s and data-vs-step time. If util <60%: next code change = prefetch batches in a background thread/DataLoader workers, bigger BS (96-128, LR x sqrt), EVAL_EVERY 1000. Report numbers."
+  "v8 LAUNCHED 29 Dec 05:40 UTC (acc1 v8a, acc3 v8b, acc4 v8c; all QUEUED at push; plan in earlier text: a0 SJ_P .25 | a1 .5 | b0/b1 LOOKS_ONLY sx,gi,tg | c0 control USE_SJ 0 | c1 SJ_P .25 MAX_FLOW 12; base v6a0 env, SEED 8, W_GAZE 5). On first RUNNING check logs for 'SJ 1133 @' and '[speed]'. When COMPLETE: unified-eval (sj40, mpii, shyam) + detect on acc2; promote only if sj40 gaze <=5.0 (v3 6.47). STILL TODO (not done this wake): acc2 gated scoring job for v6d/e/f + v7a/b/c ckpts (needs eval-code dataset update from main, adapters arch=resynth) and pilot CPU reruns (DIRL downscale, UTMV transform); email Shyam after results."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
@@ -34,15 +22,15 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS scoring-only, no loss: 6 v8 ckpts (a0/a1 SJ_P .25/.5, b0/b1 LOOKS_ONLY, c0 control, c1 MAX_FLOW 12) scored on sj40 n=100/person bootstrap CI vs v3 6.47 and v6a0 6.12 refs",
-  "architect": "PASS no arch change: v8 ckpts are the same flow net as v6 (strict-load proven by cx6/cx7 scoring); live <=33 ms/frame untouched, nothing exported or promoted",
-  "trainer": "PASS no training in this job; ckpts are flow_seed*_best.pt selected on VAL by train_flow, test sets sj40/mpii/shyam only score them; will label results best-ckpt optimistic",
-  "ai scientist": "PASS tests whether SJ sampling (a), looks-only (b) close the val 3.x vs stranger 5.6-6.2 gap; refuted if sj40 gaze >5.0 or c0 control matches a/b within CI or meet AUC >=0.65",
-  "data scientist": "PASS held-out sj40, mpii, shyam never trained; same eval sets as v6 scoring so numbers comparable; detect.py keeps matched real/edited; sj89/stranger widening still TODO, not claimed",
-  "ai engineer": "PASS glob flow_v6[def]* -> flow_v8* in run_eval.py and detect.py (grep count 1 each), cx7->cx8 in both kernel-metadata; job copies cfg0/cfg1 separately to avoid v6out bug; CANDS print must list 6 v8 ckpts",
-  "ml engineer": "PASS-waiver: smoke skipped, code identical to cx7 scoring run that ran OK today at 06:49 UTC except glob string and dataset slug; failure would show in first CANDS print",
-  "researcher": "PASS compares v8 vs v3 and v6a0 plus c0 control (USE_SJ 0) and identity detect control ~0.5; hypothesis SJ in-domain sampling helps strangers; a0/a1 not beating c0 refutes it; v7 still unscored",
-  "scientist": "PASS no result claimed yet; only scoring of 6 ckpts launched; numbers with 95% CIs reported after fetch, mpii out-of-domain required for promotion, live use and other people not proven"
+  "mathematician": "PASS: bootstrap 1000 by person, n=1218/80 people, CIs reported in detect.json",
+  "architect": "PASS: no pipeline change, report-only wake",
+  "AI trainer/tuner": "PASS: no training launched; v8 ckpts labelled best-ckpt optimistic",
+  "AI scientist": "PASS: result shows meet AUC 0.79 vs goal 0.5, redirects focus to detector cue",
+  "data scientist": "PASS: C2 col-vs-eott AUC 1.0 flags source shortcut; per-person folds used",
+  "AI engineer": "PASS: job 20261229-1150-v15out exit=0, detect.json fetched and parsed",
+  "ML engineer": "PASS: no launch, smoke not needed; smoke=false in meta confirms full run",
+  "researcher": "PASS: controls real-vs-real 0.487 and identity 0.502 near 0.5 vs prior ident 0.81",
+  "scientist": "PASS: claims limited to cx3gn; v8 ckpt AUC explicitly not proven"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
  "gate_job": "20261229-0955-v8-score"

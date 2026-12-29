@@ -10,3 +10,12 @@
 | v8c0 (control, no SJ) | 5.61 [4.84,6.36] | 5.81 [4.99,6.63] |
 | v8c1 | 4.93 [4.05,5.83] | 5.57 [4.80,6.37] |
 Verdict: best v8b1 (LOOKS_ONLY) sj40 5.08 (target <=5.0 narrowly missed), mpii 4.95 vs v3 5.61: modest out-of-domain gain, CIs overlap. Control c0 ~ a0, so SJ sampling adds little; c1 (MAX_FLOW 12) helps mpii. Not proven: detector AUC (detect v15 still running), shyam/video/stress cards empty, sj89. 3 deg floor not reached. No live promotion without user test.
+
+## Detector v15 (29 Dec, acc2 eyelock-detect, 5 folds, 80 people, bootstrap 1000)
+Controls OK: real-vs-real 0.487 [0.467,0.507] (meet 0.506); identity pipeline 0.502 [0.478,0.526] (meet 0.496).
+| edit | raw AUC | meet-codec AUC |
+|---|---|---|
+| ident (identity-edit) | 0.81 [0.77,0.85] | 0.72 [0.69,0.75] |
+| flowcx3gn | 0.99 [0.98,1.00] | 0.79 [0.76,0.83] |
+| flowcx3gn_fr | 0.99 [0.98,1.00] | 0.80 [0.77,0.83] |
+Verdict: detector v15 scored only the cx3gn flow edit, NOT the v8 ckpts. Edit still trivially detectable raw (0.99) and clearly in meet-codec (0.79) vs target 0.5. Gaze work (v8b1 5.08) is not the bottleneck; detectability is. Not proven: v8 ckpt AUC.
