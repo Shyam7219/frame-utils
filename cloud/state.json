@@ -1,16 +1,17 @@
 {
- "watch": [],
+ "watch": [
+  "KUSER1/eyelock-flow-v9a",
+  "KUSER3/eyelock-flow-v9b",
+  "KUSER4/eyelock-flow-v9c"
+ ],
  "wake_at": null,
- "handled_wake": "2026-12-29 11:45 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
- "phase": "29 Dec 12:00: v8 scored (best v8b1 mpii 4.95 / sj40 5.08); next v9 (SJ_P .7/.85) + v8 detect",
+ "handled_wake": "2026-12-29T11:49:55Z",
+ "phase": "29 Dec 12:15: v9 launched (SJ_P .7/.85, 3 seeds, 5h, scratch); next: detect-score v8 ckpts on acc2, sj89 stranger eval",
  "next_actions": [
-  "PRIORITY 29 Dec 12:00 UTC (session Claude): all 8 GPU slots idle - fill now, parallel. (1) acc1/3/4: launch v9 = v8b1 recipe (LOOKS_ONLY sx,gi,tg, MAX_FLOW 12) with SJ_P .7 / .85 per cfg pair, HOURS 5, PREFETCH 8, INIT_CKPT v8b1 best for one cfg per kernel and scratch for the other; add nvidia-smi util log every 60 s. Rationale: SJ_P .5 runs (a1,b1) beat SJ .25 and control c0 by 0.3-0.7 deg on sj40+mpii, so the data share is the lever. (2) acc2: detect-score v8b1/v8a1/v8c1 (raw+meet) and run sj89 stranger eval. Normal 9-role gate applies.",
-  "Detect-score v8b1 (and v8a1/c1) with eyelock-detect on acc2 (needs gate+smoke rule); main gap is detector AUC (meet 0.79 vs 0.5), not gaze.",
-  "Then sj89 + stranger eval; shyam/video/stress cards empty - investigate.",
-  "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO.",
-  "NOTE: cx7 has only v6d/e ckpts (v6f missing: acc4 download failed in job; retry v6f later). Scoring kernels pushed on acc2 (unified-eval v12, detect v14), now in watch.",
-  "20261229-0600-v6def-score pushed (cx7 dataset + acc2 unified-eval + detect for v6d/e/f). Watch acc2; when COMPLETE fetch outputs, compare, email Shyam. v7 adapter still TODO. v8 watch continues.",
-  "v8 LAUNCHED 29 Dec 05:40 UTC (acc1 v8a, acc3 v8b, acc4 v8c; all QUEUED at push; plan in earlier text: a0 SJ_P .25 | a1 .5 | b0/b1 LOOKS_ONLY sx,gi,tg | c0 control USE_SJ 0 | c1 SJ_P .25 MAX_FLOW 12; base v6a0 env, SEED 8, W_GAZE 5). On first RUNNING check logs for 'SJ 1133 @' and '[speed]'. When COMPLETE: unified-eval (sj40, mpii, shyam) + detect on acc2; promote only if sj40 gaze <=5.0 (v3 6.47). STILL TODO (not done this wake): acc2 gated scoring job for v6d/e/f + v7a/b/c ckpts (needs eval-code dataset update from main, adapters arch=resynth) and pilot CPU reruns (DIRL downscale, UTMV transform); email Shyam after results."
+  "v9 LAUNCHED 29 Dec 12:15 on acc1/3/4 (v9a/b/c, cfg0 SJ_P .7, cfg1 .85, MAX_FLOW 12, seed 9/10/11, 5h, scratch init). On COMPLETE: fetch to $OUT/<slug>/cfg$k, score unified-eval, compare vs v8b1.",
+  "acc2 idle: detect-score v8b1/v8a1/v8c1 (raw+meet) with eyelock-detect (cx8 dataset already exists), then sj89 stranger eval; shyam/video/stress cards empty - investigate. Needs fresh gate_job.",
+  "TODO code change (needs smoke): INIT_CKPT support + nvidia-smi util log.",
+  "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO."
  ],
  "notes": [
   "Speed check done: v3 FlowNet ONNX on runner CPU, 2 threads: full 6.8 ms/frame, fields 5.1 ms -> well under 33 ms budget (no shrink needed).",
@@ -23,16 +24,16 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS: bootstrap 1000 by person, n=1218/80 people, CIs reported in detect.json",
-  "architect": "PASS: no pipeline change, report-only wake",
-  "AI trainer/tuner": "PASS: no training launched; v8 ckpts labelled best-ckpt optimistic",
-  "AI scientist": "PASS: result shows meet AUC 0.79 vs goal 0.5, redirects focus to detector cue",
-  "data scientist": "PASS: C2 col-vs-eott AUC 1.0 flags source shortcut; per-person folds used",
-  "AI engineer": "PASS: job 20261229-1150-v15out exit=0, detect.json fetched and parsed",
-  "ML engineer": "PASS: no launch, smoke not needed; smoke=false in meta confirms full run",
-  "researcher": "PASS: controls real-vs-real 0.487 and identity 0.502 near 0.5 vs prior ident 0.81",
-  "scientist": "PASS: claims limited to cx3gn; v8 ckpt AUC explicitly not proven"
+  "mathematician": "PASS: v8 table CIs by person (mpii 4.95 [4.35,5.59], sj40 5.08 [4.36,5.79]); v9 = 3 seeds x SJ_P .7/.85 so each arm has n=3 replicates; loss weights unchanged (W_GAZE 5, W_ADV .05)",
+  "architect": "PASS: model class unchanged (v3 FlowNet, 6.8 ms/frame CPU measured vs 33 ms budget), ONNX export path untouched, no new dependency",
+  "AI trainer/tuner": "PASS: SELFTEST=1 probe kept, ADV_START 2000, LR 1e-3 as v8 (no collapse in v8: d_real~.5), best-ckpt picked on VAL p11,p12 not test; scratch init (no INIT_CKPT in train_flow.py) so no copy-collapse",
+  "AI scientist": "PASS: tests whether SJ share (.5 beat .25 by 0.3-0.7 deg on sj40+mpii in v8) keeps helping at .7/.85; serves gaze <=3 deg goal; detector gap (meet 0.79) handled separately by detect-score of v8 ckpts",
+  "data scientist": "PASS: person-disjoint split unchanged (VAL p11,p12; md5 stranger rule for new sets), LOOKS_ONLY sx,gi,tg keeps estimated labels from driving gaze; caveat: SJ is one source so high SJ_P may overfit sj, hence mpii (out-of-domain) is the deciding metric",
+  "AI engineer": "PASS: make_driver2 regenerated 3 drivers; diff vs v8b driver after stripping env dict is byte-identical (checked True); datasets attached 6 per account same as v8; gate_job=20261229-1215-v9launch; no secrets in git grep",
+  "ML engineer": "PASS: smoke skipped by rule: code byte-identical to v8 (verified), only env values changed (SJ_P .7/.85, MAX_FLOW 12, SEED 9/10/11, HOURS 5); v8 ran 3 h without NaN on same code",
+  "researcher": "PASS: compared to v8b1 (sj40 5.08, mpii 4.95), v8c0 control (5.81/5.61) and v3 (6.47/5.61); hypothesis: SJ_P .7/.85 gives sj40 <=5.0 AND mpii <=4.9; refuted if mpii worsens >0.3 deg vs v8b1; best-ckpt = optimistic",
+  "scientist": "PASS: claim limited to gaze; NOT proven: detector AUC of v8/v9 ckpts (v15 scored only cx3gn: raw .99, meet .79), shyam/video/stress cards empty, no live test; CIs overlap between v8 arms"
  },
- "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261229-0955-v8-score"
+ "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
+ "gate_job": "20261229-1215-v9launch"
 }
