@@ -1,0 +1,39 @@
+pools: real 1281, ours_in 1281, calib 125; per src {'col': (840, 840), 'eott': (318, 318), 'mpii': (69, 69), 'shyam': (54, 54)} (217s)
+  [C0] AUC {'auc': 0.487, 'lo': 0.467, 'hi': 0.507, 'n': 1218, 'people': 80}  per_src col: 0.475, eott: 0.498, mpii: 0.568, shyam: 0.41  (82s)
+  [C0_meet] AUC {'auc': 0.506, 'lo': 0.484, 'hi': 0.531, 'n': 1218, 'people': 80}  per_src col: 0.502, eott: 0.498, mpii: 0.616, shyam: 0.491  (42s)
+  [C1] AUC {'auc': 0.502, 'lo': 0.478, 'hi': 0.526, 'n': 1218, 'people': 80}  per_src col: 0.481, eott: 0.502, mpii: 0.632, shyam: 0.626  (82s)
+  [C1_meet] AUC {'auc': 0.496, 'lo': 0.473, 'hi': 0.519, 'n': 1218, 'people': 80}  per_src col: 0.495, eott: 0.486, mpii: 0.607, shyam: 0.519  (43s)
+  [C2] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (32s)
+  [C2_meet] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (23s)
+    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+  [ident] AUC {'auc': 0.81, 'lo': 0.771, 'hi': 0.845, 'n': 2562, 'people': 81}  per_src col: 0.822, eott: 0.851, mpii: 0.775, shyam: 0.692  (171s)
+  [ident_meet] AUC {'auc': 0.717, 'lo': 0.686, 'hi': 0.75, 'n': 2562, 'people': 81}  per_src col: 0.718, eott: 0.743, mpii: 0.714, shyam: 0.618  (88s)
+  [ident_native] AUC {'auc': 0.631, 'lo': 0.574, 'hi': 0.722, 'n': 246, 'people': 5}  per_src mpii: 0.604, shyam: 0.78  (12s)
+  [ident_native_meet] AUC {'auc': 0.559, 'lo': 0.448, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.502, shyam: 0.688  (9s)
+    temporal ident stress/read_still: {'n': 45, 'jit_med_out': 1.43, 'jit_med_in': 1.51, 'jit_p95_out': 9.75, 'jit_p95_in': 9.85, 'flicker_ratio': 0.98, 'flicker_out': 2.97, 'ear_ratio': 1.01, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 7.7}
+    temporal ident stress/read_turns: {'n': 45, 'jit_med_out': 2.68, 'jit_med_in': 2.63, 'jit_p95_out': 8.68, 'jit_p95_in': 9.24, 'flicker_ratio': 0.99, 'flicker_out': 4.69, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 9.1}
+    temporal ident stress/read_nods: {'n': 45, 'jit_med_out': 2.67, 'jit_med_in': 2.51, 'jit_p95_out': 4.61, 'jit_p95_in': 4.9, 'flicker_ratio': 0.98, 'flicker_out': 4.15, 'ear_ratio': 1.007, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 13.3}
+    temporal ident stress/fast_shake: {'n': 45, 'jit_med_out': 2.3, 'jit_med_in': 2.51, 'jit_p95_out': 6.83, 'jit_p95_in': 6.84, 'flicker_ratio': 0.99, 'flicker_out': 4.21, 'ear_ratio': 1.001, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 11.6}
+    temporal ident video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 5.01, 'jit_p95_in': 5.14, 'flicker_ratio': 0.99, 'flicker_out': 1.33, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 15.3}
+    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+  [flowcx3gn] AUC {'auc': 0.99, 'lo': 0.978, 'hi': 0.998, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.963, mpii: 0.875, shyam: 0.999  (171s)
+  [flowcx3gn_meet] AUC {'auc': 0.792, 'lo': 0.762, 'hi': 0.827, 'n': 2562, 'people': 81}  per_src col: 0.817, eott: 0.804, mpii: 0.659, shyam: 0.922  (88s)
+  [flowcx3gn_native] AUC {'auc': 0.781, 'lo': 0.736, 'hi': 0.911, 'n': 246, 'people': 5}  per_src mpii: 0.788, shyam: 0.926  (12s)
+  [flowcx3gn_native_meet] AUC {'auc': 0.514, 'lo': 0.475, 'hi': 0.635, 'n': 246, 'people': 5}  per_src mpii: 0.556, shyam: 0.476  (9s)
+    temporal flowcx3gn stress/read_still: {'n': 45, 'jit_med_out': 2.08, 'jit_med_in': 1.51, 'jit_p95_out': 8.98, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.047, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.5}
+    temporal flowcx3gn stress/read_turns: {'n': 45, 'jit_med_out': 2.37, 'jit_med_in': 2.63, 'jit_p95_out': 5.83, 'jit_p95_in': 9.24, 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.049, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.7}
+    temporal flowcx3gn stress/read_nods: {'n': 45, 'jit_med_out': 2.07, 'jit_med_in': 2.51, 'jit_p95_out': 4.48, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.078, 'ear_corr': 0.78, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.3}
+    temporal flowcx3gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.41, 'jit_med_in': 2.51, 'jit_p95_out': 7.75, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.041, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.4}
+    temporal flowcx3gn video/reading: {'n': 60, 'jit_med_out': 0.8, 'jit_med_in': 0.76, 'jit_p95_out': 4.74, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.064, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}
+    temporal flowcx3gn stress/camera_real: {'n': 45, 'jit_med_out': 2.0, 'jit_med_in': 2.51, 'jit_p95_out': 7.02, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.81, 'ear_ratio': 1.051, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+  [flowcx3gn_fr] AUC {'auc': 0.992, 'lo': 0.984, 'hi': 0.998, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.968, mpii: 0.858, shyam: 0.994  (171s)
+  [flowcx3gn_fr_meet] AUC {'auc': 0.799, 'lo': 0.77, 'hi': 0.832, 'n': 2562, 'people': 81}  per_src col: 0.821, eott: 0.811, mpii: 0.691, shyam: 0.944  (88s)
+  [flowcx3gn_fr_native] AUC {'auc': 0.694, 'lo': 0.671, 'hi': 0.799, 'n': 246, 'people': 5}  per_src mpii: 0.704, shyam: 0.799  (12s)
+  [flowcx3gn_fr_native_meet] AUC {'auc': 0.526, 'lo': 0.49, 'hi': 0.63, 'n': 246, 'people': 5}  per_src mpii: 0.565, shyam: 0.483  (9s)
+    temporal flowcx3gn_fr stress/read_still: {'n': 45, 'jit_med_out': 2.02, 'jit_med_in': 1.51, 'jit_p95_out': 7.76, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.047, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.5}
+    temporal flowcx3gn_fr stress/read_turns: {'n': 45, 'jit_med_out': 2.36, 'jit_med_in': 2.63, 'jit_p95_out': 5.99, 'jit_p95_in': 9.24, 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.048, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.8}
+    temporal flowcx3gn_fr stress/read_nods: {'n': 45, 'jit_med_out': 2.05, 'jit_med_in': 2.51, 'jit_p95_out': 4.51, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.078, 'ear_corr': 0.77, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.3}
+    temporal flowcx3gn_fr stress/fast_shake: {'n': 45, 'jit_med_out': 2.42, 'jit_med_in': 2.51, 'jit_p95_out': 7.83, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.04, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.3}
+    temporal flowcx3gn_fr video/reading: {'n': 60, 'jit_med_out': 0.84, 'jit_med_in': 0.76, 'jit_p95_out': 4.83, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.062, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}
+    temporal flowcx3gn_fr stress/camera_real: {'n': 45, 'jit_med_out': 1.97, 'jit_med_in': 2.51, 'jit_p95_out': 6.95, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.81, 'ear_ratio': 1.05, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+done in 1617s -> /kaggle/working/detect/detect.json
