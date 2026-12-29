@@ -4,7 +4,7 @@
   "2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 09:31 UTC 1/eyelock-flow-v8a: RUNNING -> COMPLETE; 3/eyelock-flow-v8b: RUNNING -> COMPLETE; 4/eyelock-flow-v8c: RUNNING -> COMPLETE",
+ "handled_wake": "2026-12-29 10:24 UTC 2/eyelock-unified-eval: None -> QUEUED; 2/eyelock-detect: None -> QUEUED",
  "phase": "29 Dec: v8 trained (6 ckpts in dataset cx8); acc2 scoring pushed 09:5x UTC",
  "next_actions": [
   "v8 scoring running on acc2 (unified-eval v13, detect v15, cx8 ckpts flow_v8{a,b,c}{0,1}). When COMPLETE: fetch outputs, compare vs v3 (sj40 6.47) and c0 control, promote only if sj40<=5.0 AND mpii win; email Shyam; then sj89 + stranger eval.",
