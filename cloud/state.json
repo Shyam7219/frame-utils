@@ -2,14 +2,13 @@
  "watch": [
   "1/eyelock-flow-v8a",
   "3/eyelock-flow-v8b",
-  "4/eyelock-flow-v8c",
-  "2/eyelock-unified-eval",
-  "2/eyelock-detect"
+  "4/eyelock-flow-v8c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 06:28 UTC 1/eyelock-flow-v8a: None -> RUNNING; 3/eyelock-flow-v8b: None -> RUNNING; 4/eyelock-flow-v8c: None -> RUNNING; 2/eyelock-unified-eval: None -> RUNNING; 2/eyelock-detect: None -> RUNNING",
+ "handled_wake": "2026-12-29 06:49 UTC 2/eyelock-unified-eval: RUNNING -> COMPLETE; 2/eyelock-detect: RUNNING -> COMPLETE",
  "phase": "29 Dec: v8 launched (6 cfgs); acc2 scoring pending",
  "next_actions": [
+  "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO.",
   "NOTE: cx7 has only v6d/e ckpts (v6f missing: acc4 download failed in job; retry v6f later). Scoring kernels pushed on acc2 (unified-eval v12, detect v14), now in watch.",
   "20261229-0600-v6def-score pushed (cx7 dataset + acc2 unified-eval + detect for v6d/e/f). Watch acc2; when COMPLETE fetch outputs, compare, email Shyam. v7 adapter still TODO. v8 watch continues.",
   "v8 LAUNCHED 29 Dec 05:40 UTC (acc1 v8a, acc3 v8b, acc4 v8c; all QUEUED at push; plan in earlier text: a0 SJ_P .25 | a1 .5 | b0/b1 LOOKS_ONLY sx,gi,tg | c0 control USE_SJ 0 | c1 SJ_P .25 MAX_FLOW 12; base v6a0 env, SEED 8, W_GAZE 5). On first RUNNING check logs for 'SJ 1133 @' and '[speed]'. When COMPLETE: unified-eval (sj40, mpii, shyam) + detect on acc2; promote only if sj40 gaze <=5.0 (v3 6.47). STILL TODO (not done this wake): acc2 gated scoring job for v6d/e/f + v7a/b/c ckpts (needs eval-code dataset update from main, adapters arch=resynth) and pilot CPU reruns (DIRL downscale, UTMV transform); email Shyam after results.",
