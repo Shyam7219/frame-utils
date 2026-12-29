@@ -58,7 +58,7 @@ _CX3 = _CXG("flow_cx3_best.pt")   # v3 (fresh matched noise + adversarial D): id
 _CXP = [f"flowcx3gn=flow:{q}:gn" for q in _CX3] or [f"flowcx2gn=flow:{q}:gn" for q in _CXG("flow_cx2_best.pt")] or [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")]
 if _CXP and "DET_CANDS" not in os.environ:
     CANDS = (["ident=identity"] + [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3]) if (_CX3 and os.environ.get("DET_V3_ONLY", "1") == "1") else ["ident=identity", f"flow3gn=flow:{XD}/flow_seed2_best.pt:gn"] + [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")] + ([f"flowcx3gn=flow:{q}:gn" for q in _CX3] if _CX3 else [f"flowcx2gn=flow:{q}:gn" for q in _CXG("flow_cx2_best.pt")])
-_V4 = _CXG("flow_v6*_best.pt")   # v4 candidates (dataset eyelock-eval-cx6, v6 ckpts): ident + v3 ref + all v4 best ckpts
+_V4 = _CXG("flow_v6[def]*_best.pt")   # v4 candidates (dataset eyelock-eval-cx6, v6 ckpts): ident + v3 ref + all v4 best ckpts
 if _V4: CANDS = ["ident=identity"] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3[:1]] + [f"{os.path.basename(q)[5:-8]}gn=flow:{q}:gn" for q in _V4]
 if KAG and _CX3 and "DET_CANDS" not in os.environ:   # r11 full-res check: v3 patch-scale vs v3 full-res single remap (twin shares the ckpt)
     CANDS = ["ident=identity", f"flowcx3gn=flow:{_CX3[0]}:gn", f"flowcx3gn_fr=frflow:{_CX3[0]}:gn"]

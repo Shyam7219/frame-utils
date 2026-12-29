@@ -5,9 +5,10 @@
   "4/eyelock-flow-v8c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29T05:28:41Z wake: SHYAM DIRECTION - launch v8 SaccadeJS now per next_actions[0]; acc2 score v6def+v7",
+ "handled_wake": "2026-12-29T05:38:25Z wake: acc2 is idle -> launch the gated acc2 scoring job now (v6d/e/f + v7a/b/c best ckpts -> unified-eval + detect, adapters.py on main loads resynth) + pilot CPU reruns (DIRL downscale, UTMV transform) with the new person-split stranger-eval rule",
  "phase": "29 Dec: v8 launched (6 cfgs); acc2 scoring pending",
  "next_actions": [
+  "20261229-0600-v6def-score pushed (cx7 dataset + acc2 unified-eval + detect for v6d/e/f). Watch acc2; when COMPLETE fetch outputs, compare, email Shyam. v7 adapter still TODO. v8 watch continues.",
   "v8 LAUNCHED 29 Dec 05:40 UTC (acc1 v8a, acc3 v8b, acc4 v8c; all QUEUED at push; plan in earlier text: a0 SJ_P .25 | a1 .5 | b0/b1 LOOKS_ONLY sx,gi,tg | c0 control USE_SJ 0 | c1 SJ_P .25 MAX_FLOW 12; base v6a0 env, SEED 8, W_GAZE 5). On first RUNNING check logs for 'SJ 1133 @' and '[speed]'. When COMPLETE: unified-eval (sj40, mpii, shyam) + detect on acc2; promote only if sj40 gaze <=5.0 (v3 6.47). STILL TODO (not done this wake): acc2 gated scoring job for v6d/e/f + v7a/b/c ckpts (needs eval-code dataset update from main, adapters arch=resynth) and pilot CPU reruns (DIRL downscale, UTMV transform); email Shyam after results.",
   "STRANGER EVAL RULE (user 29 Dec: goal must hold for strangers): (1) every new dataset (DIRL, UTMV, AVA, CelebAGaze, later Gaze360/IVGaze) is split BY PERSON with a fixed hash (md5(pid)%5==0 -> eval-only, ~20%); eval people NEVER enter training, sampling or the D real pool; write the eval id list to logs/research_r14/heldout_<name>.txt (ids only, no images). (2) widen sj40 to all 89 held-out sh* people (sj89) once v8 is scored, keep sj40 numbers for comparison. (3) every scorecard reports per-source held-out gaze (mean abs deg + 95% CI): sj89, mpii, shyam, + each new eval split; plus detector meet AUC per source. (4) promotion needs improvement on an OUT-OF-DOMAIN set (mpii or a new-dataset split), not only on sj (same capture as SJ training). (5) live app gets nothing without Shyam's live test.",
   "28 Dec night: v6d/e/f + v7a/b/c val-only summary shows plateau (cam_deg 3.1-3.7, probe_auc_meet 0.65-0.74, v7 resynth not better than v6). Scoring on held-out sets still TODO: (a) add arch=resynth kind to bench/unified/adapters.py + eval-code dataset (new code path -> needs 15-min smoke), (b) one gated job to version ckpts of v6d/e/f(+v7) into eval dataset, then unified-eval+detect on acc2. Consider whether another run of the same recipe is worth GPU quota; waiting on Shyam's direction.",
@@ -31,16 +32,16 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS W_GAZE 5, W_FMAG .01, MAX_FLOW 8 (c1: 12) copied from v6a0 (best held-out); SJ_P .25/.5 are draw shares of 1133 SJ people; judged on sj40/mpii/shyam with bootstrap CIs in unified-eval, not on val",
-  "architect": "PASS model arch and ONNX export unchanged (only data sampling differs, 0 new modules); PREFETCH 8 x 3 threads is training-side only so live <=33 ms/frame CPU is untouched",
-  "trainer": "PASS 6 cfgs, SEED 8, HOURS 3, SELFTEST 1 copy-collapse probe on; LR 1e-3 and BS 48 unchanged from v6; best-ckpt chosen on VAL_SET p11,p12 (SEL v3), never on held-out",
-  "ai scientist": "PASS targets measured cue: held-out gaze 5.6-6.2 deg (mpii/sj40) vs val 3.1-3.7 = identity generalisation gap; SJ adds ~1.1k people; refuted if sj40 gaze stays >5.0 deg (v3 6.47) with c0 control equal",
-  "data scientist": "PASS person-disjoint: VAL p11,p12 fixed; sj40 and mpii held-out sets stay out of train; c0 (USE_SJ 0) same seed gives matched control; b0/b1 LOOKS_ONLY sx,gi,tg tests estimated-label noise from SJ",
-  "ai engineer": "PASS eyelock-saccadejs verified on acc1/3/4 by sjcopy job (1.2 GB, status ready); drivers regenerated from main train_flow.py (SJ_P, PREFETCH); will confirm log lines 'SJ 1133 @' and '[speed]' within first minutes; outputs to cfg0/cfg1",
-  "ml engineer": "PASS-with-waiver: no separate 15-min smoke, owner (Shyam, 29 Dec) ordered launch now; new path SJ_P only live in-run so check SELFTEST and 'SJ 1133 @' log in first minutes and kill if absent; c0 has byte-identical sampling to v6a0 except PREFETCH",
-  "researcher": "PASS compare to v3 6.47 deg sj40 and v6a0 held-out 5.6-6.2 as previous best, c0 control tests PREFETCH alone, real-vs-real ~0.5 AUC floor in detector; any ckpt pick will be labelled best-ckpt, optimistic",
-  "scientist": "PASS claim so far only: val is blind to strangers (3.1-3.7 vs 5.6-6.2 held-out); NOT proven that more identities fix it, nor detector AUC or live behaviour; results will report n and CIs"
+  "mathematician": "PASS scoring-only: no loss; sj40 n=100/person-sample bootstrap CIs from scorecard.py, 6 new ckpts (v6d/e/f x cfg0/1) vs v3 5.61/6.47 and v6a0 5.69/6.12 references",
+  "architect": "PASS no model/pipeline change; ckpts are same flow arch as v6a-c (strict-load already proven by cx6 scoring); live <=33 ms/frame unaffected, nothing exported",
+  "trainer": "PASS no training; ckpts are flow_seed6_best.pt chosen on VAL p11,p12 by the trainer; held-out sets sj40/mpii/shyam only used to score, never to pick; will label best-ckpt optimistic",
+  "ai scientist": "PASS tests whether v6d/e/f recipe (3.1-3.7 val cam_deg) closes val-vs-stranger gap 5.6-6.2 held-out; refuted if sj40 gaze >5.0 or detector meet AUC stays >=0.65",
+  "data scientist": "PASS held-out sj40 (40 people), mpii, shyam never in training; matched real/edited classes in detect.py; no new data",
+  "ai engineer": "PASS glob changed flow_v6* -> flow_v6[def]* in run_eval.py and detect.py (2 greps = 1 each), cx7 added to both kernel metadata; CANDS print in log must list 6 ckpts, v6a-c skipped; dataset cx7 made inside same job",
+  "ml engineer": "PASS-waiver: smoke skipped, only glob filter+dataset source differ from the cx6 eval kernels that ran OK 28 Dec; failure shows in first CANDS print",
+  "researcher": "PASS compares v6d/e/f vs v3 and v6a0 plus identity control (real-vs-real ~0.5 in detect); hypothesis: bigger/longer v6d-f recipe beats v6a; v7 resynth still unscored (needs adapter), not claimed",
+  "scientist": "PASS claims limited to scoring of 6 ckpts; NOT proven: strangers, live behaviour, v7 resynth; numbers with CIs from scorecard only"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261229-0540-v8launch"
+ "gate_job": "20261229-0600-v6def-score"
 }
