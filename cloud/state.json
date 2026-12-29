@@ -34,16 +34,16 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS scoring-only: no loss; sj40 n=100/person-sample bootstrap CIs from scorecard.py, 6 new ckpts (v6d/e/f x cfg0/1) vs v3 5.61/6.47 and v6a0 5.69/6.12 references",
-  "architect": "PASS no model/pipeline change; ckpts are same flow arch as v6a-c (strict-load already proven by cx6 scoring); live <=33 ms/frame unaffected, nothing exported",
-  "trainer": "PASS no training; ckpts are flow_seed6_best.pt chosen on VAL p11,p12 by the trainer; held-out sets sj40/mpii/shyam only used to score, never to pick; will label best-ckpt optimistic",
-  "ai scientist": "PASS tests whether v6d/e/f recipe (3.1-3.7 val cam_deg) closes val-vs-stranger gap 5.6-6.2 held-out; refuted if sj40 gaze >5.0 or detector meet AUC stays >=0.65",
-  "data scientist": "PASS held-out sj40 (40 people), mpii, shyam never in training; matched real/edited classes in detect.py; no new data",
-  "ai engineer": "PASS glob changed flow_v6* -> flow_v6[def]* in run_eval.py and detect.py (2 greps = 1 each), cx7 added to both kernel metadata; CANDS print in log must list 6 ckpts, v6a-c skipped; dataset cx7 made inside same job",
-  "ml engineer": "PASS-waiver: smoke skipped, only glob filter+dataset source differ from the cx6 eval kernels that ran OK 28 Dec; failure shows in first CANDS print",
-  "researcher": "PASS compares v6d/e/f vs v3 and v6a0 plus identity control (real-vs-real ~0.5 in detect); hypothesis: bigger/longer v6d-f recipe beats v6a; v7 resynth still unscored (needs adapter), not claimed",
-  "scientist": "PASS claims limited to scoring of 6 ckpts; NOT proven: strangers, live behaviour, v7 resynth; numbers with CIs from scorecard only"
+  "mathematician": "PASS scoring-only, no loss: 6 v8 ckpts (a0/a1 SJ_P .25/.5, b0/b1 LOOKS_ONLY, c0 control, c1 MAX_FLOW 12) scored on sj40 n=100/person bootstrap CI vs v3 6.47 and v6a0 6.12 refs",
+  "architect": "PASS no arch change: v8 ckpts are the same flow net as v6 (strict-load proven by cx6/cx7 scoring); live <=33 ms/frame untouched, nothing exported or promoted",
+  "trainer": "PASS no training in this job; ckpts are flow_seed*_best.pt selected on VAL by train_flow, test sets sj40/mpii/shyam only score them; will label results best-ckpt optimistic",
+  "ai scientist": "PASS tests whether SJ sampling (a), looks-only (b) close the val 3.x vs stranger 5.6-6.2 gap; refuted if sj40 gaze >5.0 or c0 control matches a/b within CI or meet AUC >=0.65",
+  "data scientist": "PASS held-out sj40, mpii, shyam never trained; same eval sets as v6 scoring so numbers comparable; detect.py keeps matched real/edited; sj89/stranger widening still TODO, not claimed",
+  "ai engineer": "PASS glob flow_v6[def]* -> flow_v8* in run_eval.py and detect.py (grep count 1 each), cx7->cx8 in both kernel-metadata; job copies cfg0/cfg1 separately to avoid v6out bug; CANDS print must list 6 v8 ckpts",
+  "ml engineer": "PASS-waiver: smoke skipped, code identical to cx7 scoring run that ran OK today at 06:49 UTC except glob string and dataset slug; failure would show in first CANDS print",
+  "researcher": "PASS compares v8 vs v3 and v6a0 plus c0 control (USE_SJ 0) and identity detect control ~0.5; hypothesis SJ in-domain sampling helps strangers; a0/a1 not beating c0 refutes it; v7 still unscored",
+  "scientist": "PASS no result claimed yet; only scoring launched; numbers with CIs reported after fetch, mpii out-of-domain required for promotion, nothing about live use or other people proven"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261229-0600-v6def-score"
+ "gate_job": "20261229-0940-v8-score"
 }
