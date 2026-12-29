@@ -81,3 +81,6 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
 - **Output fetch keeps cfg dirs (28 Dec bug):** 2-config kernels write /kaggle/working/cfg0 and cfg1; never `find ... -exec cp` into one dir (v6out lost half the logs). Copy to $OUT/<slug>/cfg$k/.
 
 - **STRANGER EVAL (29 Dec):** new datasets split by person (md5(pid)%5==0 = eval-only, never trained); promotion needs an out-of-domain held-out win (mpii or new-dataset split), not only sj. See state next_actions.
+
+## RULE: 9-role review on every step (Shyam, 29 Dec)
+After EVERY job, launch, result, success OR failure, write a short 9-role review (mathematician, architect, AI trainer/tuner, AI scientist, data scientist, AI engineer, ML engineer, researcher, scientist) to logs/research_r11/reviews.md: one line each = what went wrong or limited the result, and one concrete improvement with a number. Turn the top 1-3 improvements into next_actions immediately. Keep moving fast: never leave a GPU slot idle while a gated next_action exists.
