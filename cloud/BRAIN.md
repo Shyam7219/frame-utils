@@ -84,3 +84,10 @@ Read `docs/EYELOCK_PROJECT_DEEP_DIVE.md` for the full history when you need cont
 
 ## RULE: 9-role review on every step (Shyam, 29 Dec)
 After EVERY job, launch, result, success OR failure, write a short 9-role review (mathematician, architect, AI trainer/tuner, AI scientist, data scientist, AI engineer, ML engineer, researcher, scientist) to logs/research_r11/reviews.md: one line each = what went wrong or limited the result, and one concrete improvement with a number. Turn the top 1-3 improvements into next_actions immediately. Keep moving fast: never leave a GPU slot idle while a gated next_action exists.
+
+## RULE: SPEED - every second counts (Shyam, 29 Dec)
+1. IN-KERNEL SCORING: every training driver, after training ends, runs unified-eval (mpii, sj40, sj89 held-out) + detect (raw+meet) on its own best ckpt inside the SAME kernel and writes score.json next to the ckpt. No separate scoring round. Reserve the last ~25 min of HOURS for it.
+2. ABLATE SHORT, TRAIN LONG: new ideas run as 1 h ablations (4 cfgs per kernel pair where VRAM allows), judged on in-kernel held-out score; only the winner gets a 5 h run.
+3. NEVER IDLE: on any wake, if any GPU slot (8 = 4 acc x 2) is free and quota remains, launch the top gated next_action. Never wait for Shyam's direction for training/eval work; only live-app promotion needs him. If next_actions is empty, derive one from the latest 9-role review.
+4. acc2 trains too (no longer eval-only) once rule 1 is in place.
+5. Track Kaggle GPU quota per account in state (hours left); prefer short ablations when quota < 8 h.
