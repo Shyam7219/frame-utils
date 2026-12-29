@@ -53,3 +53,14 @@
 - ML engineer: no smoke needed (glob/dataset only); improve: log CANDS count (expect 6) in score job.
 - researcher: hypothesis v9 meet AUC < .78 refuted if all >= .78; improve: always include ident control in same run.
 - scientist: claim only training finished; nothing proven on AUC/gaze.
+
+## 29 Dec 23:00 acc3 eval copy
+- mathematician: no metric change; limit: only 3 held-out sets; add sj89 + stranger md5%5 split (n>=100 per set).
+- architect: no pipeline change; improve: keep ckpt sets <1 MB so dataset copies take <1 min.
+- AI trainer/tuner: no training; improve: in-kernel scoring so ckpts need no re-upload.
+- AI scientist: v9 still untested vs cx3 meet .78; improve: include ident control in same run.
+- data scientist: copy of eval-bundle must stay byte-identical; improve: record md5 of dataset files in log.
+- AI engineer: first copy failed silently for the 986M bundle (sub-folders, needs --dir-mode zip) and kernel pushed w/o it; improve: gate script must assert push.txt has no "not valid dataset sources" (cost 40 min).
+- ML engineer: copy 11 datasets took ~15 min; improve: skip datasets <5 MB re-downloads via a shared stage dataset.
+- researcher: hypothesis v9 meet AUC<.78 still open.
+- scientist: nothing proven; only infrastructure done.

@@ -5,9 +5,10 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 19:20 UTC 2/eyelock-detect: None -> QUEUED",
- "phase": "v9 scoring: detect (cx9) pushed on acc2; unified-eval blocked (acc2 has 2 GPU sessions)",
+ "handled_wake": "2026-12-29T19:21:25Z",
+ "phase": "v9 scoring: unified-eval3 pushed on acc3 (all 11 datasets attached); detect+v10a on acc2",
  "next_actions": [
+  "29 Dec 23:00: unified-eval3 on acc3 pushed (in watch). acc1 and acc4 STILL IDLE: (1) acc1 PIPELINE TRACE diag code not yet written (needs per-substep identity AUC script + kernel); (2) acc4 v10b needs datasets gazenet/eott/lppairs/columbia/saccadejs/eval-cx8 copied to acc4 (same copy method as 20261229-2210-acc3eval; use --dir-mode zip for folder datasets). Gate each.",
   "FILL FREE SLOTS NOW 29 Dec 19:25 UTC (session Claude): acc1/3/4 are idle while acc2 queues 2 jobs (max 2 sessions). Don't serialise on acc2. (1) acc3: copy eyelock-eval-cx9 to acc3 (same method as 20261228-1720-sjcopy) and run the unified-eval kernel there (mpii, sj40, sj89) for v9{a,b,c}{0,1} - no waiting for acc2. (2) acc1: write + run PIPELINE TRACE diag (per-substep identity AUC; 1 GPU or CPU) - this is the top lever for the detector. (3) acc4: 1 h resynth ablation v10b = v10a recipe with W_GRAIN 2 + feathered paste-back, INIT v8b0, so realism has 2 parallel arms. Gate 9/9 each.",
   "v9 ckpts in dataset KUSER2/eyelock-eval-cx9 (6 files v9{a,b,c}{0,1}). detect pushed 19:05 on acc2. TODO: when acc2 has a free GPU slot, push proto/kaggle_eval/kernel_acc2 (already edited to flow_v9*, cx9 attached) for unified-eval. acc1/3/4 are FREE: launch 1h ablations (W_ADV/grain) - needs gated launch job; datasets are KUSER2-owned so ablations need cx9 copy or acc2-only inputs.",
   "v9a/c UNSCORED: ckpts only in kernel outputs. Write job: kg kernels output for KUSER1/v9a, KUSER4/v9c (keep .pt), re-upload as dataset eyelock-eval-cx9 version (same script), add to kernel_acc2 dataset_sources + EVAL_CANDS, run unified-eval + detect (meet AUC vs v8 .84-.89, cx3 .78). Needs fresh gate_job. Then use freed acc1/acc4 for 1h ablations (W_ADV, grain) or PIPELINE TRACE.",
