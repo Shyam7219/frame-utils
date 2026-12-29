@@ -1,0 +1,20 @@
+Starting upload for file flow_v8b1_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 885kB/s]
+Upload successful: flow_v8b1_best.pt (587KB)
+Starting upload for file flow_v8a1_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 922kB/s]
+Upload successful: flow_v8a1_best.pt (587KB)
+Starting upload for file flow_v8a0_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 902kB/s]
+Upload successful: flow_v8a0_best.pt (587KB)
+Starting upload for file flow_v8c0_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 920kB/s]
+Upload successful: flow_v8c0_best.pt (587KB)
+Starting upload for file flow_v8b0_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 905kB/s]
+Upload successful: flow_v8b0_best.pt (587KB)
+Starting upload for file flow_v8c1_best.pt
+  0%|          | 0.00/587k [00:00<?, ?B/s]100%|██████████| 587k/587k [00:00<00:00, 900kB/s]
+Upload successful: flow_v8c1_best.pt (587KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/KUSER2/eyelock-eval-cx8
+ready
