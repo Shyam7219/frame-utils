@@ -42,3 +42,14 @@
 - ML engineer: v9 had no in-kernel scoring, a wasted round (~1 h); improve: add score.json to driver before next launch.
 - researcher: hypothesis v9 meet AUC < .78 (cx3); refuted if >= .78.
 - scientist: claim only 'v9a/c finished training'; nothing proven on AUC or gaze.
+
+## 29 Dec 19:05 v9 finished (a,b,c) + scoring launch
+- mathematician: 6 cfgs x n=100/set gives wide CIs; improve: 200/set (CI ~x0.7).
+- architect: no change; keep 6.8 ms/frame budget check on every new ckpt.
+- AI trainer/tuner: v9 had no in-kernel scoring (~1 h lost); improve: add score.json to driver (reserve last 25 min).
+- AI scientist: 5 h from-scratch with SJ_P .7/.85 targets no measured detector cue; improve: next runs target ident-pipeline cue (.72 meet) via PIPELINE TRACE.
+- data scientist: stranger split md5%5 unscored for v9; improve: add sj89 to EVAL_SETS.
+- AI engineer: acc2 hit "max 2 GPU sessions" pushing detect+unified together; improve: push unified only after v10a ends, or CPU-only detect.
+- ML engineer: no smoke needed (glob/dataset only); improve: log CANDS count (expect 6) in score job.
+- researcher: hypothesis v9 meet AUC < .78 refuted if all >= .78; improve: always include ident control in same run.
+- scientist: claim only training finished; nothing proven on AUC/gaze.
