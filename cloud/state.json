@@ -1,6 +1,7 @@
 {
  "watch": [
   "KUSER2/eyelock-resynth-v10a",
+  "KUSER3/eyelock-unified-eval3",
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
@@ -36,11 +37,11 @@
   "AI trainer/tuner": "PASS: no training; v9 ckpts are best-by-val flow_seed9/10/11_best.pt, will be labelled best-ckpt optimistic; 23000 it ended without NaN",
   "AI scientist": "PASS: tests whether v9 (SJ_P .7/.85, MAX_FLOW 12) beats cx3 meet AUC .78 and gaze 5.6/6.5; refuted if all six v9 >= .78 meet or gaze not under 5.3 mpii",
   "data scientist": "PASS: eval sets mpii, sj40, sj89 are person-disjoint held-out; stranger split md5(pid)%5==0 never trained; matched real/edited classes in eval-bundle",
-  "AI engineer": "PASS: blocks acc2 limit of 2 GPU sessions by using acc3 (0 running); kernel id rewritten KUSER2->KUSER3 by sed, status polled 20x15s per dataset, push.txt logs result",
-  "ML engineer": "PASS: smoke skipped because code is byte-identical to kernel_acc2 pushed 19:05 on acc2 and only account ids change; log verifies 11 datasets ready",
+  "AI engineer": "PASS: acc3eval log shows bundle create failed ('Skipping folder bench/models_ours...', 986M); fix = --dir-mode zip, and status loop up to 40x15s; other 10 datasets already ready on acc3",
+  "ML engineer": "PASS: smoke skipped: kernel_acc2 code byte-identical (pushed 19:05 acc2), only dataset copy + account id changed; push.txt must show no 'not valid dataset sources' line (was 1 in 2210 run)",
   "researcher": "PASS: compares v9a-c vs v8b1 (.84-.89 meet) and cx3 .78 with ident control ~.72 meet in same run; real-vs-real ~0.5 control retained",
   "scientist": "PASS: claims limited to copy+launch; no AUC/gaze claim made until score.json read; what is NOT proven: v9 gain and stranger generalisation (3 of 11 sets)"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261229-2210-acc3eval"
+ "gate_job": "20261229-2250-acc3bundle"
 }
