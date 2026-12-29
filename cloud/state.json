@@ -2,8 +2,9 @@
  "watch": [],
  "wake_at": null,
  "handled_wake": "2026-12-29 11:45 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
- "phase": "29 Dec 12:00: v8 gaze + detect v15 scored (v8_scored.md). Detector AUC 0.99 raw / 0.79 meet for flowcx3gn; v8 ckpts not detect-scored",
+ "phase": "29 Dec 12:00: v8 scored (best v8b1 mpii 4.95 / sj40 5.08); next v9 (SJ_P .7/.85) + v8 detect",
  "next_actions": [
+  "PRIORITY 29 Dec 12:00 UTC (session Claude): all 8 GPU slots idle - fill now, parallel. (1) acc1/3/4: launch v9 = v8b1 recipe (LOOKS_ONLY sx,gi,tg, MAX_FLOW 12) with SJ_P .7 / .85 per cfg pair, HOURS 5, PREFETCH 8, INIT_CKPT v8b1 best for one cfg per kernel and scratch for the other; add nvidia-smi util log every 60 s. Rationale: SJ_P .5 runs (a1,b1) beat SJ .25 and control c0 by 0.3-0.7 deg on sj40+mpii, so the data share is the lever. (2) acc2: detect-score v8b1/v8a1/v8c1 (raw+meet) and run sj89 stranger eval. Normal 9-role gate applies.",
   "Detect-score v8b1 (and v8a1/c1) with eyelock-detect on acc2 (needs gate+smoke rule); main gap is detector AUC (meet 0.79 vs 0.5), not gaze.",
   "Then sj89 + stranger eval; shyam/video/stress cards empty - investigate.",
   "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO.",
