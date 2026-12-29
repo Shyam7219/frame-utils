@@ -1,13 +1,15 @@
 {
  "watch": [
   "KUSER1/eyelock-flow-v9a",
+  "KUSER2/eyelock-detect",
   "KUSER3/eyelock-flow-v9b",
   "KUSER4/eyelock-flow-v9c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 11:52 UTC 1/eyelock-flow-v9a: None -> QUEUED; 3/eyelock-flow-v9b: None -> QUEUED; 4/eyelock-flow-v9c: None -> QUEUED",
+ "handled_wake": "2026-12-29T11:53:35Z",
  "phase": "29 Dec 12:15: v9 launched (SJ_P .7/.85, 3 seeds, 5h, scratch); next: detect-score v8 ckpts on acc2, sj89 stranger eval",
  "next_actions": [
+  "29 Dec 13:00: detect kernel v8-scoring launched on acc2 (fixed detect.py override). On COMPLETE: fetch eyelock-detect output to $OUT, write v8 meet/raw AUC table, review.",
   "v9 LAUNCHED 29 Dec 12:15 on acc1/3/4 (v9a/b/c, cfg0 SJ_P .7, cfg1 .85, MAX_FLOW 12, seed 9/10/11, 5h, scratch init). On COMPLETE: fetch to $OUT/<slug>/cfg$k, score unified-eval, compare vs v8b1.",
   "Shyam 29 Dec: run the 9-role review (BRAIN.md rule) on v8 + detect v15 now, and on every later step incl. failures; feed fixes into v9/v10 specs.",
   "acc2 idle: detect-score v8b1/v8a1/v8c1 (raw+meet) with eyelock-detect (cx8 dataset already exists), then sj89 stranger eval; shyam/video/stress cards empty - investigate. Needs fresh gate_job.",
@@ -25,16 +27,16 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
  ],
  "gate": {
-  "mathematician": "PASS: v8 table CIs by person (mpii 4.95 [4.35,5.59], sj40 5.08 [4.36,5.79]); v9 = 3 seeds x SJ_P .7/.85 so each arm has n=3 replicates; loss weights unchanged (W_GAZE 5, W_ADV .05)",
-  "architect": "PASS: model class unchanged (v3 FlowNet, 6.8 ms/frame CPU measured vs 33 ms budget), ONNX export path untouched, no new dependency",
-  "AI trainer/tuner": "PASS: SELFTEST=1 probe kept, ADV_START 2000, LR 1e-3 as v8 (no collapse in v8: d_real~.5), best-ckpt picked on VAL p11,p12 not test; scratch init (no INIT_CKPT in train_flow.py) so no copy-collapse",
-  "AI scientist": "PASS: tests whether SJ share (.5 beat .25 by 0.3-0.7 deg on sj40+mpii in v8) keeps helping at .7/.85; serves gaze <=3 deg goal; detector gap (meet 0.79) handled separately by detect-score of v8 ckpts",
-  "data scientist": "PASS: person-disjoint split unchanged (VAL p11,p12; md5 stranger rule for new sets), LOOKS_ONLY sx,gi,tg keeps estimated labels from driving gaze; caveat: SJ is one source so high SJ_P may overfit sj, hence mpii (out-of-domain) is the deciding metric",
-  "AI engineer": "PASS: make_driver2 regenerated 3 drivers; diff vs v8b driver after stripping env dict is byte-identical (checked True); datasets attached 6 per account same as v8; gate_job=20261229-1215-v9launch; no secrets in git grep",
-  "ML engineer": "PASS: smoke skipped by rule: code byte-identical to v8 (verified), only env values changed (SJ_P .7/.85, MAX_FLOW 12, SEED 9/10/11, HOURS 5); v8 ran 3 h without NaN on same code",
-  "researcher": "PASS: compared to v8b1 (sj40 5.08, mpii 4.95), v8c0 control (5.81/5.61) and v3 (6.47/5.61); hypothesis: SJ_P .7/.85 gives sj40 <=5.0 AND mpii <=4.9; refuted if mpii worsens >0.3 deg vs v8b1; best-ckpt = optimistic",
-  "scientist": "PASS: claim limited to gaze; NOT proven: detector AUC of v8/v9 ckpts (v15 scored only cx3gn: raw .99, meet .79), shyam/video/stress cards empty, no live test; CIs overlap between v8 arms"
+  "mathematician": "PASS: eval-only rerun reuses detect v15 stats (5 folds, 80 people, bootstrap 1000); controls real-vs-real .487/.506 in the same run will be compared to 8 v8 rows",
+  "architect": "PASS: no model/pipeline change, only evaluation candidate list; v3 ref 6.8 ms/frame CPU unchanged vs 33 ms budget",
+  "AI trainer/tuner": "PASS: no training; ckpts are best-by-VAL (p11,p12) from v8, flagged best-ckpt optimistic; 0 new updates so no collapse risk",
+  "AI scientist": "PASS: targets measured cue meet AUC .79 (cx3gn) and tests if v8 ckpts (gaze 4.95-5.6) lower it toward 0.5; serves undetectable goal",
+  "data scientist": "PASS: same person-disjoint 80-person eval set as v15, matched real/edited classes, v8 ckpts never trained on eval people (md5 rule)",
+  "AI engineer": "PASS: root cause found in log reading: detect.py line 63 override forced 3 candidates; fix `not _V4` (1 line, diff checked); dataset eyelock-eval-cx8 already READY with 8 ckpts (cx8_files.txt); expect 10 candidate rows",
+  "ML engineer": "PASS: smoke exemption: no train code changed, 1-line eval selector edit; kernel v15 ran exit=0 on same code otherwise; success check = 8 new rows in log",
+  "researcher": "PASS: hypothesis v8 ckpts meet AUC < .79 vs previous best cx3gn .79/.80 and ident .72; refuted if all v8 rows >= .78; controls included",
+  "scientist": "PASS: claims limited: v15 did NOT score v8 (documented in v8_scored.md); no AUC claimed for v8 until this run; CIs from bootstrap 1000"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261229-1215-v9launch"
+ "gate_job": "20261229-1300-detectv8"
 }
