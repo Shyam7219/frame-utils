@@ -1,0 +1,3 @@
+The following are not valid dataset sources and could not be added to the kernel: ['KUSER3/eyelock-eval-bundle']
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/KUSER3/eyelock-unified-eval3
+KUSER3/eyelock-unified-eval3 has status "KernelWorkerStatus.QUEUED"

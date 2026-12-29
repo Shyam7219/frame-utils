@@ -1,0 +1,5 @@
+Dataset URL: https://www.kaggle.com/datasets/KUSER2/eyelock-eval-cx
+License(s): other
+Downloading eyelock-eval-cx.zip to /tmp/c_eyelock-eval-cx
+  0%|          | 0.00/405k [00:00<?, ?B/s]100%|██████████| 405k/405k [00:00<00:00, 10.1MB/s]
+

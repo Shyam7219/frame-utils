@@ -1,0 +1,8 @@
+Dataset creation error: Please upload at least one file
+Skipping folder: bench; use '--dir-mode' to upload folders
+Skipping folder: models_ours; use '--dir-mode' to upload folders
+Skipping folder: benchdata; use '--dir-mode' to upload folders
+Skipping folder: proto; use '--dir-mode' to upload folders
+Skipping folder: logs; use '--dir-mode' to upload folders
+Skipping folder: data_raw; use '--dir-mode' to upload folders
+Skipping folder: train; use '--dir-mode' to upload folders
