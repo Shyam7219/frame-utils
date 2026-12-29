@@ -1,14 +1,13 @@
 {
  "watch": [
-  "KUSER1/eyelock-flow-v9a",
   "KUSER2/eyelock-resynth-v10a",
-  "KUSER3/eyelock-flow-v9b",
-  "KUSER4/eyelock-flow-v9c"
+  "KUSER3/eyelock-flow-v9b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29T18:32:57Z",
- "phase": "29 Dec 18:50: v10a (acc2, resynth INIT v8b0, ADV/GRAIN 1h ablation) launching; v9 running",
+ "handled_wake": "2026-12-29 18:39 UTC 1/eyelock-flow-v9a: RUNNING -> COMPLETE; 2/eyelock-resynth-v10a: None -> QUEUED; 4/eyelock-flow-v9c: RUNNING -> COMPLETE",
+ "phase": "29 Dec 21:50: v9a/v9c COMPLETE (5h, 23000 it, logs fetched, no score yet); v9b running; v10a queued; acc1/acc4 free",
  "next_actions": [
+  "v9a/c UNSCORED: ckpts only in kernel outputs. Write job: kg kernels output for KUSER1/v9a, KUSER4/v9c (keep .pt), re-upload as dataset eyelock-eval-cx9 version (same script), add to kernel_acc2 dataset_sources + EVAL_CANDS, run unified-eval + detect (meet AUC vs v8 .84-.89, cx3 .78). Needs fresh gate_job. Then use freed acc1/acc4 for 1h ablations (W_ADV, grain) or PIPELINE TRACE.",
   "On v10a COMPLETE: fetch to $OUT/<slug>/cfg$k, run eyelock-detect on both ckpts (meet AUC), compare vs v8 .84-.89; then decide 5h run.",
   "PIPELINE TRACE (top after acc2): identity pipeline (no gaze change) is detected at 0.81 raw / 0.72 meet, so crop->normalise->paste-back itself leaves a cue. Diagnose on acc2 CPU: AUC of each sub-step alone (FAZE warp round-trip only, resize only, paste with feather only, colour/uint8 rounding) vs real; fix the worst (e.g. paste only the changed mask region at native res, Lanczos/area resampling, wider feather, no double quantisation). Target ident meet <=0.55.",
   "29 Dec 14:40 v8 scored (logs/research_r11/v8_detect.md): meet AUC 0.84-0.89 > flowcx3 0.78, no gain. acc2 free: needs code smoke (in-kernel scoring + W_ADV/grain ablation, 1h), gate_job fresh. Waiting v9 (acc1/3/4).",

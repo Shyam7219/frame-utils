@@ -31,3 +31,14 @@
 - ML engineer: smoke is only first 200 it log; improve: check log at +15 min.
 - researcher: control for W_ADV vs W_GRAIN is one run each, no seed repeat; improve: repeat winner with 2 seeds.
 - scientist: nothing claimed; AUC 0.5 and gaze 3 deg remain unproven.
+
+## 29 Dec 21:50 v9a/v9c complete (unscored)
+- mathematician: train logs only (l1 .124-.133, lpips .073-.086 at it 23000); no held-out metric, so no ranking possible; improve: score with >=3 bootstrap CIs.
+- architect: no latency change; improve: none until a ckpt beats cx3.
+- AI trainer: all 4 cfgs converged similarly (flow_px ~.60-.62), SJ_P .7 vs .85 shows no train-loss gap; improve: stop 5 h scratch repeats, ablate realism terms 1 h.
+- AI scientist: v8 showed gaze-only gains leave meet AUC .84-.89; v9 same objective so expect same; improve: prioritise PIPELINE TRACE (ident meet .72 -> <=.55).
+- data scientist: stranger split md5%5 still unscored for v9; improve: include sj89 in score job.
+- AI engineer: fetch job copies only json/md so .pt stayed in kernel output; improve: re-upload within same job as dataset version.
+- ML engineer: v9 had no in-kernel scoring, a wasted round (~1 h); improve: add score.json to driver before next launch.
+- researcher: hypothesis v9 meet AUC < .78 (cx3); refuted if >= .78.
+- scientist: claim only 'v9a/c finished training'; nothing proven on AUC or gaze.
