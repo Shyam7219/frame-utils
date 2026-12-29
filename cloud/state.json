@@ -45,5 +45,5 @@
   "scientist": "PASS no result claimed yet; only scoring of 6 ckpts launched; numbers with 95% CIs reported after fetch, mpii out-of-domain required for promotion, live use and other people not proven"
  },
  "review": "v7 launch chain reviewed: init ds -> drivers -> push; risk: init ckpt MAX_FLOW assumed 8 (strict load)",
- "gate_job": "20261229-0940-v8-score"
+ "gate_job": "20261229-0955-v8-score"
 }
