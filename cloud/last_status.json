@@ -1,5 +1,6 @@
 {
- "1/eyelock-flow-v9a": "RUNNING",
+ "1/eyelock-flow-v9a": "COMPLETE",
+ "2/eyelock-resynth-v10a": "QUEUED",
  "3/eyelock-flow-v9b": "RUNNING",
- "4/eyelock-flow-v9c": "RUNNING"
+ "4/eyelock-flow-v9c": "COMPLETE"
 }
