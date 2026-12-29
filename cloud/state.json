@@ -2,12 +2,15 @@
  "watch": [
   "1/eyelock-flow-v8a",
   "3/eyelock-flow-v8b",
-  "4/eyelock-flow-v8c"
+  "4/eyelock-flow-v8c",
+  "2/eyelock-unified-eval",
+  "2/eyelock-detect"
  ],
  "wake_at": null,
  "handled_wake": "2026-12-29T05:38:25Z wake: acc2 is idle -> launch the gated acc2 scoring job now (v6d/e/f + v7a/b/c best ckpts -> unified-eval + detect, adapters.py on main loads resynth) + pilot CPU reruns (DIRL downscale, UTMV transform) with the new person-split stranger-eval rule",
  "phase": "29 Dec: v8 launched (6 cfgs); acc2 scoring pending",
  "next_actions": [
+  "NOTE: cx7 has only v6d/e ckpts (v6f missing: acc4 download failed in job; retry v6f later). Scoring kernels pushed on acc2 (unified-eval v12, detect v14), now in watch.",
   "20261229-0600-v6def-score pushed (cx7 dataset + acc2 unified-eval + detect for v6d/e/f). Watch acc2; when COMPLETE fetch outputs, compare, email Shyam. v7 adapter still TODO. v8 watch continues.",
   "v8 LAUNCHED 29 Dec 05:40 UTC (acc1 v8a, acc3 v8b, acc4 v8c; all QUEUED at push; plan in earlier text: a0 SJ_P .25 | a1 .5 | b0/b1 LOOKS_ONLY sx,gi,tg | c0 control USE_SJ 0 | c1 SJ_P .25 MAX_FLOW 12; base v6a0 env, SEED 8, W_GAZE 5). On first RUNNING check logs for 'SJ 1133 @' and '[speed]'. When COMPLETE: unified-eval (sj40, mpii, shyam) + detect on acc2; promote only if sj40 gaze <=5.0 (v3 6.47). STILL TODO (not done this wake): acc2 gated scoring job for v6d/e/f + v7a/b/c ckpts (needs eval-code dataset update from main, adapters arch=resynth) and pilot CPU reruns (DIRL downscale, UTMV transform); email Shyam after results.",
   "STRANGER EVAL RULE (user 29 Dec: goal must hold for strangers): (1) every new dataset (DIRL, UTMV, AVA, CelebAGaze, later Gaze360/IVGaze) is split BY PERSON with a fixed hash (md5(pid)%5==0 -> eval-only, ~20%); eval people NEVER enter training, sampling or the D real pool; write the eval id list to logs/research_r14/heldout_<name>.txt (ids only, no images). (2) widen sj40 to all 89 held-out sh* people (sj89) once v8 is scored, keep sj40 numbers for comparison. (3) every scorecard reports per-source held-out gaze (mean abs deg + 95% CI): sj89, mpii, shyam, + each new eval split; plus detector meet AUC per source. (4) promotion needs improvement on an OUT-OF-DOMAIN set (mpii or a new-dataset split), not only on sj (same capture as SJ training). (5) live app gets nothing without Shyam's live test.",
