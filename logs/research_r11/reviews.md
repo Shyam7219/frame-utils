@@ -20,3 +20,14 @@
 - ML engineer: do smoke for INIT_CKPT/in-kernel scoring before v10.
 - researcher: control shows detector OK; refute test: if grain-match ablation leaves meet >0.85 then texture is not the cue.
 - scientist: claim only "v8 no improvement"; not proven that v9 (scratch, SJ_P .7/.85) differs.
+
+## 29 Dec 18:50 v10a launch (acc2 unblock)
+- mathematician: no result yet; limit = 1 h run gives few ADV steps after ramp; improve: judge on >=3 bootstrap CIs, ADV_START 500 -> ramp ends it 1500.
+- architect: syn head ONNX export unverified; improve: export check <=33 ms before any promotion.
+- AI trainer: no in-kernel scoring in this run; improve: add score.json to driver (saves ~1 round).
+- AI scientist: pipeline-trace shows identity paste at .72 meet, so model change may not be enough; improve: run PIPELINE TRACE diag next, target ident <=.55.
+- data scientist: sj89 stranger eval still not run; improve: add it to the detect job.
+- AI engineer: acc2 sat idle 4 h because blocker note was wrong; improve: verify claims in code (grep) before deferring, 1 min.
+- ML engineer: smoke is only first 200 it log; improve: check log at +15 min.
+- researcher: control for W_ADV vs W_GRAIN is one run each, no seed repeat; improve: repeat winner with 2 seeds.
+- scientist: nothing claimed; AUC 0.5 and gaze 3 deg remain unproven.
