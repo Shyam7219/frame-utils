@@ -1,0 +1,40 @@
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.143,
+      "r": 0.
+
+(exit 0, 111s)
+>> compare mf5_acc1 flow3gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 flowcx3gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v8a0gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v8a1gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v8b0gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v8b1gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v8c0gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
+>> compare mf5_acc1 v8c1gn --sets mpii,shyam,video,stress,sj40 --per 100
+{}
+
+(exit 0, 0s)
