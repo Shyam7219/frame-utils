@@ -5,7 +5,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29T19:21:25Z",
+ "handled_wake": "2026-12-29 19:41 UTC 2/eyelock-resynth-v10a: QUEUED -> RUNNING; 3/eyelock-unified-eval3: None -> QUEUED",
  "phase": "v9 scoring: unified-eval3 pushed on acc3 (all 11 datasets attached); detect+v10a on acc2",
  "next_actions": [
   "29 Dec 23:00: unified-eval3 on acc3 pushed (in watch). acc1 and acc4 STILL IDLE: (1) acc1 PIPELINE TRACE diag code not yet written (needs per-substep identity AUC script + kernel); (2) acc4 v10b needs datasets gazenet/eott/lppairs/columbia/saccadejs/eval-cx8 copied to acc4 (same copy method as 20261229-2210-acc3eval; use --dir-mode zip for folder datasets). Gate each.",
@@ -30,7 +30,8 @@
   "28 Dec v6 per-cfg (refetch 1640): W_SPEC 1 (cfg1) HURTS everywhere: sharp .29-.35 vs .44, eye width 1.8-2.1% vs 1.0-1.1%, probe meet .77-.78 vs .70-.74 -> drop W_SPEC. Earlier v6 table = cfg0 for a,c (the good ones), cfg1 for b. v6b cfg0 has NO log (crashed? check). v7a init = v6c cfg0 best = correct choice.",
   "28 Dec pilot CelebAGaze: kernel COMPLETE but blocked (\"eyelock-celebagaze dataset not attached\"); needs dataset attach in kernel metadata then rerun. eyelock-detect + unified-eval now RUNNING on acc2.",
   "28 Dec v6 unified-eval fetched: no v6 ckpt beats v3 on gaze (see logs/research_r11/v6_unified_eval.md). Waiting on v6d/e/f + v7a/b/c.",
-  "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched."
+  "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched.",
+  "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake."
  ],
  "gate": {
   "mathematician": "PASS: scoring-only copy job; no new maths, reuses scorecard bootstrap CIs on 100 frames x5 sets, 11 datasets copied byte-for-byte so metrics identical to acc2 run",
