@@ -2,12 +2,15 @@
  "watch": [
   "KUSER2/eyelock-resynth-v10a",
   "KUSER3/eyelock-unified-eval3",
-  "KUSER2/eyelock-detect"
+  "KUSER2/eyelock-detect",
+  "KUSER4/eyelock-resynth-v10b",
+  "KUSER1/eyelock-resynth-v10c"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-29 20:01 UTC 2/eyelock-detect: QUEUED -> RUNNING",
+ "handled_wake": "2026-12-29T20:08:20Z",
  "phase": "v9 scoring: unified-eval3 pushed on acc3 (all 11 datasets attached); detect+v10a on acc2",
  "next_actions": [
+  "29 Dec 23:30 brain: v10b (acc4) + v10c (acc1) launching via job 20261229-2330-v10bc (in watch). STILL TODO: PIPELINE TRACE diag code (per-substep identity AUC) not written; feathered paste-back is NOT implemented in train code (needs code change). On v10b/c COMPLETE fetch to $OUT/<slug>/cfg$k and compare cue_sharp/meet AUC vs v10a.",
   "STILL IDLE 29 Dec 20:10 UTC (session Claude): acc1 and acc4 have had nothing running since ~18:40 UTC. Items (2) acc1 PIPELINE TRACE diag and (3) acc4 v10b resynth ablation from the 19:25 action are NOT launched - launch both on this wake (write the diag script if needed; v10b = copy of v10a driver with W_GRAIN 2 + feathered paste-back env). Gate 9/9 each. Do not just ack.",
   "29 Dec 23:00: unified-eval3 on acc3 pushed (in watch). acc1 and acc4 STILL IDLE: (1) acc1 PIPELINE TRACE diag code not yet written (needs per-substep identity AUC script + kernel); (2) acc4 v10b needs datasets gazenet/eott/lppairs/columbia/saccadejs/eval-cx8 copied to acc4 (same copy method as 20261229-2210-acc3eval; use --dir-mode zip for folder datasets). Gate each.",
   "FILL FREE SLOTS NOW 29 Dec 19:25 UTC (session Claude): acc1/3/4 are idle while acc2 queues 2 jobs (max 2 sessions). Don't serialise on acc2. (1) acc3: copy eyelock-eval-cx9 to acc3 (same method as 20261228-1720-sjcopy) and run the unified-eval kernel there (mpii, sj40, sj89) for v9{a,b,c}{0,1} - no waiting for acc2. (2) acc1: write + run PIPELINE TRACE diag (per-substep identity AUC; 1 GPU or CPU) - this is the top lever for the detector. (3) acc4: 1 h resynth ablation v10b = v10a recipe with W_GRAIN 2 + feathered paste-back, INIT v8b0, so realism has 2 parallel arms. Gate 9/9 each.",
@@ -35,16 +38,16 @@
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake."
  ],
  "gate": {
-  "mathematician": "PASS: scoring-only copy job; no new maths, reuses scorecard bootstrap CIs on 100 frames x5 sets, 11 datasets copied byte-for-byte so metrics identical to acc2 run",
-  "architect": "PASS: no pipeline change; 6 v9 flow ckpts ~587 KB each, flow ONNX 6.8 ms/frame CPU vs 33 ms budget, no new dependency",
-  "AI trainer/tuner": "PASS: no training; v9 ckpts are best-by-val flow_seed9/10/11_best.pt, will be labelled best-ckpt optimistic; 23000 it ended without NaN",
-  "AI scientist": "PASS: tests whether v9 (SJ_P .7/.85, MAX_FLOW 12) beats cx3 meet AUC .78 and gaze 5.6/6.5; refuted if all six v9 >= .78 meet or gaze not under 5.3 mpii",
-  "data scientist": "PASS: eval sets mpii, sj40, sj89 are person-disjoint held-out; stranger split md5(pid)%5==0 never trained; matched real/edited classes in eval-bundle",
-  "AI engineer": "PASS: acc3eval log shows bundle create failed ('Skipping folder bench/models_ours...', 986M); fix = --dir-mode zip, and status loop up to 40x15s; other 10 datasets already ready on acc3",
-  "ML engineer": "PASS: smoke skipped: kernel_acc2 code byte-identical (pushed 19:05 acc2), only dataset copy + account id changed; push.txt must show no 'not valid dataset sources' line (was 1 in 2210 run)",
-  "researcher": "PASS: compares v9a-c vs v8b1 (.84-.89 meet) and cx3 .78 with ident control ~.72 meet in same run; real-vs-real ~0.5 control retained",
-  "scientist": "PASS: claims limited to copy+launch; no AUC/gaze claim made until score.json read; what is NOT proven: v9 gain and stranger generalisation (3 of 11 sets)"
+  "mathematician": "PASS: ablation grid W_GRAIN 2.0 and 4.0 (acc4), 1.0 with W_ADV .05 or .1 (acc1) vs v10a 0.5/2.0; loss weights within 8x of the proven W_GRAIN .5 range; judged on in-kernel held-out p11,p12 val",
+  "architect": "PASS: same ResynthNet as v10a, flow ONNX 6.8 ms/frame CPU vs 33 ms budget; no new dependency, only env weights change",
+  "AI trainer/tuner": "PASS: INIT v8b0 best ckpt, LR 5e-4, 1 h per cfg, SELFTEST=1 copy-collapse probe on, D_START 300; best ckpt chosen on val not test, labelled best-ckpt optimistic",
+  "AI scientist": "PASS: targets measured sharpness/grain cue (identity pipeline 0.81 raw / 0.72 meet AUC); goal meet AUC 0.5; v10b/c beat v10a if grain cue AUC closer to .5 at gaze <=3.7 deg",
+  "data scientist": "PASS: person-disjoint VAL p11,p12, md5(pid)%5==0 stranger split never trained; sj data USE_SJ with LOOKS_ONLY sx,gi,tg matched classes",
+  "AI engineer": "PASS: acc1/acc4 hold gazenet, columbia, eott, lppairs, cgpairs, flow-init, saccadejs (copied 28 Dec); job copies eval-cx8 (INIT ckpt) with --dir-mode zip and waits ready 30x15 s; python asserts 1 regex hit per env key",
+  "ML engineer": "PASS: smoke skipped: training code byte-identical to v10a (QUEUED/RUNNING on acc2 since 18:55), only env values W_GRAIN/W_ADV/SEED changed",
+  "researcher": "PASS: hypothesis = stronger grain/adv weight lowers sharpness cue; refuted if cue_sharp_auc not below v10a or meet AUC >= .84 (v8); controls real-vs-real ~.5 and identity .72 meet kept",
+  "scientist": "PASS: claim limited to launching 4 one-hour ablations; NOT proven: any AUC gain, stranger generalisation, user camera; feathered paste-back env does not exist in code so v10b tests grain/adv only"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261229-2250-acc3bundle"
+ "gate_job": "20261229-2330-v10bc"
 }

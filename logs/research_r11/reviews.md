@@ -64,3 +64,14 @@
 - ML engineer: copy 11 datasets took ~15 min; improve: skip datasets <5 MB re-downloads via a shared stage dataset.
 - researcher: hypothesis v9 meet AUC<.78 still open.
 - scientist: nothing proven; only infrastructure done.
+
+## 29 Dec 23:30 launch review (v10b/v10c)
+- mathematician: only 4 cfgs, one seed each, no CI on 1 h ablations; run 2 seeds for winner.
+- architect: no latency change; keep <=33 ms.
+- trainer: idle acc1/acc4 for ~5 h cost GPU time; launch within 1 wake.
+- AI scientist: feathered paste-back (identity AUC .72 meet) untested; implement as env PASTE_FEATHER.
+- data scientist: eval-cx8 copy needed per account; pre-copy to all accounts.
+- AI engineer: diag script missing; write per-substep AUC kernel.
+- ML engineer: env-only changes skip smoke; ok.
+- researcher: compare vs v10a cue_sharp_auc, not only meet AUC.
+- scientist: no claim until score.json read.
