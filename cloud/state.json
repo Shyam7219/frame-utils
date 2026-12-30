@@ -1,12 +1,15 @@
 {
  "watch": [
   "KUSER2/eyelock-detect",
-  "KUSER2/eyelock-unified-eval"
+  "KUSER2/eyelock-unified-eval",
+  "KUSER1/eyelock-resynth-v11a",
+  "KUSER4/eyelock-resynth-v11b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 04:00 UTC 2/eyelock-detect: None -> RUNNING; 2/eyelock-unified-eval: None -> COMPLETE; 3/eyelock-pipeline-trace: None -> COMPLETE",
- "phase": "30 Dec 04:55 brain: trace done (no significant cue); v10 scoring failed (adapter lacked ResynthNet); fix pushed, rescoring",
+ "handled_wake": "2026-12-30 04:20 UTC 2/eyelock-detect: RUNNING -> COMPLETE; 2/eyelock-unified-eval: COMPLETE -> RUNNING; IDLE HEARTBEAT: 7/8 GPU slots free for 40 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now",
+ "phase": "30 Dec 05:00 brain: launched v11a(acc1)/v11b(acc4) 1h ablations with SCORE_AFTER=1 (job 20261230-0500-v11score); v10 rescoring still RUNNING on acc2",
  "next_actions": [
+  "30 Dec 05:00: v11a/b pushed. Check cloud/results/20261230-0500-v11score.log (gen.txt, push status). On COMPLETE fetch cfg0/cfg1 score.json to $OUT/<slug>/cfg$k, write logs/research_r11/v11_scored.md + reviews.md line; if scoring crashed fix score_after. Also finish v10_scored.md when acc2 unified-eval COMPLETE. acc3 idle: next use it for a n>=600 trace or v11 winner.",
   "30 Dec 04:55: job 20261230-0455-v10fix pushed (adapter arch=resynth + kernel_acc2 retry). On COMPLETE fetch KUSER2/eyelock-unified-eval, write v10_scored.md. TRACE RESULT: identity pipeline meet AUC 0.574 [.48,.73] vs real-vs-real 0.594; NOT 0.72; n=122,5 people, too small to separate variants; truncation fix not proven. Next: larger trace (n>=600) only if cheap; main lever = train with SCORE_AFTER=1 1h ablations on idle acc1/acc4 (copy eval-bundle first).",
   "30 Dec 04:30: trace pushed on acc3 (job 20261230-0430-trace3). On COMPLETE read trace/pipeline_trace.json verdict. acc1/acc4 idle: copy eval-bundle+datasets, launch SCORE_AFTER=1 1h ablations (make_driver2) with gate.",
   "CODE READY 30 Dec (session Claude, main 4f02117) - the two blockers are gone. (A) IN-KERNEL SCORING: build every next training driver with SCORE_AFTER=1 and add eyelock-eval-bundle to EXTRA_DS (copy eyelock-eval-bundle to that account first if missing, same method as the acc3 copy); e.g. SCORE_AFTER=1 ENV0=... ENV1=... KUSER=KUSERn KSLUG=... EXTRA_DS=<usual>,eyelock-eval-bundle python proto/r14_resynth/make_driver2.py ACC SEED HOURS (same for proto/r13_flow). After training, each cfg writes /kaggle/working/cfg{k}/score.json: gaze.mpii/sj40 (sted abs mean + people CI), detect.raw/meet AUC [CI], detect_heldout (mpii p11-p14 + columbia id%5==0 when CX_P>0), plus score_unified/ and score_detect/ dirs. Adds ~35-45 min after HOURS (knobs SCORE_PER=60, SCORE_EVAL_MIN=15, SCORE_DET_MIN=25, SCORE_MAX_MIN=45, SCORE_IDENT=1 adds the identity control). Fetch must keep cfg0/cfg1 dirs. No sj89 (sh* people are patches only). (B) PIPELINE TRACE on acc1: kernel dir proto/kaggle_eval/kernel_trace (id KUSER1/eyelock-pipeline-trace, GPU; datasets eyelock-eval-bundle, eval-code, eval-extra, columbia, eott - copy the 3 eval datasets to acc1 first, or retarget the id to KUSER3 where they already exist). Output /kaggle/working/trace/pipeline_trace.json: raw+meet AUC [CI] for C0, C1_current, rt_linear_feather_rint (truncation fix), rt_linear_hard_rint, rt_cubic/lanczos_feather_rint, trunc_bias_only + verdict. Note: core.paste_back truncates float->uint8 (synthetic test: -0.225 grey-level bias vs -0.03 with rint) - prime suspect for ident 0.72. Smoke = first run (~30-45 min, mostly 7 detector runs). Gate 9/9 each.",
@@ -42,16 +45,16 @@
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake."
  ],
  "gate": {
-  "mathematician": "PASS: eval-only, no loss; reuses the unified-eval gaze (sted abs mean, people-level CI) already used for v9 (4.9-5.4 deg), 6 v10 ckpts x 5 sets x per=100",
-  "architect": "PASS: only the offline eval adapter changes; live path untouched; ResynthNet is the same class trained in r14, small 12/24/48 synth head, no new dependency",
-  "AI trainer/tuner": "PASS: 0 training steps; ckpts are the v10 best-by-val ckpts (6 files, 730 KB each), no test-based selection; BN in eval(), strict state_dict load will catch any key mismatch",
-  "AI scientist": "PASS: tests whether the v10 synth head (W_GRAIN 2 / adv) lowers meet AUC below flowcx3gn 0.78 and v9 0.84-0.96; serves goal AUC->0.5, gaze<=3 deg",
-  "data scientist": "PASS: same eval sets and person-disjoint split as the v9 scoring (mpii, sj40, shyam, video, stress), so v10 numbers are comparable one-to-one",
-  "AI engineer": "PASS: previous run log shows 6/6 'Unexpected key syn.*' load errors and compare output {}; fix = adapter builds ResynthNet when cfg.arch==resynth, kernel copies train_resynth.py from eval-code; no torch locally so smoke = the kernel run itself, error read from log",
-  "ML engineer": "PASS: code path changed in adapter only (not training code), so no 15-min smoke needed; the eval run is ~9 min (513 s last time) and acts as the smoke; syn applied after warp exactly as ResynthNet.forward",
-  "researcher": "PASS: hypothesis = v10 synth head lowers detector cue; refuted if meet AUC >= 0.78 (flowcx3gn); compares against flow3gn and flowcx3gn cards already in the same run; best ckpt per cfg, optimistic",
-  "scientist": "PASS: no claim yet; NOT proven: that adapter output equals training forward (equalised input for fields, raw for warp is the existing deploy convention), check output pixel diff vs warp-only >0"
+  "mathematician": "PASS: 4 cfgs W_ADV {.05,.1} x W_GRAIN {1,2} at 1 h, unchanged v10 loss scales (W_GAZE 5, W_FMAG .01); judged by in-kernel gaze sted CI (SCORE_PER=60) + AUC bootstrap CI, not train loss",
+  "architect": "PASS: r14 ResynthNet 12/24/48 head unchanged, v3 FlowNet 6.8 ms/frame on 2 CPU threads measured earlier; score_after only adds post-training code, no new live dependency",
+  "AI trainer/tuner": "PASS: INIT flow_v8b0_best.pt, LR 5e-4, 1 h = ~2k steps, ADV_START 500, SELFTEST=1 probe on, best ckpt picked on VAL p11,p12 (not test); score.json is computed on mpii/sj40 held out",
+  "AI scientist": "PASS: targets measured meet-codec AUC .78-.96 (v9) by varying adversarial/grain weight; refuted if held-out meet AUC stays >=.84 for all 4 cfgs; serves AUC->0.5 and gaze<=3 deg",
+  "data scientist": "PASS: person-disjoint: val=MPII p11,p12, score sets mpii p11-p14 + sj40 + Columbia id%5==0 (CX_VAL) never trained; real/edited matched per detect.py 5-fold by person",
+  "AI engineer": "PASS: eval-bundle copied acc3->acc1,acc4 and polled to ready; gen.txt shows make_driver2 output; cx8 already on acc1/4 from v10bc; fetch keeps cfg0/cfg1 dirs; score.json errors fail-soft",
+  "ML engineer": "PASS-with-caveat: train_resynth.py byte-identical to v10 runs (only env values + new score_after block, which is untested end-to-end on Kaggle); this 1 h run IS the smoke for scoring, with 25-45 min reserved so a scoring crash cannot lose ckpts",
+  "researcher": "PASS: compares vs v10c cx_gaze 1.51/cam_deg_meet 3.3 and v9 meet .84-.96, flowcx3gn .78; controls via SCORE_IDENT off (not run); any winner will be called best-ckpt, optimistic",
+  "scientist": "PASS: claims limited to 1 h ablation, n people per set small (mpii 4, sj40); trace showed identity meet .574 vs real .594 so detector cue is NOT shown to come from paste; promotion needs live test with user"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261230-0455-v10fix"
+ "gate_job": "20261230-0500-v11score"
 }
