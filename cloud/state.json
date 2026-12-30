@@ -6,9 +6,10 @@
   "KUSER4/eyelock-resynth-v11b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 04:20 UTC 2/eyelock-detect: RUNNING -> COMPLETE; 2/eyelock-unified-eval: COMPLETE -> RUNNING; IDLE HEARTBEAT: 7/8 GPU slots free for 40 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now",
+ "handled_wake": "2026-12-30 04:41 UTC 2/eyelock-unified-eval: RUNNING -> COMPLETE; 1/eyelock-resynth-v11a: None -> RUNNING; 4/eyelock-resynth-v11b: None -> RUNNING",
  "phase": "30 Dec 05:00 brain: launched v11a(acc1)/v11b(acc4) 1h ablations with SCORE_AFTER=1 (job 20261230-0500-v11score); v10 rescoring still RUNNING on acc2",
  "next_actions": [
+  "30 Dec 05:55: v10 detect rerun pushed on acc2 (job 20261230-0555-v10detect). On COMPLETE fetch KUSER2/eyelock-detect to $OUT/det, append AUC to v10_scored.md. Then fetch v11a/b cfg0/cfg1 score.json when they finish. acc3 idle: launch v10a0 5h long run (SCORE_AFTER=1) if v10 meet AUC <= .84, else v11 winner.",
   "30 Dec 05:00: v11a/b pushed. Check cloud/results/20261230-0500-v11score.log (gen.txt, push status). On COMPLETE fetch cfg0/cfg1 score.json to $OUT/<slug>/cfg$k, write logs/research_r11/v11_scored.md + reviews.md line; if scoring crashed fix score_after. Also finish v10_scored.md when acc2 unified-eval COMPLETE. acc3 idle: next use it for a n>=600 trace or v11 winner.",
   "30 Dec 04:55: job 20261230-0455-v10fix pushed (adapter arch=resynth + kernel_acc2 retry). On COMPLETE fetch KUSER2/eyelock-unified-eval, write v10_scored.md. TRACE RESULT: identity pipeline meet AUC 0.574 [.48,.73] vs real-vs-real 0.594; NOT 0.72; n=122,5 people, too small to separate variants; truncation fix not proven. Next: larger trace (n>=600) only if cheap; main lever = train with SCORE_AFTER=1 1h ablations on idle acc1/acc4 (copy eval-bundle first).",
   "30 Dec 04:30: trace pushed on acc3 (job 20261230-0430-trace3). On COMPLETE read trace/pipeline_trace.json verdict. acc1/acc4 idle: copy eval-bundle+datasets, launch SCORE_AFTER=1 1h ablations (make_driver2) with gate.",
@@ -45,16 +46,16 @@
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake."
  ],
  "gate": {
-  "mathematician": "PASS: 4 cfgs W_ADV {.05,.1} x W_GRAIN {1,2} at 1 h, unchanged v10 loss scales (W_GAZE 5, W_FMAG .01); judged by in-kernel gaze sted CI (SCORE_PER=60) + AUC bootstrap CI, not train loss",
-  "architect": "PASS: r14 ResynthNet 12/24/48 head unchanged, v3 FlowNet 6.8 ms/frame on 2 CPU threads measured earlier; score_after only adds post-training code, no new live dependency",
-  "AI trainer/tuner": "PASS: INIT flow_v8b0_best.pt, LR 5e-4, 1 h = ~2k steps, ADV_START 500, SELFTEST=1 probe on, best ckpt picked on VAL p11,p12 (not test); score.json is computed on mpii/sj40 held out",
-  "AI scientist": "PASS: targets measured meet-codec AUC .78-.96 (v9) by varying adversarial/grain weight; refuted if held-out meet AUC stays >=.84 for all 4 cfgs; serves AUC->0.5 and gaze<=3 deg",
-  "data scientist": "PASS: person-disjoint: val=MPII p11,p12, score sets mpii p11-p14 + sj40 + Columbia id%5==0 (CX_VAL) never trained; real/edited matched per detect.py 5-fold by person",
-  "AI engineer": "PASS: eval-bundle copied acc3->acc1,acc4 and polled to ready; gen.txt shows make_driver2 output; cx8 already on acc1/4 from v10bc; fetch keeps cfg0/cfg1 dirs; score.json errors fail-soft",
-  "ML engineer": "PASS-with-caveat: train_resynth.py byte-identical to v10 runs (only env values + new score_after block, which is untested end-to-end on Kaggle); this 1 h run IS the smoke for scoring, with 25-45 min reserved so a scoring crash cannot lose ckpts",
-  "researcher": "PASS: compares vs v10c cx_gaze 1.51/cam_deg_meet 3.3 and v9 meet .84-.96, flowcx3gn .78; controls via SCORE_IDENT off (not run); any winner will be called best-ckpt, optimistic",
-  "scientist": "PASS: claims limited to 1 h ablation, n people per set small (mpii 4, sj40); trace showed identity meet .574 vs real .594 so detector cue is NOT shown to come from paste; promotion needs live test with user"
+  "mathematician": "PASS: detect.py bootstrap by person, 5-fold; control C0 n=1218/80 people AUC .487 [.467,.507] gives CI width ~.04 so a v10 vs v9 gap >=.06 is resolvable",
+  "architect": "PASS: eval-only rerun, no live-path change; v3 FlowNet 6.8 ms/frame CPU still the live budget; no new dependency",
+  "AI trainer/tuner": "PASS: no training here; scores existing v10 best ckpts (selected on val p11,p12) so no new test-set selection; copy-collapse not applicable",
+  "AI scientist": "PASS: tests whether v10 gaze gain 3.55-3.83 deg came with meet AUC rise; serves AUC->0.5 and gaze<=3 deg goals",
+  "data scientist": "PASS: detect set = columbia+eott, 80 people, real/edited matched per person; same split as v9 rows so numbers are comparable",
+  "AI engineer": "PASS: log showed 6 'Unexpected key syn.*' errors; eval-code now has adapters arch=resynth (job 0455, ds_status ready); proof of new path = v10 rows return auc instead of error",
+  "ML engineer": "PASS-with-caveat: kernel code byte-identical to the failed run, only the eval-code dataset changed (env-only change, smoke skipped, stated); unified-eval already loaded these ckpts with the fixed adapters and gave 3.55-3.83 deg",
+  "researcher": "PASS: hypothesis v10 meet AUC < v9 .84-.96 (W_ADV); refuted if >= .84; compares vs flowcx3gn .993/.783, C0 .487, ident .81/.717; best-ckpt optimistic",
+  "scientist": "PASS: claim limited to gaze (mpii 3.55 best, no person CI); AUC for v10 unmeasured until this run; undetectability not proven"
  },
- "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261230-0500-v11score"
+ "review": "v10: gaze 3.55-3.83 mpii (v9 4.86); detect failed on arch mismatch, rerun launched; no AUC claim.",
+ "gate_job": "20261230-0555-v10detect"
 }

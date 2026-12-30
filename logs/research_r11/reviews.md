@@ -141,3 +141,14 @@
 - ML engineer: acc3 idle; improve: fill it with n>=600 trace.
 - researcher: compare to v10c cx_gaze 1.51, meet .78-.96; no identity control run.
 - scientist: nothing claimed yet.
+
+## 30 Dec 05:50 v10 scoring (unified OK, detect failed)
+- mathematician: gaze means over 400/152 frames without person-level CI; add person bootstrap (n people>=20) before claiming 3.6 vs 3.8 differences.
+- architect: detect kernel loads adapters from eval-code dataset snapshot, so a dataset fix needs a detect re-push; add a load-smoke of one ckpt at kernel start (fail in 1 min, not 19).
+- AI trainer/tuner: v10a0 best (3.55); gap to 3.0 floor 0.55 deg; try longer run on a0 config (W_ADV .05) 5 h.
+- AI scientist: gaze gain is real vs v9 (-1.3 deg) but detectability unknown; v11 W_ADV/W_GRAIN grid tests that.
+- data scientist: mpii/sj40 are eval-only splits; ok. add sj stranger split md5%5==0 to detect for promotion rule.
+- AI engineer: 6/6 v10 detect rows errored = arch mismatch; fix was pushed for unified only; re-push detect (done in job 0555).
+- ML engineer: no smoke for detect after adapters change; the failed run cost ~19 min GPU on acc2.
+- researcher: hypothesis for rerun: v10 meet AUC < v9 (.84-.96) because W_ADV; refuted if >= .84.
+- scientist: only gaze is proven; AUC for v10 is NOT measured.
