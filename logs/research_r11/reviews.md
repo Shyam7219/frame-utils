@@ -262,3 +262,14 @@
 - ML engineer: smoke exit 0, code unchanged for 1h run.
 - researcher: compare to v9b0 meet AUC and ident control 0.67.
 - scientist: nothing about AUC proven yet.
+
+## 30 Dec 20:10 P1 1h ablation scored (acc2)
+- mathematician: gaze CIs overlap (cfg0 5.98 vs cfg1 5.77 mpii); improve: need n>=3 seeds before ranking W_ADV.
+- architect: no live-path change; improve: detect.py must load r14 model class (<33 ms check unchanged).
+- trainer: best.pt selected in ADV ramp; improve: HOURS>=1.5 so selection passes it1000 with margin.
+- AI scientist: target (meet AUC .76->.60) not measured; gaze 5.6 vs 3 deg goal.
+- data scientist: heldout mpii p11-14 + columbia id%5==0 ok; add shyam-eval split.
+- AI engineer: detect IndexError read from logtail: train_flow.py missing from eval-code; fix = fall back to train_resynth.py, republish eval-code dataset.
+- ML engineer: training code unchanged vs smoke; only eval path broken, rerun detect CPU/GPU-light on saved ckpt.
+- researcher: compare to v9 meet .84 impossible until detect runs; ident floor .67.
+- scientist: claim only gaze 5.5-6.0 deg best-ckpt optimistic; no AUC claim.
