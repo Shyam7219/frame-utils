@@ -152,3 +152,4 @@
 - ML engineer: no smoke for detect after adapters change; the failed run cost ~19 min GPU on acc2.
 - researcher: hypothesis for rerun: v10 meet AUC < v9 (.84-.96) because W_ADV; refuted if >= .84.
 - scientist: only gaze is proven; AUC for v10 is NOT measured.
+- 30 Dec 06:00 detect rerun failed again (No module named train_resynth). mathematician: CI ok, n=1218. architect: eval-only. trainer: n/a. AI scientist: wait for AUC before long run. data scientist: same split. AI engineer: import missing, fix = copy 1 file, should have grepped log after first rerun. ML engineer: a 2-min import test of all adapters would have saved ~80 min. researcher: gaze-only claim. scientist: not proven.

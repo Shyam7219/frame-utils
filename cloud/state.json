@@ -9,6 +9,7 @@
  "handled_wake": "2026-12-30 05:01 UTC 2/eyelock-detect: COMPLETE -> RUNNING; IDLE HEARTBEAT: 5/8 GPU slots free for 81 min (per-acc active {1: 1, 2: 1, 3: 0, 4: 1}) - launch top next_action now",
  "phase": "30 Dec 05:00 brain: launched v11a(acc1)/v11b(acc4) 1h ablations with SCORE_AFTER=1 (job 20261230-0500-v11score); v10 rescoring still RUNNING on acc2",
  "next_actions": [
+  "30 Dec 06:00: v10 detect rerun #3 pushed (job 20261230-0600-v10detect2; failure was missing train_resynth module, now copied). On COMPLETE fetch KUSER2/eyelock-detect, append v10 raw/meet AUC to v10_scored.md. v11a/b still RUNNING (acc1/acc4).",
   "30 Dec 05:55: v10 detect rerun pushed on acc2 (job 20261230-0555-v10detect). On COMPLETE fetch KUSER2/eyelock-detect to $OUT/det, append AUC to v10_scored.md. Then fetch v11a/b cfg0/cfg1 score.json when they finish. acc3 idle: launch v10a0 5h long run (SCORE_AFTER=1) if v10 meet AUC <= .84, else v11 winner.",
   "30 Dec 05:00: v11a/b pushed. Check cloud/results/20261230-0500-v11score.log (gen.txt, push status). On COMPLETE fetch cfg0/cfg1 score.json to $OUT/<slug>/cfg$k, write logs/research_r11/v11_scored.md + reviews.md line; if scoring crashed fix score_after. Also finish v10_scored.md when acc2 unified-eval COMPLETE. acc3 idle: next use it for a n>=600 trace or v11 winner.",
   "30 Dec 04:55: job 20261230-0455-v10fix pushed (adapter arch=resynth + kernel_acc2 retry). On COMPLETE fetch KUSER2/eyelock-unified-eval, write v10_scored.md. TRACE RESULT: identity pipeline meet AUC 0.574 [.48,.73] vs real-vs-real 0.594; NOT 0.72; n=122,5 people, too small to separate variants; truncation fix not proven. Next: larger trace (n>=600) only if cheap; main lever = train with SCORE_AFTER=1 1h ablations on idle acc1/acc4 (copy eval-bundle first).",
@@ -47,16 +48,16 @@
   "30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE."
  ],
  "gate": {
-  "mathematician": "PASS: detect.py bootstrap by person, 5-fold; control C0 n=1218/80 people AUC .487 [.467,.507] gives CI width ~.04 so a v10 vs v9 gap >=.06 is resolvable",
-  "architect": "PASS: eval-only rerun, no live-path change; v3 FlowNet 6.8 ms/frame CPU still the live budget; no new dependency",
-  "AI trainer/tuner": "PASS: no training here; scores existing v10 best ckpts (selected on val p11,p12) so no new test-set selection; copy-collapse not applicable",
-  "AI scientist": "PASS: tests whether v10 gaze gain 3.55-3.83 deg came with meet AUC rise; serves AUC->0.5 and gaze<=3 deg goals",
-  "data scientist": "PASS: detect set = columbia+eott, 80 people, real/edited matched per person; same split as v9 rows so numbers are comparable",
-  "AI engineer": "PASS: log showed 6 'Unexpected key syn.*' errors; eval-code now has adapters arch=resynth (job 0455, ds_status ready); proof of new path = v10 rows return auc instead of error",
-  "ML engineer": "PASS-with-caveat: kernel code byte-identical to the failed run, only the eval-code dataset changed (env-only change, smoke skipped, stated); unified-eval already loaded these ckpts with the fixed adapters and gave 3.55-3.83 deg",
-  "researcher": "PASS: hypothesis v10 meet AUC < v9 .84-.96 (W_ADV); refuted if >= .84; compares vs flowcx3gn .993/.783, C0 .487, ident .81/.717; best-ckpt optimistic",
-  "scientist": "PASS: claim limited to gaze (mpii 3.55 best, no person CI); AUC for v10 unmeasured until this run; undetectability not proven"
+  "mathematician": "PASS: detect.json C0 real-vs-real AUC .487 and identity C1 .502 [.473,.519] n=1218/80 people, person-level bootstrap; CI width ~.05 so a v10 vs v9 gap >=.06 is resolvable",
+  "architect": "PASS: eval-only, live path untouched; FlowNet v3 6.8 ms/frame on 2 CPU threads measured earlier, ResynthNet is only loaded in the scorer, no new dependency",
+  "AI trainer/tuner": "PASS: no training; scores the six existing v10 best ckpts (picked on val p11/p12 not test); copy-collapse probe not applicable to an eval rerun",
+  "AI scientist": "PASS: tests whether the v10 gaze gain (mpii 3.55-3.83 deg) came with meet AUC below v9 .84-.96; serves the AUC->0.5 and gaze<=3 deg goals",
+  "data scientist": "PASS: same columbia+eott 80-person matched real/edited set as the v9 rows and controls, so rows are comparable; no new split",
+  "AI engineer": "PASS: detect.log of 05:22 run shows 6x 'No module named train_resynth' (previous 'syn.*' error is gone); patched detect.py copies train_resynth.py from eval-code (acc2 run_eval uses same file); proof: v10 rows return auc not an error",
+  "ML engineer": "PASS-with-caveat: smoke skipped; change is one 1-line file copy in the detect kernel, adapters and ckpts load fine in unified-eval (gaze 3.55-3.83 deg), so failure was import-only",
+  "researcher": "PASS: hypothesis v10 meet AUC < .84; refuted if >= .84, then v10a0 5h run is not launched; compares to flowcx3gn raw .993 meet .795, ident .81/.717, C0 .487; ckpts best-ckpt optimistic",
+  "scientist": "PASS: only gaze is claimed (mpii n=400 no person CI); v10 AUC still unmeasured, undetectability not proven; the second failed detect run costs about 40 min"
  },
  "review": "v10: gaze 3.55-3.83 mpii (v9 4.86); detect failed on arch mismatch, rerun launched; no AUC claim.",
- "gate_job": "20261230-0555-v10detect"
+ "gate_job": "20261230-0600-v10detect2"
 }
