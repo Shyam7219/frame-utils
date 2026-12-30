@@ -25,6 +25,8 @@
   "KUSER2/eyelock-eval-cx10"
  ],
  "competition_sources": [],
- "kernel_sources": [],
+ "kernel_sources": [
+  "KUSER2/eyelock-resynth-p1abl1h"
+ ],
  "model_sources": []
 }

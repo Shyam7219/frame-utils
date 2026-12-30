@@ -55,6 +55,8 @@ NF, EP, NB = (2, 1, 50) if SMOKE else (5, 6, 1000)
 CANDS = os.environ.get("DET_CANDS", ";".join([
     "ident=identity", "mf5_acc1=onnx:models_ours/mf5_acc1.onnx", "mf11d_acc4m=onnx:models_ours/mf11d_acc4m.onnx",
     f"flow4gn=flow:{XD}/flow_seed1_best.pt:gn", f"flow3gn=flow:{XD}/flow_seed2_best.pt:gn", "geowarp=geowarp"])).split(";")
+if KAG:  # auto-add R14 p1abl ckpts (kernel_sources eyelock-resynth-p1abl1h: cfg0/cfg1/flow_seed61_best.pt)
+    for _i, _p in enumerate(_g("flow_seed61_best.pt")): CANDS.append(f"p1a{_i}gn=flow:{_p}:gn")
 LOG = open(os.path.join(OUT, "detect.log"), "a")
 
 
