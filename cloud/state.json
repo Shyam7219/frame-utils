@@ -43,8 +43,8 @@
   "AI engineer": "PASS: 6 files expected in cx10 (checked via cx10_files.txt in $OUT), kernel_acc2+kernel_detect metadata list cx10, glob renamed so name parse [5:-8] gives v10a0..v10c1; logs read not guessed",
   "ML engineer": "PASS: smoke skipped: eval code byte-identical except the 1-token glob change and dataset list; same kernels ran OK for v9 (exit=0 on 20261230-0400-v9score)",
   "researcher": "PASS: hypothesis = stronger grain/adv lowers meet AUC; refuted if v10 meet AUC >= .84 (v8) or cue_sharp not below v10a; controls ident .72 meet and real-vs-real .5 are in the detect kernel",
-  "scientist": "PASS: no claims yet; will report AUC with CIs, say best-ckpt optimistic, and that live camera behaviour and other people are NOT proven by held-out scores"
+  "scientist": "PASS: no claims yet; will report AUC with 95% CIs over 6 ckpts, say best-ckpt optimistic, and that live camera behaviour and other people are NOT proven by held-out scores"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261230-0345-v10score"
+ "gate_job": "20261230-0352-v10score"
 }
