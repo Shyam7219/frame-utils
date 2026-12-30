@@ -251,3 +251,14 @@
 - ML engineer: smoke 15 min; 1h runs only if d_loss finite.
 - researcher: compare to v9b0 meet AUC and ident floor.
 - scientist: no claim yet.
+
+## 30 Dec 18:35 P1 smoke (acc2, D_MATCH, 0.25h)
+- mathematician: d_real/d_fake .44-.56/.40-.52 balanced; improve: log meet AUC per 500 it.
+- architect: no live-path change; keep D train-only.
+- trainer: smoke ended at 900 it < ADV_START+RAMP 1000, so no best ckpt; improve: smoke HOURS>=0.4 (~1300 it).
+- AI scientist: target meet probe AUC 0.76 -> <=0.60.
+- data scientist: acc3/4 lack cx9; copy it so 3 ablations run in parallel.
+- AI engineer: score.json error was read from log, cause is the 1e9 selection guard.
+- ML engineer: smoke exit 0, code unchanged for 1h run.
+- researcher: compare to v9b0 meet AUC and ident control 0.67.
+- scientist: nothing about AUC proven yet.
