@@ -1,7 +1,7 @@
 {
  "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-30 14:14 UTC 2/eyelock-unified-eval: RUNNING -> COMPLETE",
+ "handled_wake": "2026-12-30 14:35 UTC IDLE HEARTBEAT: 6/8 GPU slots free for 655 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 12:35: P0b DONE (detector valid; all edits AUC~0.98). P0a scorer cross-check next, then P1 detector-in-loop",
  "next_actions": [
   "30 Dec 14:30 brain: P0a DONE (scorer_check.md): scorers agree, v10 3.55 not reproduced (all ckpts ~5.6-5.9 mpii). Now P1: fix score_detect path bug + implement W_ADV detector-in-loop in proto/r14_resynth, smoke, then ablations on acc2/3/4. Needs interactive code session; no gaze-only runs.",
