@@ -174,3 +174,4 @@
 - ML engineer: no smoke for v12 (code byte-identical); risk accepted.
 - researcher: detect AUC for v10 still missing; improvement: score v12 ckpts with detect in-kernel.
 - scientist: no undetectability claim until detect.json has v10 rows.
+- 30 Dec 08:05 detect SIGFPE x4 (after temporal eval, no py frame): MKL AVX env workaround, rerun #5 pushed (kernel v22). Improvement: if 5th crash, run detect on CPU-only kernel (threads=1) and cut stage time <20 min. Queue still empty: add 1 job per acc.
