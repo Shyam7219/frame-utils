@@ -37,6 +37,8 @@ if KAG:
     shutil.copy(_code("adapters.py"), f"{ROOT}/bench/unified/adapters.py")
     os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); shutil.copy(_code("train_flow.py"), f"{ROOT}/proto/r13_flow/train_flow.py")
     os.makedirs(f"{ROOT}/proto/r14_resynth", exist_ok=True); shutil.copy(_code("train_resynth.py"), f"{ROOT}/proto/r14_resynth/train_resynth.py")   # ResynthNet for arch=resynth ckpts (v10 rows failed without it)
+    _f = f"{ROOT}/proto/r14_resynth/train_resynth.py"; _t = open(_f).read()   # detect-only: SIGFPE at fresh_noise on this kernel (runs 3-5) -> skip fresh noise (noise=0)
+    _t = _t.replace("        with torch.no_grad():\n            N, C = src.shape[:2]; x = src.float()", "        return torch.zeros_like(w)\n        with torch.no_grad():\n            N, C = src.shape[:2]; x = src.float()", 1); open(_f, "w").write(_t); print("fresh_noise bypass", "return torch.zeros_like(w)" in _t, flush=True)
     XD = _g("flow_seed1_best.pt")[0].rsplit("/", 1)[0]
     if _g("gaze_best.pt"): os.environ["UNI_FLOW_GN"] = _g("gaze_best.pt")[0]
     COLD, EOTTD = _g("columbia_0001.npz")[0].rsplit("/", 1)[0], _g("eott_P_01.npz")[0].rsplit("/", 1)[0]
