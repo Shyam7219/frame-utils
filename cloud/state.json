@@ -8,7 +8,7 @@
   "KUSER2/eyelock-resynth-q13a"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30T09:26:17Z",
+ "handled_wake": "2026-12-30T09:51:38Z",
  "phase": "30 Dec: PLAN P0 (one scorer + working detector) -> P1 detector-in-loop training -> P2 AUC-capped selection",
  "next_actions": [
   "PLAN 30 Dec (Shyam approved 'do whatever best'): STOP new gaze-only/realism ablations (v1x/q1x style). Let running kernels finish; do not queue more of them. Work in 3 phases, each gated 9/9:",
@@ -51,7 +51,8 @@
   "v9 LAUNCHED 29 Dec 12:15 on acc1/3/4 (v9a/b/c, cfg0 SJ_P .7, cfg1 .85, MAX_FLOW 12, seed 9/10/11, 5h, scratch init). On COMPLETE: fetch to $OUT/<slug>/cfg$k, score unified-eval, compare vs v8b1.",
   "Shyam 29 Dec: run the 9-role review (BRAIN.md rule) on v8 + detect v15 now, and on every later step incl. failures; feed fixes into v9/v10 specs.",
   "TODO code change (needs smoke): INIT_CKPT support + nvidia-smi util log.",
-  "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO."
+  "29 Dec 07:00: v6d/e scored (logs/research_r11/v6de_scored.md): plateau, no gain vs v3/v6a0. Waiting on v8a/b/c (watch). Then sj89 + stranger eval. v6f ckpt + v7 scoring still TODO.",
+  "30 Dec 09:55 brain: autopilot gate race: q13b failed gate because gate_job was overwritten by q13c launch next run (one gate_job at a time). P0a scorer cross-check job (v10a0 + v12b, score_after vs unified-eval, one kernel) STILL NOT written: needs v10a0/v12b ckpts located in datasets/kernel outputs; acc3 and acc4 each have 1 free slot. Do it in an interactive session; q13b is a gaze-only ablation, deprioritised by the 30 Dec plan."
  ],
  "notes": [
   "29 Dec 18:55 v10a pushed on acc2, QUEUED. eyelock-cgpairs not on acc2 (dropped; code skips CX pairs when absent, so CX_P .3 inactive) - upload it to acc2 for later runs.",
