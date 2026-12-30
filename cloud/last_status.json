@@ -1,8 +1,5 @@
 {
- "2/eyelock-detect": "ERROR",
- "2/eyelock-unified-eval": "COMPLETE",
- "1/eyelock-resynth-v11a": "COMPLETE",
- "4/eyelock-resynth-v11b": "COMPLETE",
+ "2/eyelock-detect": "RUNNING",
  "_idle_since": 1798602008.632965,
- "_idle_wake": 1798609360.4328613
+ "_idle_wake": 1798611817.8760126
 }
