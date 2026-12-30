@@ -38,6 +38,17 @@ for n, slug in map(_pair, st.get("watch", [])):
 due = bool(st.get("wake_at")) and time.strftime("%Y-%m-%dT%H:%M", time.gmtime()) >= st["wake_at"] and last.get("_due") != st["wake_at"]
 if due: cur["_due"] = st["wake_at"]
 elif "_due" in last: cur["_due"] = last["_due"]
+# IDLE HEARTBEAT: free GPU slots (2 per account) wake the brain every 40 min until filled
+act = {n: 0 for n in (1, 2, 3, 4)}
+for k, s in cur.items():
+    if not k.startswith("_") and s in ("QUEUED", "RUNNING"): act[int(k.split("/")[0])] += 1
+free = sum(max(0, 2 - a) for a in act.values()); now = time.time()
+cur["_idle_since"] = (last.get("_idle_since") or now) if free else None
+cur["_idle_wake"] = last.get("_idle_wake", 0)
+idle = free > 0 and now - cur["_idle_wake"] >= 2400
+if idle:
+    cur["_idle_wake"] = now; mins = int((now - cur["_idle_since"]) / 60)
+    changes.append(f"IDLE HEARTBEAT: {free}/8 GPU slots free for {mins} min (per-acc active {act}) - launch top next_action now" + ("; IDLE >90 min: email Shyam the blocker" if mins >= 90 else ""))
 json.dump(cur, open(lp, "w"), indent=1)
 if changes or due:
     with open(f"{D}/WAKE", "a") as f:

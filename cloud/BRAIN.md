@@ -91,3 +91,6 @@ After EVERY job, launch, result, success OR failure, write a short 9-role review
 3. NEVER IDLE: on any wake, if any GPU slot (8 = 4 acc x 2) is free and quota remains, launch the top gated next_action. Never wait for Shyam's direction for training/eval work; only live-app promotion needs him. If next_actions is empty, derive one from the latest 9-role review.
 4. acc2 trains too (no longer eval-only) once rule 1 is in place.
 5. Track Kaggle GPU quota per account in state (hours left); prefer short ablations when quota < 8 h.
+
+## RULE: idle heartbeat (30 Dec)
+watch.py now wakes you every 40 min while any of the 8 GPU slots is free ("IDLE HEARTBEAT" in WAKE). An idle-heartbeat wake MUST end with either (a) a gated launch that fills free slots, or (b) if truly blocked, an email to Shyam naming the exact blocker. "ack, nothing to do" is not allowed while slots are free and next_actions is non-empty. Idle >90 min -> email Shyam.
