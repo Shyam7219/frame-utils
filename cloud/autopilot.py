@@ -34,6 +34,7 @@ for sh in sorted(glob.glob(f"{D}/queue/*.sh"), key=os.path.getmtime):
     if not m: print("autopilot: skip (no # ACC):", name); continue
     acc = int(m.group(1)); slots = int((re.search(r"^# SLOTS:\s*(\d)", txt, re.M) or [0, 2])[1])
     gp = f"{D}/queue/{name}.gate.json"
+    if acc in {int(x) for x in st.get("quota_out", [])}: continue
     if acc in used or 2 - act[acc] < slots or not os.path.exists(gp): continue
     if os.path.exists(f"{D}/jobs/{name}.sh"): print("autopilot: skip (exists in jobs):", name); continue
     st["gate"] = json.load(open(gp)); st["gate_job"] = name

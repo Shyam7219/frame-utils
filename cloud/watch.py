@@ -42,7 +42,8 @@ elif "_due" in last: cur["_due"] = last["_due"]
 act = {n: 0 for n in (1, 2, 3, 4)}
 for k, s in cur.items():
     if not k.startswith("_") and s in ("QUEUED", "RUNNING"): act[int(k.split("/")[0])] += 1
-free = sum(max(0, 2 - a) for a in act.values()); now = time.time()
+qo = {int(x) for x in st.get("quota_out", [])}  # accounts whose weekly GPU quota is used up: not "free"
+free = sum(max(0, 2 - a) for n, a in act.items() if n not in qo); now = time.time()
 cur["_idle_since"] = (last.get("_idle_since") or now) if free else None
 cur["_idle_wake"] = last.get("_idle_wake", 0)
 idle = free > 0 and now - cur["_idle_wake"] >= 2400

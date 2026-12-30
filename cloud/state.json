@@ -11,6 +11,7 @@
  "handled_wake": "2026-12-30 09:09 UTC 2/eyelock-detect: QUEUED -> RUNNING; IDLE HEARTBEAT: 4/8 GPU slots free for 329 min (per-acc active {1: 0, 2: 2, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 07:20 brain: detect SIGFPE at fresh_noise line 120 -> numpy-only combine, rerun #5 job 20261230-0720-v10detect4; v12a/b queued",
  "next_actions": [
+  "30 Dec 09:30 UTC (session Claude): (1) state.quota_out=[1] (acc1 weekly quota hit); watch/autopilot now skip accounts listed there - remove acc1 when its quota resets. (2) v12b replicate of the v10 recipe scores 5.8-5.9 in-kernel vs v10 3.55 via unified-eval: run the scorer cross-check (both scorers + sted/eth/l2cs on v10a0 and v12b, same kernel) as TOP priority on the next free slot - every promotion decision depends on which scorer is right. (3) refill cloud/queue (empty).",
   "30 Dec 09:20 brain: v12b scored (gaze ~5.8 mpii/sj40, v12_scored.md). Fix in-kernel detect (missing score_detect/detect.json) and detect SIGFPE; refill cloud/queue (empty). acc1 out of quota.",
   "30 Dec 08:35 brain: detect #6 pushed (job 20261230-0830-v10detect5, fresh_noise bypass) on acc2; check log for 'fresh_noise bypass True'. On COMPLETE fetch KUSER2/eyelock-detect detect.json -> v10_scored.md. v12b COMPLETE: fetch KUSER4/eyelock-resynth-v12b cfg*/score.json -> v12_scored.md.",
   "30 Dec 08:50 brain: detect #5 (numpy combine, dataset eval-code v updated) STILL SIGFPE at fresh_noise/lambda (train_resynth 119/123) from adapters.edit on CPU => torch-CPU hypothesis refuted twice. Next: make detect adapter run on cuda (s.dev) or bypass fresh_noise (noise=0) for detect only; then rerun on acc2. Check traceback line numbers vs repo file (may be stale copy from another dataset e.g. eval-bundle).",
@@ -74,5 +75,8 @@
   "scientist": "PASS: claim limited to 'v10 detect AUC measured without fresh noise'; not proven: AUC with noise on; no undetectability claim"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-0840-v10detect6"
+ "gate_job": "20261230-0840-v10detect6",
+ "quota_out": [
+  1
+ ]
 }
