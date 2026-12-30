@@ -1,0 +1,7 @@
+total 4392
+-rw-r--r-- 1 runner runner 748021 Dec 30 03:42 flow_v10a0_best.pt
+-rw-r--r-- 1 runner runner 748021 Dec 30 03:42 flow_v10a1_best.pt
+-rw-r--r-- 1 runner runner 748316 Dec 30 03:42 flow_v10b0_best.pt
+-rw-r--r-- 1 runner runner 748316 Dec 30 03:42 flow_v10b1_best.pt
+-rw-r--r-- 1 runner runner 748316 Dec 30 03:42 flow_v10c0_best.pt
+-rw-r--r-- 1 runner runner 748316 Dec 30 03:42 flow_v10c1_best.pt
