@@ -1,0 +1,143 @@
+[{"stream_name":"stdout","time":11.906511288,"data":"pip onnxruntime-gpu 0\n"}
+,{"stream_name":"stdout","time":13.459947514,"data":"pip h5py 0\n"}
+,{"stream_name":"stdout","time":15.002706788,"data":"pip scikit-image 0\n"}
+,{"stream_name":"stdout","time":18.523516077,"data":"pip mediapipe\u003e=0.10.30,\u003c1 0\n"}
+,{"stream_name":"stderr","time":67.001403539,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":67.001438974,"data":"W0000 00:00:1798606011.135752     122 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.\n"}
+,{"stream_name":"stderr","time":67.500409035,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":67.504231828,"data":"W0000 00:00:1798606011.638637     125 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stderr","time":67.531890001,"data":"W0000 00:00:1798606011.666126     127 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stdout","time":85.548279283,"data":"  cache mpii: 0/539\n"}
+,{"stream_name":"stdout","time":93.490942371,"data":"  cache mpii: 50/539\n"}
+,{"stream_name":"stdout","time":101.172962152,"data":"  cache mpii: 100/539\n"}
+,{"stream_name":"stdout","time":108.865468896,"data":"  cache mpii: 150/539\n"}
+,{"stream_name":"stdout","time":116.54832022,"data":"  cache mpii: 200/539\n"}
+,{"stream_name":"stdout","time":124.100653289,"data":"  cache mpii: 250/539\n"}
+,{"stream_name":"stdout","time":131.661353125,"data":"  cache mpii: 300/539\n"}
+,{"stream_name":"stdout","time":139.217750161,"data":"  cache mpii: 350/539\n"}
+,{"stream_name":"stdout","time":146.859101432,"data":"  cache mpii: 400/539\n"}
+,{"stream_name":"stdout","time":154.486901164,"data":"  cache mpii: 450/539\n"}
+,{"stream_name":"stdout","time":162.041000239,"data":"  cache mpii: 500/539\n"}
+,{"stream_name":"stdout","time":195.530276844,"data":"  cache shyam: 0/176\n"}
+,{"stream_name":"stdout","time":197.648452581,"data":"  cache shyam: 50/176\n"}
+,{"stream_name":"stdout","time":199.699131613,"data":"  cache shyam: 100/176\n"}
+,{"stream_name":"stdout","time":201.770538426,"data":"  cache shyam: 150/176\n"}
+,{"stream_name":"stdout","time":210.327914276,"data":"  cache stress: 0/221\n"}
+,{"stream_name":"stdout","time":214.19716796,"data":"  cache stress: 50/221\n"}
+,{"stream_name":"stdout","time":218.038347834,"data":"  cache stress: 100/221\n"}
+,{"stream_name":"stdout","time":221.972148873,"data":"  cache stress: 150/221\n"}
+,{"stream_name":"stdout","time":225.82199766,"data":"  cache stress: 200/221\n"}
+,{"stream_name":"stdout","time":229.658971226,"data":"pools: real 1281, ours_in 1281, calib 125; per src {'col': (840, 840), 'eott': (318, 318), 'mpii': (69, 69), 'shyam': (54, 54)} (189s)\n"}
+,{"stream_name":"stdout","time":230.416936837,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":230.917722861,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 11%|█         | 4.75M/44.7M [00:00\u003c00:00, 49.8MB/s]\r 49%|████▉     | 22.0M/44.7M [00:00\u003c00:00, 126MB/s] \r 94%|█████████▍| 42.1M/44.7M [00:00\u003c00:00, 165MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 149MB/s]\n"}
+,{"stream_name":"stderr","time":231.028631565,"data":"/kaggle/src/script.py:251: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":231.028674085,"data":"  sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=steps); scaler = torch.cuda.amp.GradScaler(enabled=dev == \"cuda\")\n"}
+,{"stream_name":"stdout","time":312.50322318,"data":"  [C0] AUC {'auc': 0.487, 'lo': 0.467, 'hi': 0.507, 'n': 1218, 'people': 80}  per_src col: 0.475, eott: 0.498, mpii: 0.568, shyam: 0.41  (82s)\n"}
+,{"stream_name":"stdout","time":354.303749961,"data":"  [C0_meet] AUC {'auc': 0.506, 'lo': 0.484, 'hi': 0.531, 'n': 1218, 'people': 80}  per_src col: 0.502, eott: 0.498, mpii: 0.616, shyam: 0.491  (42s)\n"}
+,{"stream_name":"stdout","time":441.473111176,"data":"  [C1] AUC {'auc': 0.502, 'lo': 0.478, 'hi': 0.526, 'n': 1218, 'people': 80}  per_src col: 0.481, eott: 0.502, mpii: 0.632, shyam: 0.626  (81s)\n"}
+,{"stream_name":"stdout","time":483.705691293,"data":"  [C1_meet] AUC {'auc': 0.496, 'lo': 0.473, 'hi': 0.519, 'n': 1218, 'people': 80}  per_src col: 0.495, eott: 0.486, mpii: 0.607, shyam: 0.519  (42s)\n"}
+,{"stream_name":"stdout","time":517.878188534,"data":"  [C2] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (32s)\n"}
+,{"stream_name":"stdout","time":540.029358323,"data":"  [C2_meet] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (22s)\n"}
+,{"stream_name":"stdout","time":540.732718884,"data":"  cache video: 0/60\n"}
+,{"stream_name":"stdout","time":548.942241831,"data":"  cache video: 50/60\n"}
+,{"stream_name":"stdout","time":555.929741031,"data":"    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":731.307091841,"data":"  [ident] AUC {'auc': 0.81, 'lo': 0.771, 'hi': 0.845, 'n': 2562, 'people': 81}  per_src col: 0.822, eott: 0.851, mpii: 0.775, shyam: 0.692  (169s)\n"}
+,{"stream_name":"stdout","time":818.712108131,"data":"  [ident_meet] AUC {'auc': 0.717, 'lo': 0.686, 'hi': 0.75, 'n': 2562, 'people': 81}  per_src col: 0.718, eott: 0.743, mpii: 0.714, shyam: 0.618  (87s)\n"}
+,{"stream_name":"stdout","time":844.527471813,"data":"  [ident_native] AUC {'auc': 0.631, 'lo': 0.574, 'hi': 0.722, 'n': 246, 'people': 5}  per_src mpii: 0.604, shyam: 0.78  (12s)\n"}
+,{"stream_name":"stdout","time":853.869794822,"data":"  [ident_native_meet] AUC {'auc': 0.559, 'lo': 0.448, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.502, shyam: 0.688  (9s)\n"}
+,{"stream_name":"stdout","time":857.433438278,"data":"    temporal ident stress/read_still: {'n': 45, 'jit_med_out': 1.43, 'jit_med_in': 1.51, 'jit_p95_out': 9.75, 'jit_p95_in': 9.85, 'flicker_ratio': 0.98, 'flicker_out': 2.97, 'ear_ratio': 1.01, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 7.7}\n"}
+,{"stream_name":"stdout","time":861.171617897,"data":"    temporal ident stress/read_turns: {'n': 45, 'jit_med_out': 2.68, 'jit_med_in': 2.63, 'jit_p95_out': 8.68, 'jit_p95_in': 9.24, 'flicker_ratio': 0.99, 'flicker_out': 4.69, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 9.1}\n"}
+,{"stream_name":"stdout","time":864.862202293,"data":"    temporal ident stress/read_nods: {'n': 45, 'jit_med_out': 2.67, 'jit_med_in': 2.51, 'jit_p95_out': 4.61, 'jit_p95_in': 4.9, 'flicker_ratio': 0.98, 'flicker_out': 4.15, 'ear_ratio': 1.007, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 13.3}\n"}
+,{"stream_name":"stdout","time":868.577573037,"data":"    temporal ident stress/fast_shake: {'n': 45, 'jit_med_out': 2.3, 'jit_med_in': 2.51, 'jit_p95_out': 6.83, 'jit_p95_in': 6.84, 'flicker_ratio': 0.99, 'flicker_out': 4.21, 'ear_ratio': 1.001, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 11.6}\n"}
+,{"stream_name":"stdout","time":880.180125858,"data":"    temporal ident video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 5.01, 'jit_p95_in': 5.14, 'flicker_ratio': 0.99, 'flicker_out': 1.33, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 15.3}\n"}
+,{"stream_name":"stdout","time":883.996097588,"data":"    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":1077.222271184,"data":"  [flowcx3gn] AUC {'auc': 0.991, 'lo': 0.983, 'hi': 0.997, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.969, mpii: 0.881, shyam: 0.994  (169s)\n"}
+,{"stream_name":"stdout","time":1164.470831526,"data":"  [flowcx3gn_meet] AUC {'auc': 0.795, 'lo': 0.769, 'hi': 0.823, 'n': 2562, 'people': 81}  per_src col: 0.809, eott: 0.811, mpii: 0.693, shyam: 0.902  (87s)\n"}
+,{"stream_name":"stdout","time":1191.938147874,"data":"  [flowcx3gn_native] AUC {'auc': 0.795, 'lo': 0.76, 'hi': 0.92, 'n': 246, 'people': 5}  per_src mpii: 0.811, shyam: 0.941  (12s)\n"}
+,{"stream_name":"stdout","time":1201.106088279,"data":"  [flowcx3gn_native_meet] AUC {'auc': 0.554, 'lo': 0.49, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.565, shyam: 0.61  (9s)\n"}
+,{"stream_name":"stdout","time":1205.42334259,"data":"    temporal flowcx3gn stress/read_still: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 1.51, 'jit_p95_out': 8.49, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.048, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.5}\n"}
+,{"stream_name":"stdout","time":1209.852036687,"data":"    temporal flowcx3gn stress/read_turns: {'n': 45, 'jit_med_out': 2.39, 'jit_med_in': 2.63, 'jit_p95_out': 5.98, 'jit_p95_in': 9.24, 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.047, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.7}\n"}
+,{"stream_name":"stdout","time":1214.216299069,"data":"    temporal flowcx3gn stress/read_nods: {'n': 45, 'jit_med_out': 2.07, 'jit_med_in': 2.51, 'jit_p95_out': 4.49, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.079, 'ear_corr': 0.77, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.2}\n"}
+,{"stream_name":"stdout","time":1218.556394154,"data":"    temporal flowcx3gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.35, 'jit_med_in': 2.51, 'jit_p95_out': 7.81, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.039, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.4}\n"}
+,{"stream_name":"stdout","time":1229.587915845,"data":"    temporal flowcx3gn video/reading: {'n': 60, 'jit_med_out': 0.88, 'jit_med_in': 0.76, 'jit_p95_out': 4.82, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.063, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}\n"}
+,{"stream_name":"stdout","time":1233.995460315,"data":"    temporal flowcx3gn stress/camera_real: {'n': 45, 'jit_med_out': 1.99, 'jit_med_in': 2.51, 'jit_p95_out': 7.0, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.81, 'ear_ratio': 1.05, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":1234.131940714,"data":"!! v10a0gn failed: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.131966206,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1234.131971189,"data":"  File \"/kaggle/src/script.py\", line 398, in main\n"}
+,{"stream_name":"stdout","time":1234.131976142,"data":"    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []\n"}
+,{"stream_name":"stdout","time":1234.131991524,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 261, in make\n"}
+,{"stream_name":"stdout","time":1234.131995309,"data":"    if kind == \"flow\": return FlowTorch(name, arg)\n"}
+,{"stream_name":"stdout","time":1234.131998775,"data":"                              ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.132002132,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 91, in __init__\n"}
+,{"stream_name":"stdout","time":1234.132005706,"data":"    sys.path.insert(0, os.path.join(ROOT, \"proto\", \"r14_resynth\")); import train_resynth as TR; c = ck[\"cfg\"]\n"}
+,{"stream_name":"stdout","time":1234.132009504,"data":"                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.132013044,"data":"ModuleNotFoundError: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.132016564,"data":"\n"}
+,{"stream_name":"stdout","time":1234.276135844,"data":"!! v10a1gn failed: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.276157542,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1234.276161609,"data":"  File \"/kaggle/src/script.py\", line 398, in main\n"}
+,{"stream_name":"stdout","time":1234.276165145,"data":"    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []\n"}
+,{"stream_name":"stdout","time":1234.276168671,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 261, in make\n"}
+,{"stream_name":"stdout","time":1234.276172321,"data":"    if kind == \"flow\": return FlowTorch(name, arg)\n"}
+,{"stream_name":"stdout","time":1234.276175813,"data":"                              ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.276179526,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 91, in __init__\n"}
+,{"stream_name":"stdout","time":1234.276183196,"data":"    sys.path.insert(0, os.path.join(ROOT, \"proto\", \"r14_resynth\")); import train_resynth as TR; c = ck[\"cfg\"]\n"}
+,{"stream_name":"stdout","time":1234.276187231,"data":"                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.276190854,"data":"ModuleNotFoundError: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.276194218,"data":"\n"}
+,{"stream_name":"stdout","time":1234.394228546,"data":"!! v10b0gn failed: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.394250051,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1234.394255142,"data":"  File \"/kaggle/src/script.py\", line 398, in main\n"}
+,{"stream_name":"stdout","time":1234.394259654,"data":"    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []\n"}
+,{"stream_name":"stdout","time":1234.394263951,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 261, in make\n"}
+,{"stream_name":"stdout","time":1234.394268368,"data":"    if kind == \"flow\": return FlowTorch(name, arg)\n"}
+,{"stream_name":"stdout","time":1234.394272528,"data":"                              ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.394276725,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 91, in __init__\n"}
+,{"stream_name":"stdout","time":1234.394281141,"data":"    sys.path.insert(0, os.path.join(ROOT, \"proto\", \"r14_resynth\")); import train_resynth as TR; c = ck[\"cfg\"]\n"}
+,{"stream_name":"stdout","time":1234.394285831,"data":"                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.394290122,"data":"ModuleNotFoundError: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.394304901,"data":"\n"}
+,{"stream_name":"stdout","time":1234.524730999,"data":"!! v10b1gn failed: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.524750573,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1234.524754731,"data":"  File \"/kaggle/src/script.py\", line 398, in main\n"}
+,{"stream_name":"stdout","time":1234.524758604,"data":"    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []\n"}
+,{"stream_name":"stdout","time":1234.52476239,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 261, in make\n"}
+,{"stream_name":"stdout","time":1234.5247661,"data":"    if kind == \"flow\": return FlowTorch(name, arg)\n"}
+,{"stream_name":"stdout","time":1234.524769685,"data":"                              ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.524773464,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 91, in __init__\n"}
+,{"stream_name":"stdout","time":1234.524777239,"data":"    sys.path.insert(0, os.path.join(ROOT, \"proto\", \"r14_resynth\")); import train_resynth as TR; c = ck[\"cfg\"]\n"}
+,{"stream_name":"stdout","time":1234.524781272,"data":"                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.524785043,"data":"ModuleNotFoundError: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.524788621,"data":"\n"}
+,{"stream_name":"stdout","time":1234.623302588,"data":"!! v10c0gn failed: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.623330027,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1234.623335728,"data":"  File \"/kaggle/src/script.py\", line 398, in main\n"}
+,{"stream_name":"stdout","time":1234.623341293,"data":"    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []\n"}
+,{"stream_name":"stdout","time":1234.623346351,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 261, in make\n"}
+,{"stream_name":"stdout","time":1234.623351306,"data":"    if kind == \"flow\": return FlowTorch(name, arg)\n"}
+,{"stream_name":"stdout","time":1234.623356286,"data":"                              ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.623360813,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 91, in __init__\n"}
+,{"stream_name":"stdout","time":1234.623366223,"data":"    sys.path.insert(0, os.path.join(ROOT, \"proto\", \"r14_resynth\")); import train_resynth as TR; c = ck[\"cfg\"]\n"}
+,{"stream_name":"stdout","time":1234.62337161,"data":"                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.623376519,"data":"ModuleNotFoundError: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.623381298,"data":"\n"}
+,{"stream_name":"stdout","time":1234.824794218,"data":"!! v10c1gn failed: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.824818055,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1234.824840962,"data":"  File \"/kaggle/src/script.py\", line 398, in main\n"}
+,{"stream_name":"stdout","time":1234.824848006,"data":"    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []\n"}
+,{"stream_name":"stdout","time":1234.824852567,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 261, in make\n"}
+,{"stream_name":"stdout","time":1234.824856674,"data":"    if kind == \"flow\": return FlowTorch(name, arg)\n"}
+,{"stream_name":"stdout","time":1234.824860715,"data":"                              ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.824875342,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 91, in __init__\n"}
+,{"stream_name":"stdout","time":1234.824879419,"data":"    sys.path.insert(0, os.path.join(ROOT, \"proto\", \"r14_resynth\")); import train_resynth as TR; c = ck[\"cfg\"]\n"}
+,{"stream_name":"stdout","time":1234.824883349,"data":"                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":1234.824886969,"data":"ModuleNotFoundError: No module named 'train_resynth'\n"}
+,{"stream_name":"stdout","time":1234.824890388,"data":"\n"}
+,{"stream_name":"stdout","time":1234.826410225,"data":"done in 1194s -\u003e /kaggle/working/detect/detect.json\n"}
+,{"stream_name":"stderr","time":1243.719901146,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1243.719931374,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1243.964698573,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1243.964724976,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1244.790108565,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1245.537384675,"data":"[NbConvertApp] Writing 496768 bytes to __results__.html\n"}
+]

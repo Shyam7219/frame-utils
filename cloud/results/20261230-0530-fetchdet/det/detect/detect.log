@@ -1,0 +1,101 @@
+pools: real 1281, ours_in 1281, calib 125; per src {'col': (840, 840), 'eott': (318, 318), 'mpii': (69, 69), 'shyam': (54, 54)} (189s)
+  [C0] AUC {'auc': 0.487, 'lo': 0.467, 'hi': 0.507, 'n': 1218, 'people': 80}  per_src col: 0.475, eott: 0.498, mpii: 0.568, shyam: 0.41  (82s)
+  [C0_meet] AUC {'auc': 0.506, 'lo': 0.484, 'hi': 0.531, 'n': 1218, 'people': 80}  per_src col: 0.502, eott: 0.498, mpii: 0.616, shyam: 0.491  (42s)
+  [C1] AUC {'auc': 0.502, 'lo': 0.478, 'hi': 0.526, 'n': 1218, 'people': 80}  per_src col: 0.481, eott: 0.502, mpii: 0.632, shyam: 0.626  (81s)
+  [C1_meet] AUC {'auc': 0.496, 'lo': 0.473, 'hi': 0.519, 'n': 1218, 'people': 80}  per_src col: 0.495, eott: 0.486, mpii: 0.607, shyam: 0.519  (42s)
+  [C2] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (32s)
+  [C2_meet] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (22s)
+    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+  [ident] AUC {'auc': 0.81, 'lo': 0.771, 'hi': 0.845, 'n': 2562, 'people': 81}  per_src col: 0.822, eott: 0.851, mpii: 0.775, shyam: 0.692  (169s)
+  [ident_meet] AUC {'auc': 0.717, 'lo': 0.686, 'hi': 0.75, 'n': 2562, 'people': 81}  per_src col: 0.718, eott: 0.743, mpii: 0.714, shyam: 0.618  (87s)
+  [ident_native] AUC {'auc': 0.631, 'lo': 0.574, 'hi': 0.722, 'n': 246, 'people': 5}  per_src mpii: 0.604, shyam: 0.78  (12s)
+  [ident_native_meet] AUC {'auc': 0.559, 'lo': 0.448, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.502, shyam: 0.688  (9s)
+    temporal ident stress/read_still: {'n': 45, 'jit_med_out': 1.43, 'jit_med_in': 1.51, 'jit_p95_out': 9.75, 'jit_p95_in': 9.85, 'flicker_ratio': 0.98, 'flicker_out': 2.97, 'ear_ratio': 1.01, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 7.7}
+    temporal ident stress/read_turns: {'n': 45, 'jit_med_out': 2.68, 'jit_med_in': 2.63, 'jit_p95_out': 8.68, 'jit_p95_in': 9.24, 'flicker_ratio': 0.99, 'flicker_out': 4.69, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 9.1}
+    temporal ident stress/read_nods: {'n': 45, 'jit_med_out': 2.67, 'jit_med_in': 2.51, 'jit_p95_out': 4.61, 'jit_p95_in': 4.9, 'flicker_ratio': 0.98, 'flicker_out': 4.15, 'ear_ratio': 1.007, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 13.3}
+    temporal ident stress/fast_shake: {'n': 45, 'jit_med_out': 2.3, 'jit_med_in': 2.51, 'jit_p95_out': 6.83, 'jit_p95_in': 6.84, 'flicker_ratio': 0.99, 'flicker_out': 4.21, 'ear_ratio': 1.001, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 11.6}
+    temporal ident video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 5.01, 'jit_p95_in': 5.14, 'flicker_ratio': 0.99, 'flicker_out': 1.33, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 15.3}
+    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+  [flowcx3gn] AUC {'auc': 0.991, 'lo': 0.983, 'hi': 0.997, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.969, mpii: 0.881, shyam: 0.994  (169s)
+  [flowcx3gn_meet] AUC {'auc': 0.795, 'lo': 0.769, 'hi': 0.823, 'n': 2562, 'people': 81}  per_src col: 0.809, eott: 0.811, mpii: 0.693, shyam: 0.902  (87s)
+  [flowcx3gn_native] AUC {'auc': 0.795, 'lo': 0.76, 'hi': 0.92, 'n': 246, 'people': 5}  per_src mpii: 0.811, shyam: 0.941  (12s)
+  [flowcx3gn_native_meet] AUC {'auc': 0.554, 'lo': 0.49, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.565, shyam: 0.61  (9s)
+    temporal flowcx3gn stress/read_still: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 1.51, 'jit_p95_out': 8.49, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.048, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.5}
+    temporal flowcx3gn stress/read_turns: {'n': 45, 'jit_med_out': 2.39, 'jit_med_in': 2.63, 'jit_p95_out': 5.98, 'jit_p95_in': 9.24, 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.047, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.7}
+    temporal flowcx3gn stress/read_nods: {'n': 45, 'jit_med_out': 2.07, 'jit_med_in': 2.51, 'jit_p95_out': 4.49, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.079, 'ear_corr': 0.77, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.2}
+    temporal flowcx3gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.35, 'jit_med_in': 2.51, 'jit_p95_out': 7.81, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.039, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.4}
+    temporal flowcx3gn video/reading: {'n': 60, 'jit_med_out': 0.88, 'jit_med_in': 0.76, 'jit_p95_out': 4.82, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.063, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}
+    temporal flowcx3gn stress/camera_real: {'n': 45, 'jit_med_out': 1.99, 'jit_med_in': 2.51, 'jit_p95_out': 7.0, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.81, 'ear_ratio': 1.05, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+!! v10a0gn failed: No module named 'train_resynth'
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 398, in main
+    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []
+  File "/kaggle/working/root/bench/unified/adapters.py", line 261, in make
+    if kind == "flow": return FlowTorch(name, arg)
+                              ~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/root/bench/unified/adapters.py", line 91, in __init__
+    sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TR; c = ck["cfg"]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'train_resynth'
+
+!! v10a1gn failed: No module named 'train_resynth'
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 398, in main
+    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []
+  File "/kaggle/working/root/bench/unified/adapters.py", line 261, in make
+    if kind == "flow": return FlowTorch(name, arg)
+                              ~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/root/bench/unified/adapters.py", line 91, in __init__
+    sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TR; c = ck["cfg"]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'train_resynth'
+
+!! v10b0gn failed: No module named 'train_resynth'
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 398, in main
+    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []
+  File "/kaggle/working/root/bench/unified/adapters.py", line 261, in make
+    if kind == "flow": return FlowTorch(name, arg)
+                              ~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/root/bench/unified/adapters.py", line 91, in __init__
+    sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TR; c = ck["cfg"]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'train_resynth'
+
+!! v10b1gn failed: No module named 'train_resynth'
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 398, in main
+    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []
+  File "/kaggle/working/root/bench/unified/adapters.py", line 261, in make
+    if kind == "flow": return FlowTorch(name, arg)
+                              ~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/root/bench/unified/adapters.py", line 91, in __init__
+    sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TR; c = ck["cfg"]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'train_resynth'
+
+!! v10c0gn failed: No module named 'train_resynth'
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 398, in main
+    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []
+  File "/kaggle/working/root/bench/unified/adapters.py", line 261, in make
+    if kind == "flow": return FlowTorch(name, arg)
+                              ~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/root/bench/unified/adapters.py", line 91, in __init__
+    sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TR; c = ck["cfg"]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'train_resynth'
+
+!! v10c1gn failed: No module named 'train_resynth'
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 398, in main
+    A = AD.make(spec); calibrate(A, P); Xo, keep = [], []
+  File "/kaggle/working/root/bench/unified/adapters.py", line 261, in make
+    if kind == "flow": return FlowTorch(name, arg)
+                              ~~~~~~~~~^^^^^^^^^^^
+  File "/kaggle/working/root/bench/unified/adapters.py", line 91, in __init__
+    sys.path.insert(0, os.path.join(ROOT, "proto", "r14_resynth")); import train_resynth as TR; c = ck["cfg"]
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'train_resynth'
+
+done in 1194s -> /kaggle/working/detect/detect.json

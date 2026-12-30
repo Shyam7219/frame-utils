@@ -1,0 +1,113 @@
+Downloading mpii_.pkl to cloud/results/20261230-0530-fetchdet/det/detect/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:02, 1.66MB/s] 47%|████▋     | 2.00M/4.22M [00:01<00:01, 1.66MB/s] 71%|███████   | 3.00M/4.22M [00:01<00:00, 1.63MB/s] 95%|█████████▍| 4.00M/4.22M [00:02<00:00, 1.64MB/s]100%|██████████| 4.22M/4.22M [00:02<00:00, 1.63MB/s]100%|██████████| 4.22M/4.22M [00:02<00:00, 1.64MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cache/mpii_.pkl
+Downloading shyam_.pkl to cloud/results/20261230-0530-fetchdet/det/detect/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 14.2MB/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 14.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cache/shyam_.pkl
+Downloading stress_.pkl to cloud/results/20261230-0530-fetchdet/det/detect/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s] 59%|█████▊    | 1.00M/1.70M [00:00<00:00, 6.29MB/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 9.54MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cache/stress_.pkl
+Downloading video_.pkl to cloud/results/20261230-0530-fetchdet/det/detect/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 3.84MB/s]100%|██████████| 469k/469k [00:00<00:00, 3.84MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cache/video_.pkl
+Downloading cam_C0.npy to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 2.80MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cam_C0.npy
+Downloading cam_C1.npy to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.72MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cam_C1.npy
+Downloading cam_flowcx3gn.npy to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.53MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cam_flowcx3gn.npy
+Downloading cam_ident.npy to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.68MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/cam_ident.npy
+Downloading detect.json to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/11.4k [00:00<?, ?B/s]100%|██████████| 11.4k/11.4k [00:00<00:00, 6.28MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/detect.json
+Downloading detect.log to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/9.56k [00:00<?, ?B/s]100%|██████████| 9.56k/9.56k [00:00<00:00, 45.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/detect.log
+Downloading oof_C0.npz to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 34.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/oof_C0.npz
+Downloading oof_C1.npz to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 31.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/oof_C1.npz
+Downloading oof_C2.npz to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/3.43k [00:00<?, ?B/s]100%|██████████| 3.43k/3.43k [00:00<00:00, 21.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/oof_C2.npz
+Downloading oof_flowcx3gn.npz to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 3.59MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/oof_flowcx3gn.npz
+Downloading oof_ident.npz to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/12.4k [00:00<?, ?B/s]100%|██████████| 12.4k/12.4k [00:00<00:00, 3.25MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/oof_ident.npz
+Downloading sheet_flowcx3gn.jpg to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/82.5k [00:00<?, ?B/s]100%|██████████| 82.5k/82.5k [00:00<00:00, 1.46MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/sheet_flowcx3gn.jpg
+Downloading sheet_ident.jpg to cloud/results/20261230-0530-fetchdet/det/detect
+  0%|          | 0.00/84.2k [00:00<?, ?B/s]100%|██████████| 84.2k/84.2k [00:00<00:00, 1.40MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/detect/sheet_ident.jpg
+Downloading adapters.cpython-313.pyc to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/__pycache__
+  0%|          | 0.00/40.6k [00:00<?, ?B/s]100%|██████████| 40.6k/40.6k [00:00<00:00, 1.04MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 1.05MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 939kB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to cloud/results/20261230-0530-fetchdet/det/root/bench/unified
+  0%|          | 0.00/18.9k [00:00<?, ?B/s]100%|██████████| 18.9k/18.9k [00:00<00:00, 736kB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/adapters.py
+Downloading core.py to cloud/results/20261230-0530-fetchdet/det/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 35.4MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/core.py
+Downloading datasets.py to cloud/results/20261230-0530-fetchdet/det/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 4.62MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/datasets.py
+Downloading scorecard.py to cloud/results/20261230-0530-fetchdet/det/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 11.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/bench/unified/scorecard.py
+Downloading common.py to cloud/results/20261230-0530-fetchdet/det/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 672kB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to cloud/results/20261230-0530-fetchdet/det/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 2.70MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to cloud/results/20261230-0530-fetchdet/det/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 936kB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to cloud/results/20261230-0530-fetchdet/det/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 22.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0530-fetchdet/det/root/train/export_onnx.py
+Kernel log downloaded to cloud/results/20261230-0530-fetchdet/det/eyelock-detect.log 
