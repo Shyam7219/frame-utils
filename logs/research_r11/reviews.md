@@ -119,3 +119,14 @@
 - ML engineer: this run is the smoke; ~40 min.
 - researcher: compare vs ident 0.72 meet.
 - scientist: truncation is suspect, not proven.
+
+## 30 Dec 04:55 trace + v10 scoring failure
+- mathematician: n=122, CI width 0.3 cannot separate variants; use n>=600 (CI ~0.1).
+- architect: adapter silently assumed r13 FlowNet; add arch dispatch (done).
+- AI trainer/tuner: v10 ckpts never scored 3 h after finish; in-kernel scoring (SCORE_AFTER=1) removes this.
+- AI scientist: ident 0.72 vs 0.574 shows earlier cue estimate was noise; drop paste-back as top lever.
+- data scientist: only 5 people in trace; shyam is 1 person; use mpii+sj40 stranger split.
+- AI engineer: empty {} compare output must fail the job loudly; grep for RuntimeError in log.
+- ML engineer: smoke the adapter on a random-init ckpt before a push (no torch on runner/brain; add CPU torch).
+- researcher: C0 control .594 shows meet AUC floor of this detector at small n is ~0.6.
+- scientist: claim only: identity pipeline indistinguishable from control at n=122.

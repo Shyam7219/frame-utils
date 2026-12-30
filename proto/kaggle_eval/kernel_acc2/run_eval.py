@@ -41,6 +41,7 @@ if _X:
     shutil.copy(_C("adapters.py"), f"{ROOT}/bench/unified/adapters.py")   # adapter with the new 'flow' kind
     shutil.copy(_C("scorecard.py"), f"{ROOT}/bench/unified/scorecard.py")
     os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); shutil.copy(_C("train_flow.py"), f"{ROOT}/proto/r13_flow/train_flow.py")
+    os.makedirs(f"{ROOT}/proto/r14_resynth", exist_ok=True); shutil.copy(_C("train_resynth.py"), f"{ROOT}/proto/r14_resynth/train_resynth.py")   # R14 ResynthNet for arch=resynth ckpts
     os.environ["UNI_FLOW_GN"] = f"{_X}/gaze_best.pt"
     CANDS = ["mf5_acc1=onnx:models_ours/mf5_acc1.onnx", "mf11d_acc4m=onnx:models_ours/mf11d_acc4m.onnx",
              f"r13gb_acc2=onnx:{_X}/r13gb_acc2.onnx", f"r13gb_acc4=onnx:{_X}/r13gb_acc4.onnx",
