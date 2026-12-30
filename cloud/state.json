@@ -1,11 +1,15 @@
 {
  "watch": [
-  "KUSER2/eyelock-detect"
+  "KUSER1/eyelock-resynth-v12c",
+  "KUSER2/eyelock-detect",
+  "KUSER3/eyelock-resynth-v12a",
+  "KUSER4/eyelock-resynth-v12b"
  ],
  "wake_at": null,
  "handled_wake": "2026-12-30 06:23 UTC 2/eyelock-detect: ERROR -> RUNNING; IDLE HEARTBEAT: 7/8 GPU slots free for 163 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 06:45 brain: detect SIGFPE fixed (numpy CPU RNG) rerun #4 job 20261230-0645-v10detect3; v11a/b scored gaze 5.9-7.0 (worse than v10 3.6) detect-in-kernel missing",
  "next_actions": [
+  "30 Dec 07:10: job 20261230-0710-v12launch pushed (v12a acc3 5h continue v10a0; v12b acc4 + v12c acc1 1h replicates seeds 31/32). On COMPLETE fetch cfg*/score.json -> logs/research_r11/v12_scored.md. Still TODO: scorer cross-check kernel (unified-eval vs in-kernel score_after on same ckpt, v10a0 vs v11b0) when a slot is free; v10 detect rerun #4 on acc2 (watch).",
   "PARALLEL NOW 30 Dec 06:30 UTC (session Claude): do NOT serialise on the v10 detect result - 7/8 slots idle 163 min. Launch all three now, gate 9/9 each: (1) acc3: v10a0 recipe continued 5 h from v10a0 best (SCORE_AFTER=1) - cheap to kill if detect is bad. (2) acc1: VERIFY v10 - the 3.55 deg (unified-eval) vs v11 ~6 deg (in-kernel score_after) gap is suspicious: score v10a0 + v11b0 with BOTH scorers in one kernel and report sted, eth and l2cs judges side by side; if the scorers disagree on the same ckpt, the scorer is wrong; if v10 wins only on sted, it may be judge-hacking. (3) acc4: v10a recipe replicate, new seed, 1 h (is v10 reproducible?). Also diff v10 vs v11 env/recipe in the review.",
   "30 Dec 06:45: job 20261230-0645-v10detect3 pushed (eval-code dataset fix + detect push on acc2). On COMPLETE fetch KUSER2/eyelock-detect detect.json, v10 raw/meet AUC into v10_scored.md. If meet<=.84 launch v10a0 5h (SCORE_AFTER=1) on acc3 else research detector cue. v11 is not promising (gaze ~6 deg vs v10 3.6): v11_scored.md written; fix score_detect missing detect.json in score_after.",
   "30 Dec 06:00: v10 detect rerun #3 pushed (job 20261230-0600-v10detect2; failure was missing train_resynth module, now copied). On COMPLETE fetch KUSER2/eyelock-detect, append v10 raw/meet AUC to v10_scored.md. v11a/b still RUNNING (acc1/acc4).",
@@ -47,16 +51,16 @@
   "30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE."
  ],
  "gate": {
-  "mathematician": "PASS: numpy standard_normal is unit variance like torch.randn, so rho-mixed noise n=sqrt(rho)*a+sqrt(1-rho)*b stays unit variance; C0 .487 / ident .502 CI width ~.05 (n=1218, 80 people) still resolves a >=.06 gap",
-  "architect": "PASS: change only touches CPU branch of fresh_noise in train_resynth (CUDA path unchanged); live path untouched; flow v3 6.8 ms/frame earlier, no new dependency",
-  "AI trainer/tuner": "PASS: no training; scores six existing v10 *_best.pt (val-picked p11/p12, optimistic); no LR/steps involved, copy-collapse probe N/A for scoring",
-  "AI scientist": "PASS: tests whether v10 (mpii gaze 3.55-3.83 deg) lowers meet AUC below v9 .84; refuted if meet AUC >=.84; serves AUC->0.5 + gaze<=3 deg goals",
-  "data scientist": "PASS: same 80-person columbia+eott matched real/edited rows as v9 and C0/C1 controls (detect.json n=1218), so v10 rows are directly comparable; no new split",
-  "AI engineer": "PASS: read faulthandler stack in 06:03 log: SIGFPE at train_resynth.py:117 randn via adapters.py:115 edit, i.e. noise gen not weights; proof of fix = detect.json gets v10a0gn..v10c1gn keys with auc instead of crash",
-  "ML engineer": "PASS-with-caveat: no smoke; code path differs only in CPU RNG source (byte-identical elsewhere); the kernel itself is the smoke, ident+flowcx3gn finish ~21 min before v10 rows start",
-  "researcher": "PASS: compares v10 raw/meet AUC to flowcx3gn raw .992 meet .794, ident meet .81, C0 .487; says best-ckpt optimistic; third failed detect run (06:03) delayed scoring by ~80 min",
-  "scientist": "PASS: only gaze claimed so far (v10 3.55-3.83 mpii n=400, no person CI); v11 1h ablations gaze 5.9-7.0 deg are worse than v10, no undetectability claim anywhere"
+  "mathematician": "PASS: continuation uses same loss weights as v10a0 (W_ADV .05, W_GRAIN .5, W_GAZE 5); only LR halved in cfg1 (5e-4->2.5e-4); v10a0 gap to 3.0 deg floor is 0.55 deg, replicate CIs from 2 new seeds (31,32) vs seed 9",
+  "architect": "PASS: same ResynthNet 748 KB ckpt (0.75 MB), v3 flow path 6.8 ms/frame measured, no new dependency; ONNX path unchanged since adapters arch=resynth fix passed unified-eval",
+  "AI trainer/tuner": "PASS: SELFTEST=1 copy-collapse probe kept, best-ckpt chosen on val p11,p12 (not test), 5 h continuation from v10a0_best.pt loads strict except syn.* so no re-init; D_START 300 retained",
+  "AI scientist": "PASS: targets gaze 3.55->3.0 deg and meet AUC (v9 .84 cue); refuted if 5 h run stays >=3.5 deg mpii or replicates (seeds 31,32) land >=4.0 deg, meaning v10 was seed luck",
+  "data scientist": "PASS: person-disjoint VAL p11,p12 unchanged, mpii/sj40/sj89 held-out scored in-kernel, same 80-person columbia+eott matched classes; saccadejs copied acc1->acc3 byte-identical",
+  "AI engineer": "PASS: probe job 0700 listed datasets on accs 1/3/4 (acc3 lacked saccadejs, now copied) and confirmed cfg0/flow_seed9_best.pt 748021 B exists; INIT_CKPT resolved via /kaggle/input glob; eval-bundle present on all three",
+  "ML engineer": "PASS-with-caveat: no new smoke; train_resynth.py byte-identical to v10/v11 runs (v11 1h completed ok on acc1/acc4), only env values and INIT_CKPT differ; SIGFPE fix touches only CPU RNG",
+  "researcher": "PASS: replicates test hypothesis v10a0 3.55 deg is reproducible; controls C0 .487 / identity .502 from detect.json; v10a0 ckpt is best-ckpt on val so optimistic; v11 (~6 deg) is the contrasting result to explain",
+  "scientist": "PASS: claims limited to measured: v10 gaze 3.55/3.63 (mpii/sj40) best-ckpt optimistic, detector AUC for v10 NOT yet proven (detect rerun #4 running on acc2); no undetectability claim made"
  },
- "review": "v10: gaze 3.55-3.83 mpii (v9 4.86); detect failed on arch mismatch, rerun launched; no AUC claim.",
- "gate_job": "20261230-0645-v10detect3"
+ "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
+ "gate_job": "20261230-0710-v12launch"
 }

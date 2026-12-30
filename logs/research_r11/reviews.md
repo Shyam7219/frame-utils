@@ -163,3 +163,14 @@
 - ML engineer: no 15-min smoke on detect path with v10 rows cost 3 reruns (~2.5 h); add 1-cand smoke next time.
 - researcher: v11 refutes its ablation idea at 1h; keep v10 as base.
 - scientist: no claim of undetectability; v10 gaze only.
+
+## 30 Dec 07:10 v12 launch (3 idle accounts)
+- mathematician: only 1 seed per recipe so far; improvement: 2 replicates (seeds 31,32) give a spread, need <=0.3 deg to trust 3.55.
+- architect: none blocking; keep 6.8 ms/frame.
+- AI trainer/tuner: v10a0 best-ckpt on val is optimistic; improvement: 5 h continuation + half-LR cfg to test whether 3.55 -> 3.0.
+- AI scientist: v11 ~6 deg vs v10 3.55 unexplained; improvement: scorer cross-check on one ckpt, both scorers.
+- data scientist: acc3 lacked saccadejs; copied (job 0710).
+- AI engineer: 0645 detect rerun died on randn SIGFPE; improvement: probe datasets/ckpts first (job 0700 took ~2 min and saved a failed launch).
+- ML engineer: no smoke for v12 (code byte-identical); risk accepted.
+- researcher: detect AUC for v10 still missing; improvement: score v12 ckpts with detect in-kernel.
+- scientist: no undetectability claim until detect.json has v10 rows.
