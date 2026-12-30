@@ -8,7 +8,7 @@
   "KUSER2/eyelock-resynth-q13a"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 08:27 UTC 4/eyelock-resynth-v12b: RUNNING -> COMPLETE; 4/eyelock-resynth-q13c: QUEUED -> RUNNING; 2/eyelock-resynth-q13a: None -> QUEUED; IDLE HEARTBEAT: 5/8 GPU slots free for 287 min (per-acc active {1: 0, 2: 1, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30 08:49 UTC 2/eyelock-detect: ERROR -> QUEUED; 2/eyelock-resynth-q13a: QUEUED -> RUNNING",
  "phase": "30 Dec 07:20 brain: detect SIGFPE at fresh_noise line 120 -> numpy-only combine, rerun #5 job 20261230-0720-v10detect4; v12a/b queued",
  "next_actions": [
   "30 Dec 08:35 brain: detect #6 pushed (job 20261230-0830-v10detect5, fresh_noise bypass) on acc2; check log for 'fresh_noise bypass True'. On COMPLETE fetch KUSER2/eyelock-detect detect.json -> v10_scored.md. v12b COMPLETE: fetch KUSER4/eyelock-resynth-v12b cfg*/score.json -> v12_scored.md.",
