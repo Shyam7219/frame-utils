@@ -70,18 +70,18 @@
   "30 Dec 08:06 UTC AUTOPILOT launched queued job q13a-acc2 on acc2 (brain silent, slots idle)"
  ],
  "gate": {
-  "mathematician": "PASS: metric unchanged = sted abs gaze error to camera, person-bootstrap 95% CI on mpii+sj40 (per=100 frames); compares v12b in-kernel 5.79/5.88 against unified-eval on identical ckpt",
-  "architect": "PASS: eval-only job, no change to live pipeline; adapter arch=resynth path already used for v10 scoring, no new dependency, ckpts ONNX path untouched",
-  "trainer": "PASS: no training in this job; best-ckpt files flow_seed*_best.pt are the val-selected ones from v12b cfg0/cfg1, no test-set selection involved",
-  "ai scientist": "PASS: tests hypothesis H: scorer disagreement explains v10a0 3.55 vs v12b 5.9; refuted if unified-eval v12b gives ~5.9 (then v10 does not replicate, scorers agree within 0.2 deg)",
-  "data scientist": "PASS: same person-disjoint held-out sets (mpii p11-p14, sj40) used by both scorers; v10a0 and v12b scored in ONE kernel on identical frames",
-  "ai engineer": "PASS: glob changed to flow_v10a*/flow_v12b* in run_eval.py, cx12 dataset added to kernel metadata (13 sources); CANDS print line in the log proves which ckpts ran",
-  "ml engineer": "PASS: smoke skipped: eval code byte-identical except the ckpt glob and one extra dataset; same kernel ran v10 scoring on 30 Dec 04:55 without crash",
-  "researcher": "PASS: control = v10a0 re-scored in the same run vs its earlier card 3.55 deg and flow3gn reference; v12b seed31 replicate vs v10a0 seed, not cherry-picked (both cfgs reported)",
-  "scientist": "PASS: claim limited to scorer agreement on 2 ckpts (4 cfgs), n=people-level CI; does not prove AUC, detector or live behaviour"
+  "mathematician": "PASS: smoke only (HOURS 0.25, ~2 cfgs); W_ADV .02/.05 vs prior v9b 0.05 keeps adv weight within 0.4-1x of tuned; no metrics claimed, CIs deferred to 1h ablation with n>=300 frames",
+  "architect": "PASS: generator unchanged (v3 FlowNet+syn head, ONNX 6.8 ms/frame measured); D_ARCH resnet34 (21.3M) is training-only, never shipped, so live budget 33 ms untouched",
+  "trainer": "PASS: SELFTEST=1 copy-collapse probe stays on, R1_GAMMA=1 kept, D_LR 1e-4 below G lr 5e-4, ADV_START 300 ramp 700; best-ckpt chosen on val p11,p12 not test; Mac smoke 3 it gave finite d_loss/g_adv",
+  "ai scientist": "PASS: targets measured cue meet-codec AUC ~0.70-0.79 (v5/v6 probes) by training D on detect.py exact view (JPEG q90+meet codec, 128x512), serves AUC->0.5; refuted if meet AUC stays >=0.70",
+  "data scientist": "PASS: D sees same-person real camera-look vs ours (matched classes); person split md5(pid)%5==0 eval-only kept; eval on mpii/sj40/sj89 held-out, v9b0 init from train-only run",
+  "ai engineer": "PASS: driver regenerated FRESH from main via make_driver2 (not old SRC, SIGFPE fix included); job counts D_MATCH occurrences in driver to prove new code path ran; datasets bundle+columbia+eott+cx9 attached (cx9 holds flow_v9b0_best.pt 601718 B)",
+  "ml engineer": "PASS: this IS the 15-min smoke (HOURS 0.25) before the 3x1h ablations; checks D_MATCH line, finite d_loss, score.json with detect key present; code differs from v10 so smoke is required",
+  "researcher": "PASS: compares vs v9b0 baseline (mpii/sj40 gaze ~5.6/5.8, meet AUC ~.78 on flowcx3gn) and ident floor via SCORE_IDENT=1; hypothesis: matched-view D lowers meet AUC; ckpt picks will be labelled best-ckpt, optimistic",
+  "scientist": "PASS: no result claimed from a 15-min run; not proven yet: that D_MATCH lowers detector AUC, that gaze holds near 3 deg, or that it generalizes to unseen people; judged only by held-out ablation"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-1330-p0a",
+ "gate_job": "20261230-1740-p1smoke",
  "quota_out": [
   1
  ]
