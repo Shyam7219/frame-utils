@@ -1,10 +1,10 @@
 {
- "2/eyelock-detect": "ERROR",
+ "2/eyelock-detect": "QUEUED",
  "3/eyelock-resynth-v12a": "RUNNING",
  "4/eyelock-resynth-v12b": "COMPLETE",
  "3/eyelock-resynth-q13b": "UNKNOWN",
  "4/eyelock-resynth-q13c": "RUNNING",
- "2/eyelock-resynth-q13a": "QUEUED",
+ "2/eyelock-resynth-q13a": "RUNNING",
  "_idle_since": 1798602008.632965,
  "_idle_wake": 1798619268.3978553
 }
