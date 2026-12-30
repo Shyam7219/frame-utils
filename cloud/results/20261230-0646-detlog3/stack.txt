@@ -1,0 +1,45 @@
+ 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.049, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.7}
+"}
+,{"stream_name":"stdout","time":1196.441202643,"data":"    temporal flowcx3gn stress/read_nods: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 2.51, 'jit_p95_out': 4.45, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.078, 'ear_corr': 0.77, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.3}
+"}
+,{"stream_name":"stdout","time":1200.767913971,"data":"    temporal flowcx3gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.37, 'jit_med_in': 2.51, 'jit_p95_out': 7.65, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.039, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.3}
+"}
+,{"stream_name":"stdout","time":1211.831731982,"data":"    temporal flowcx3gn video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 4.65, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.064, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}
+"}
+,{"stream_name":"stdout","time":1216.148462091,"data":"    temporal flowcx3gn stress/camera_real: {'n': 45, 'jit_med_out': 2.01, 'jit_med_in': 2.51, 'jit_p95_out': 6.88, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.81, 'ear_ratio': 1.048, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+"}
+,{"stream_name":"stderr","time":1216.477842586,"data":"Fatal Python error: Floating-point exception
+"}
+,{"stream_name":"stderr","time":1216.477892009,"data":"
+"}
+,{"stream_name":"stderr","time":1216.477900078,"data":"Thread 0x00007cdf90ffd6c0 (most recent call first):
+"}
+,{"stream_name":"stderr","time":1216.477905456,"data":"  \u003cno Python frame\u003e
+"}
+,{"stream_name":"stderr","time":1216.477910821,"data":"
+"}
+,{"stream_name":"stderr","time":1216.477915926,"data":"Thread 0x00007cdf7e9ff6c0 (most recent call first):
+"}
+,{"stream_name":"stderr","time":1216.477935031,"data":"  \u003cno Python frame\u003e
+"}
+,{"stream_name":"stderr","time":1216.477939533,"data":"
+"}
+,{"stream_name":"stderr","time":1216.477942576,"data":"Thread 0x00007cdf05fff6c0 (most recent call first):
+"}
+,{"stream_name":"stderr","time":1216.477946308,"data":"  File "/usr/lib/python3.13/threading.py", line 363 in wait
+"}
+,{"stream_name":"stderr","time":1216.477950322,"data":"  File "/usr/lib/python3.13/threading.py", line 660 in wait
+"}
+,{"stream_name":"stderr","time":1216.477954267,"data":"  File "/usr/local/lib/python3.13/dist-packages/tqdm/_monitor.py", line 60 in run
+"}
+,{"stream_name":"stderr","time":1216.477958283,"data":"  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+"}
+,{"stream_name":"stderr","time":1216.477962593,"data":"  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+"}
+,{"stream_name":"stderr","time":1216.477966578,"data":"
+"}
+,{"stream_name":"stderr","time":1216.477970219,"data":"Thread 0x00007ce0bd5d16c0 (most recent call first):
+"}
+,{"stream_name":"stderr","time":1216.477973523,"data":"  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 90 in _worker
+"}
+,{"stream_name":"stderr","time":1216.477976964,"data":"  File "/usr/lib/python3.13/threading.py", lin
