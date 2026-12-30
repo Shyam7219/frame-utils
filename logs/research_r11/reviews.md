@@ -108,3 +108,14 @@
 - ML engineer: smoke skipped (eval code identical); PASTE_FEATHER still needs a 15 min smoke.
 - researcher: refute if meet AUC >= .84; ident control .72 kept.
 - scientist: idle ~5 h of GPU before this launch; nothing proven yet.
+
+## 30 Dec 04:30 trace launch (acc3)
+- mathematician: 7 variants need CIs; trace reports them. Fix: n>=200 pairs per variant.
+- architect: rint fix costs 0 ms vs 33 ms budget.
+- AI trainer: none trained; next ablations use SCORE_AFTER=1.
+- AI scientist: refute if rint variant meet AUC stays >0.65.
+- data scientist: eval-only people, md5%5==0.
+- AI engineer: retarget KUSER1->KUSER3 worked, kernel RUNNING.
+- ML engineer: this run is the smoke; ~40 min.
+- researcher: compare vs ident 0.72 meet.
+- scientist: truncation is suspect, not proven.
