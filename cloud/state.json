@@ -8,7 +8,7 @@
   "KUSER2/eyelock-resynth-q13a"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 07:45 UTC AUTOPILOT launched q13c-acc4",
+ "handled_wake": "2026-12-30 08:06 UTC AUTOPILOT launched q13a-acc2",
  "phase": "30 Dec 07:20 brain: detect SIGFPE at fresh_noise line 120 -> numpy-only combine, rerun #5 job 20261230-0720-v10detect4; v12a/b queued",
  "next_actions": [
   "30 Dec 08:50 brain: detect #5 (numpy combine, dataset eval-code v updated) STILL SIGFPE at fresh_noise/lambda (train_resynth 119/123) from adapters.edit on CPU => torch-CPU hypothesis refuted twice. Next: make detect adapter run on cuda (s.dev) or bypass fresh_noise (noise=0) for detect only; then rerun on acc2. Check traceback line numbers vs repo file (may be stale copy from another dataset e.g. eval-bundle).",
