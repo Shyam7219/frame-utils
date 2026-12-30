@@ -177,3 +177,14 @@
 - 30 Dec 08:05 detect SIGFPE x4 (after temporal eval, no py frame): MKL AVX env workaround, rerun #5 pushed (kernel v22). Improvement: if 5th crash, run detect on CPU-only kernel (threads=1) and cut stage time <20 min. Queue still empty: add 1 job per acc.
 - 30 Dec 07:20 detect crash #4 (mathematician/architect/trainer/scientist/data/AI eng/ML eng/researcher/researcher): SIGFPE persisted at fresh_noise line 120 CPU torch mul after temporal eval; fix = numpy-only combine; next: if it repeats, run detect on GPU kernel (saves ~20 min/retry); 4 crashes cost ~80 min, so add a 2-min CPU smoke on the same code path before kernel push.
 - 30 Dec 08:10 heartbeat: queue was empty with 5/8 slots free (acc1 quota); improvement: 3 queued 1h ablations (W_GRAIN 1.0, seed 52 replicate, W_ADV 0.02/0.1) so no slot idles >60 min; gaze needs <=0.3 deg spread.
+
+## 30 Dec 08:50 detect rerun #5 (crash again)
+- mathematician: no AUC yet (0 samples); detect still unscored after 5 attempts.
+- architect: detect runs edit() on CPU; GPU path avoids fresh_noise crash.
+- AI trainer: n/a.
+- AI scientist: refuted "torch CPU arithmetic SIGFPE" twice; test GPU path next.
+- data scientist: n/a.
+- AI engineer: traceback lines (119/123) don't match current file -> possibly stale code copy; verify which dataset supplies train_resynth.py.
+- ML engineer: smoke the detect kernel for 5 min before a full rerun.
+- researcher: v10 vs v11 comparison blocked on detect AUC.
+- scientist: v10 3.55 deg claim remains unverified by detect.
