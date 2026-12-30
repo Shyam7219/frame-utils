@@ -1,0 +1,21 @@
+Dataset URL: https://www.kaggle.com/datasets/KUSER2/eyelock-eval-code
+License(s): other
+Downloading eyelock-eval-code.zip to /tmp/code
+  0%|          | 0.00/55.1k [00:00<?, ?B/s]100%|██████████| 55.1k/55.1k [00:00<00:00, 3.39MB/s]
+
+Starting upload for file adapters.py
+  0%|          | 0.00/18.9k [00:00<?, ?B/s]100%|██████████| 18.9k/18.9k [00:00<00:00, 30.8kB/s]
+Upload successful: adapters.py (19KB)
+Starting upload for file scorecard.py
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]100%|██████████| 14.9k/14.9k [00:00<00:00, 23.1kB/s]
+Upload successful: scorecard.py (15KB)
+Starting upload for file train_flow.py
+  0%|          | 0.00/55.8k [00:00<?, ?B/s]100%|██████████| 55.8k/55.8k [00:00<00:00, 89.2kB/s]
+Upload successful: train_flow.py (56KB)
+Starting upload for file train_resynth.py
+  0%|          | 0.00/67.1k [00:00<?, ?B/s]100%|██████████| 67.1k/67.1k [00:00<00:00, 107kB/s]
+Upload successful: train_resynth.py (67KB)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/KUSER2/eyelock-eval-code
+Kernel version 26 successfully pushed.  Please check progress at https://www.kaggle.com/code/KUSER2/eyelock-detect
+KUSER2/eyelock-detect has status "KernelWorkerStatus.QUEUED"
+exit=0
