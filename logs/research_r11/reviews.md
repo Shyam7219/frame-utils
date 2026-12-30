@@ -219,3 +219,14 @@
 - ML engineer: smoke n=20 before each detect run; detect now stable (SIGFPE gone with fresh_noise bypass).
 - researcher: v10a0 3.55 vs 5.9 scorer gap blocks all comparisons: run scorer cross-check on one kernel (P0a).
 - scientist: proven: detector valid, edits detectable. Not proven: meet-codec AUC of edits, any gaze gain.
+
+## 30 Dec 13:30 P0a launch review
+- mathematician: v10a0 3.55 vs v12b 5.9 gap is ~2.3 deg; need both scorers on same ckpt with CI before any claim.
+- architect: no live-path change; eval only.
+- AI trainer: seed replicate (v12b) missing v10 gain suggests best-ckpt optimism; add 3 seeds, report mean.
+- AI scientist: gaze-only ablations stopped; next lever is detector-in-loop (all edits AUC ~0.98).
+- data scientist: sj40/mpii person-disjoint; keep.
+- AI engineer: 6/8 slots idled 9.5 h because P0a job was never written; write jobs same wake, not later.
+- ML engineer: no smoke needed (code identical, glob+dataset only).
+- researcher: v12b unified-eval refutes/confirms scorer bug; refute rule written in state.
+- scientist: nothing about AUC proven by this step.

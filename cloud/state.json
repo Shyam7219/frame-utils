@@ -1,9 +1,12 @@
 {
- "watch": [],
+ "watch": [
+  "KUSER2/eyelock-unified-eval"
+ ],
  "wake_at": null,
- "handled_wake": "2026-12-30 12:33 UTC 2/eyelock-detect: RUNNING -> COMPLETE; 3/eyelock-resynth-v12a: RUNNING -> COMPLETE; 4/eyelock-resynth-q13c: RUNNING -> COMPLETE; 2/eyelock-resynth-q13a: RUNNING -> COMPLETE; IDLE HEARTBEAT: 6/8 GPU slots free for 532 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30 13:13 UTC IDLE HEARTBEAT: 6/8 GPU slots free for 573 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 12:35: P0b DONE (detector valid; all edits AUC~0.98). P0a scorer cross-check next, then P1 detector-in-loop",
  "next_actions": [
+  "30 Dec 13:30 brain: P0a launched (job 20261230-1330-p0a, unified-eval v10a+v12b on acc2, in watch). On COMPLETE fetch cards -> logs/research_r11/scorer_check.md: if v12b ~5.9 under unified-eval = scorers agree, v10 3.55 does not replicate (seed luck/best-ckpt optimism); if ~3.6 = score_after wrong. Then P1 W_ADV ablations on acc3/acc4 (free slots). Queue (cloud/queue) still has only gaze-only q13 jobs; replace with P1 jobs.",
   "30 Dec 12:35 brain: P0b done (logs/research_r11/detect_fixed.md): edits AUC ~0.98 raw. TOP: P0a scorer cross-check on one free slot (acc2/3/4; acc1 quota out), then P1 detector-in-loop W_ADV ablations init v9b0. Fix score_detect path bug in driver first. No more gaze-only runs.",
   "PLAN 30 Dec (Shyam approved 'do whatever best'): STOP new gaze-only/realism ablations (v1x/q1x style). Let running kernels finish; do not queue more of them. Work in 3 phases, each gated 9/9:",
   "P0a ONE SCORER (top): make proto/score_after.py the single scorer. Validation: re-score v3 flow3gn and v9b0 with score_after; must match unified-eval cards within 0.2 deg on mpii+sj40. Then explain v10a0 3.55 (unified-eval) vs v12b 5.9 (score_after) by scoring v10a0 with both in one kernel (sted+eth+l2cs). Write logs/research_r11/scorer_check.md. Nothing is 'better' until P0a passes.",
