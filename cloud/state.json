@@ -66,18 +66,18 @@
   "30 Dec 08:06 UTC AUTOPILOT launched queued job q13a-acc2 on acc2 (brain silent, slots idle)"
  ],
  "gate": {
-  "mathematician": "PASS: detect-only; AUC bootstrap CI unchanged, noise=0 removes ~sigma-level grain (<=1.5/255) so AUC may be slightly optimistic for detector; flagged",
-  "architect": "PASS: no change to live model; only the scoring kernel patched at runtime (return zeros_like in fresh_noise), 0 new deps",
-  "AI trainer/tuner": "PASS: no training in this job; ckpts v10a0/v10 rows scored as-is, no ckpt selection on test",
-  "AI scientist": "PASS: tests whether v10 meet AUC <=0.84 (v9 .84-.96, cx3 .78); refuted if meet AUC >0.84; SIGFPE at lines 119/123 blocked 4 reruns",
-  "data scientist": "PASS: same person-disjoint eval split as v9 detect, md5(pid)%5==0 never trained, real/edited matched",
-  "AI engineer": "PASS: ast.parse OK on detect.py (ran, 0 errors); patch inserted at line 40 after the train_resynth.py copy; kernel prints 'fresh_noise bypass True' (1 line) so the new path is verifiable from the log; 6 dataset_sources unchanged",
-  "ML engineer": "PASS: smoke exemption: only a 2-line runtime patch in detect.py, rest byte-identical to run #5; verified by ast parse",
-  "researcher": "PASS: controls = real-vs-real ~.5 and identity trace .574 already in the kernel; hypothesis: SIGFPE comes from torch CPU randn/arith in noise path; refuted if it still crashes",
-  "scientist": "PASS: claim limited to 'v10 detect AUC measured without fresh noise'; not proven: AUC with noise on; no undetectability claim"
+  "mathematician": "PASS: metric unchanged = sted abs gaze error to camera, person-bootstrap 95% CI on mpii+sj40 (per=100 frames); compares v12b in-kernel 5.79/5.88 against unified-eval on identical ckpt",
+  "architect": "PASS: eval-only job, no change to live pipeline; adapter arch=resynth path already used for v10 scoring, no new dependency, ckpts ONNX path untouched",
+  "trainer": "PASS: no training in this job; best-ckpt files flow_seed*_best.pt are the val-selected ones from v12b cfg0/cfg1, no test-set selection involved",
+  "ai scientist": "PASS: tests hypothesis H: scorer disagreement explains v10a0 3.55 vs v12b 5.9; refuted if unified-eval v12b gives ~5.9 (then v10 does not replicate, scorers agree within 0.2 deg)",
+  "data scientist": "PASS: same person-disjoint held-out sets (mpii p11-p14, sj40) used by both scorers; v10a0 and v12b scored in ONE kernel on identical frames",
+  "ai engineer": "PASS: glob changed to flow_v10a*/flow_v12b* in run_eval.py, cx12 dataset added to kernel metadata (13 sources); CANDS print line in the log proves which ckpts ran",
+  "ml engineer": "PASS: smoke skipped: eval code byte-identical except the ckpt glob and one extra dataset; same kernel ran v10 scoring on 30 Dec 04:55 without crash",
+  "researcher": "PASS: control = v10a0 re-scored in the same run vs its earlier card 3.55 deg and flow3gn reference; v12b seed31 replicate vs v10a0 seed, not cherry-picked (both cfgs reported)",
+  "scientist": "PASS: claim limited to scorer agreement on 2 ckpts (4 cfgs), n=people-level CI; does not prove AUC, detector or live behaviour"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-0840-v10detect6",
+ "gate_job": "20261230-1330-p0a",
  "quota_out": [
   1
  ]
