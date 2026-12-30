@@ -6,7 +6,7 @@
   "KUSER3/eyelock-resynth-q13b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 07:04 UTC 2/eyelock-detect: ERROR -> QUEUED; 3/eyelock-resynth-v12a: QUEUED -> RUNNING; 4/eyelock-resynth-v12b: QUEUED -> RUNNING; IDLE HEARTBEAT: 5/8 GPU slots free for 204 min (per-acc active {1: 0, 2: 1, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30 07:24 UTC AUTOPILOT launched q13b-acc3",
  "phase": "30 Dec 07:20 brain: detect SIGFPE at fresh_noise line 120 -> numpy-only combine, rerun #5 job 20261230-0720-v10detect4; v12a/b queued",
  "next_actions": [
   "30 Dec 08:10 brain: queued q13a/b/c (acc2/3/4, 1h ablations) in cloud/queue; autopilot launches when idle>=60 min. acc1 out of quota.",
