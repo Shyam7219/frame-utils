@@ -5,7 +5,7 @@
   "KUSER4/eyelock-resynth-v12b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30T06:26:06Z",
+ "handled_wake": "2026-12-30T06:45:58Z",
  "phase": "30 Dec 06:45 brain: detect SIGFPE fixed (numpy CPU RNG) rerun #4 job 20261230-0645-v10detect3; v11a/b scored gaze 5.9-7.0 (worse than v10 3.6) detect-in-kernel missing",
  "next_actions": [
   "30 Dec 07:25: v12a (acc3 5h continue v10a0) and v12b (acc4 1h replicate seed31) launched, in watch. acc1 out of quota (skip it). On COMPLETE fetch cfg*/score.json -> logs/research_r11/v12_scored.md. TODO when a slot is free: scorer cross-check; v10 detect rerun #4 on acc2 (watch). acc2 (idle after detect) can take replicate seed 32 if quota remains.",
@@ -51,16 +51,16 @@
   "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok)."
  ],
  "gate": {
-  "mathematician": "PASS: continuation uses same loss weights as v10a0 (W_ADV .05, W_GRAIN .5, W_GAZE 5); only LR halved in cfg1 (5e-4->2.5e-4); v10a0 gap to 3.0 deg floor is 0.55 deg, replicate CIs from 2 new seeds (31,32) vs seed 9",
-  "architect": "PASS: same ResynthNet 748 KB ckpt (0.75 MB), v3 flow path 6.8 ms/frame measured, no new dependency; ONNX path unchanged since adapters arch=resynth fix passed unified-eval",
-  "AI trainer/tuner": "PASS: SELFTEST=1 copy-collapse probe kept, best-ckpt chosen on val p11,p12 (not test), 5 h continuation from v10a0_best.pt loads strict except syn.* so no re-init; D_START 300 retained",
-  "AI scientist": "PASS: targets gaze 3.55->3.0 deg and meet AUC (v9 .84 cue); refuted if 5 h run stays >=3.5 deg mpii or replicates (seeds 31,32) land >=4.0 deg, meaning v10 was seed luck",
-  "data scientist": "PASS: person-disjoint VAL p11,p12 unchanged, mpii/sj40/sj89 held-out scored in-kernel, same 80-person columbia+eott matched classes; saccadejs copied acc1->acc3 byte-identical",
-  "AI engineer": "PASS: probe job 0700 listed datasets on accs 1/3/4 (acc3 lacked saccadejs, now copied) and confirmed cfg0/flow_seed9_best.pt 748021 B exists; INIT_CKPT resolved via /kaggle/input glob; eval-bundle present on all three",
-  "ML engineer": "PASS-with-caveat: no new smoke; train_resynth.py byte-identical to v10/v11 runs (v11 1h completed ok on acc1/acc4), only env values and INIT_CKPT differ; SIGFPE fix touches only CPU RNG",
-  "researcher": "PASS: replicates test hypothesis v10a0 3.55 deg is reproducible; controls C0 .487 / identity .502 from detect.json; v10a0 ckpt is best-ckpt on val so optimistic; v11 (~6 deg) is the contrasting result to explain",
-  "scientist": "PASS: claims limited to measured: v10 gaze 3.55/3.63 (mpii/sj40) best-ckpt optimistic, detector AUC for v10 NOT yet proven (detect rerun #4 running on acc2); no undetectability claim made"
+  "mathematician": "PASS: no metric change; detect AUC bootstrap unchanged in detect.py (RandomState(0) cluster bootstrap by pid, line 219)",
+  "architect": "PASS: only env vars MKL/OMP set in eval kernel; live pipeline untouched, no new dep",
+  "AI trainer/tuner": "PASS: no training in this job; detector net seeds RandomState(k) unchanged, no ckpt selection on test",
+  "AI scientist": "PASS: tests hypothesis that SIGFPE is MKL AVX512 path; refuted if 5th SIGFPE after temporal eval; goal = v10 meet AUC toward 0.5",
+  "data scientist": "PASS: same person-disjoint splits as detlog3 run, temporal stress rows already scored (stack.txt shows 4 clips)",
+  "AI engineer": "PASS: read stack.txt from detlog3: Fatal Python error FPE after temporal rows, no python frame; env set before numpy import",
+  "ML engineer": "PASS: code differs only by env lines, crash reproducible in ~20 min at same stage so the run itself is the smoke; stated explicitly",
+  "researcher": "PASS: compares v10 vs identity ident candidate in same kernel as control; v10 is previous best gaze 3.55 deg",
+  "scientist": "PASS: claim limited to fixing a crash; no detector result exists yet and none is claimed"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-0710-v12launch"
+ "gate_job": "20261230-0800-v10detect4"
 }

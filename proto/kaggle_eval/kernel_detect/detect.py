@@ -21,6 +21,7 @@ Cues: region occlusion (iris / sclera / lid-skin / seam / outside, mean fill, te
 CIs: bootstrap over people (1000). Output: $EYELOCK_OUT/detect.json + sheets.  Never uses judge2 (l2cs) for anything.
 """
 import os, sys, json, time, glob, math, shutil, subprocess, hashlib
+import os as _o; _o.environ.setdefault('MKL_DEBUG_CPU_TYPE','5'); _o.environ.setdefault('MKL_ENABLE_INSTRUCTIONS','AVX2'); _o.environ.setdefault('OMP_NUM_THREADS','2')  # SIGFPE workaround (4th crash)
 import faulthandler; faulthandler.enable()   # native crashes (SIGFPE) print a Python stack
 
 KAG = os.path.exists("/kaggle/input")
