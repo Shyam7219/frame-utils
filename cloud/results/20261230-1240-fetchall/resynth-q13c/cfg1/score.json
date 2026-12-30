@@ -1,0 +1,26 @@
+{
+ "ckpt": "flow_seed53_best.pt",
+ "gpu": "1",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 5.94,
+   "ci": [
+    5.01,
+    6.68
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.82,
+   "ci": [
+    5.05,
+    6.59
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 201,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg1/score_detect/detect.json'",
+ "sec": 214
+}

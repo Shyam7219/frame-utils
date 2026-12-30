@@ -1,0 +1,161 @@
+Downloading flow_seed51_best.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.44MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.44MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_best.pt
+Downloading flow_seed51_it1000.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.36MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.36MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_it1000.pt
+Downloading flow_seed51_it1500.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.15MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.15MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_it1500.pt
+Downloading flow_seed51_it2000.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.00MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.00MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_it2000.pt
+Downloading flow_seed51_it2500.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.92MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.92MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_it2500.pt
+Downloading flow_seed51_it3000.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.54MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.54MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_it3000.pt
+Downloading flow_seed51_it500.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.85MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_it500.pt
+Downloading flow_seed51_last.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.80MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_last.pt
+Downloading flow_seed51_log.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/21.9k [00:00<?, ?B/s]100%|██████████| 21.9k/21.9k [00:00<00:00, 1.55MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/flow_seed51_log.json
+Downloading score.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0
+  0%|          | 0.00/426 [00:00<?, ?B/s]100%|██████████| 426/426 [00:00<00:00, 5.15MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score.json
+Downloading run.log to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_detect
+  0%|          | 0.00/658 [00:00<?, ?B/s]100%|██████████| 658/658 [00:00<00:00, 6.93MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_detect/run.log
+Downloading mpii_per60_pidsp11-p12-p13-p14.pkl to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cache
+  0%|          | 0.00/2.97M [00:00<?, ?B/s] 34%|███▎      | 1.00M/2.97M [00:00<00:00, 6.22MB/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 13.1MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cache/mpii_per60_pidsp11-p12-p13-p14.pkl
+Downloading sj40_.pkl to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s] 85%|████████▌ | 1.00M/1.18M [00:00<00:00, 1.98MB/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 1.98MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cache/sj40_.pkl
+Downloading cand.card.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified
+  0%|          | 0.00/8.20k [00:00<?, ?B/s]100%|██████████| 8.20k/8.20k [00:00<00:00, 11.1MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cand.card.json
+Downloading cand__mpii.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified
+  0%|          | 0.00/150k [00:00<?, ?B/s]100%|██████████| 150k/150k [00:00<00:00, 1.84MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cand__mpii.json
+Downloading cand__sj40.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 1.24MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/cand__sj40.json
+Downloading run.log to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified
+  0%|          | 0.00/7.22k [00:00<?, ?B/s]100%|██████████| 7.22k/7.22k [00:00<00:00, 69.7MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score_unified/run.log
+Downloading flow_seed51_best.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.93MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.93MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_best.pt
+Downloading flow_seed51_it1000.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.25MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.25MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_it1000.pt
+Downloading flow_seed51_it1500.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.29MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.29MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_it1500.pt
+Downloading flow_seed51_it2000.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 1.87MB/s]100%|██████████| 731k/731k [00:00<00:00, 1.87MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_it2000.pt
+Downloading flow_seed51_it2500.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.33MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_it2500.pt
+Downloading flow_seed51_it3000.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.81MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.81MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_it3000.pt
+Downloading flow_seed51_it500.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 9.27MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_it500.pt
+Downloading flow_seed51_last.pt to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.71MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.71MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_last.pt
+Downloading flow_seed51_log.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/21.9k [00:00<?, ?B/s]100%|██████████| 21.9k/21.9k [00:00<00:00, 1.55MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/flow_seed51_log.json
+Downloading score.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1
+  0%|          | 0.00/425 [00:00<?, ?B/s]100%|██████████| 425/425 [00:00<00:00, 6.10MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score.json
+Downloading run.log to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_detect
+  0%|          | 0.00/658 [00:00<?, ?B/s]100%|██████████| 658/658 [00:00<00:00, 9.79MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_detect/run.log
+Downloading mpii_per60_pidsp11-p12-p13-p14.pkl to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cache
+  0%|          | 0.00/2.97M [00:00<?, ?B/s] 67%|██████▋   | 2.00M/2.97M [00:00<00:00, 18.7MB/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 25.9MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cache/mpii_per60_pidsp11-p12-p13-p14.pkl
+Downloading sj40_.pkl to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s] 85%|████████▌ | 1.00M/1.18M [00:00<00:00, 10.3MB/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 11.4MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cache/sj40_.pkl
+Downloading cand.card.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified
+  0%|          | 0.00/8.19k [00:00<?, ?B/s]100%|██████████| 8.19k/8.19k [00:00<00:00, 23.9MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cand.card.json
+Downloading cand__mpii.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified
+  0%|          | 0.00/150k [00:00<?, ?B/s]100%|██████████| 150k/150k [00:00<00:00, 3.04MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cand__mpii.json
+Downloading cand__sj40.json to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 2.20MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/cand__sj40.json
+Downloading run.log to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified
+  0%|          | 0.00/7.22k [00:00<?, ?B/s]100%|██████████| 7.22k/7.22k [00:00<00:00, 11.5MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score_unified/run.log
+Downloading adapters.py to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified
+  0%|          | 0.00/7.43k [00:00<?, ?B/s]100%|██████████| 7.43k/7.43k [00:00<00:00, 22.1MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified/adapters.py
+Downloading core.py to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 4.19MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified/core.py
+Downloading datasets.py to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 2.99MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified/datasets.py
+Downloading scorecard.py to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 2.71MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/root/bench/unified/scorecard.py
+Downloading common.py to cloud/results/20261230-1240-fetchall/resynth-q13a/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 1.28MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/root/proto/geowarp/common.py
+Downloading export_onnx.py to cloud/results/20261230-1240-fetchall/resynth-q13a/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 39.6MB/s]
+
+Output file downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/root/train/export_onnx.py
+Kernel log downloaded to cloud/results/20261230-1240-fetchall/resynth-q13a/eyelock-resynth-q13a.log 

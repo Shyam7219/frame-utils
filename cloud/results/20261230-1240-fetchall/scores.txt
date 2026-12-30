@@ -1,0 +1,282 @@
+== cloud/results/20261230-1240-fetchall/detect/detect/detect.json
+{
+ "meta": {
+  "smoke": false,
+  "folds": 5,
+  "epochs": 6,
+  "boot": 1000
+ },
+ "C0_real_vs_real": {
+  "all": {
+   "auc": 0.487,
+   "lo": 0.467,
+   "hi": 0.507,
+   "n": 1218,
+   "people": 80
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.475,
+    "lo": 0.448,
+    "hi": 0.5,
+    "n": 784,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.498,
+    "lo": 0.46,
+    "hi": 0.53,
+    "n": 312,
+    "people": 19
+   },
+   "mpii": {
+    "auc": 0.568,
+    "lo": 0.458,
+    "hi": 0.738,
+    "n": 68,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.41,
+    "lo": 0.41,
+    "hi": 0.41,
+    "n": 54,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.49,
+   "sclera": 0.489,
+   "lidskin": 0.486,
+   "seam": 0.499,
+   "outside": 0.489
+  },
+  "gradcam_enrichment": {
+   "iris": 0.67,
+   "sclera": 1.12,
+   "lidskin": 1.04,
+   "seam": 1.02,
+   "outside": 1.03
+  },
+  "meet": {
+   "auc": 0.506,
+   "lo": 0.484,
+   "hi": 0.531,
+   "n": 1218,
+   "people": 80
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.492,
+    "lo": 0.475,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.497,
+    "lo": 0.48,
+    "hi": 0.514,
+    "n": 1218,
+    "people": 80
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.487,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.487,
+    "hi": 0.51,
+    "n": 1218,
+    "people": 80
+   },
+   "seam_gradient": {
+    "auc": 0.501,
+    "lo": 0.489,
+    "hi": 0.516,
+    "n": 1218,
+    "people": 80
+   }
+  }
+ },
+ "C1_real_vs_identity_pipeline": {
+  "all": {
+   "auc": 0.502,
+   "lo": 0.478,
+   "hi": 0.526,
+   "n": 1218,
+   "people": 80
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.481,
+    "lo": 0.451,
+    "hi": 0.506,
+    "n": 784,
+    "people"
+== cloud/results/20261230-1240-fetchall/resynth-v12a/cfg1/score.json
+{
+ "ckpt": "flow_seed41_best.pt",
+ "gpu": "1",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 6.05,
+   "ci": [
+    5.21,
+    6.79
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.69,
+   "ci": [
+    4.95,
+    6.45
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 202,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg1/score_detect/detect.json'",
+ "sec": 215
+}
+== cloud/results/20261230-1240-fetchall/resynth-v12a/cfg0/score.json
+{
+ "ckpt": "flow_seed41_best.pt",
+ "gpu": "0",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 6.34,
+   "ci": [
+    5.29,
+    7.15
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.85,
+   "ci": [
+    5.08,
+    6.62
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 202,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg0/score_detect/detect.json'",
+ "sec": 215
+}
+== cloud/results/20261230-1240-fetchall/resynth-q13c/cfg1/score.json
+{
+ "ckpt": "flow_seed53_best.pt",
+ "gpu": "1",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 5.94,
+   "ci": [
+    5.01,
+    6.68
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.82,
+   "ci": [
+    5.05,
+    6.59
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 201,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg1/score_detect/detect.json'",
+ "sec": 214
+}
+== cloud/results/20261230-1240-fetchall/resynth-q13c/cfg0/score.json
+{
+ "ckpt": "flow_seed53_best.pt",
+ "gpu": "0",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 6.13,
+   "ci": [
+    5.07,
+    6.94
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.93,
+   "ci": [
+    5.15,
+    6.7
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 201,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg0/score_detect/detect.json'",
+ "sec": 214
+}
+== cloud/results/20261230-1240-fetchall/resynth-q13a/cfg1/score.json
+{
+ "ckpt": "flow_seed51_best.pt",
+ "gpu": "1",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 5.97,
+   "ci": [
+    4.96,
+    6.83
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.89,
+   "ci": [
+    5.09,
+    6.7
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 204,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg1/score_detect/detect.json'",
+ "sec": 217
+}
+== cloud/results/20261230-1240-fetchall/resynth-q13a/cfg0/score.json
+{
+ "ckpt": "flow_seed51_best.pt",
+ "gpu": "0",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 5.89,
+   "ci": [
+    4.99,
+    6.69
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.71,
+   "ci": [
+    4.97,
+    6.46
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 204,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg0/score_detect/detect.json'",
+ "sec": 217
+}

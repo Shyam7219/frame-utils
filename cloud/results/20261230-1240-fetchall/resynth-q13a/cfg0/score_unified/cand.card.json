@@ -1,0 +1,520 @@
+{
+ "name": "cand",
+ "sets": {
+  "mpii": {
+   "n": 240,
+   "people": 4,
+   "sted": {
+    "abs": {
+     "mean": 5.89,
+     "median": 5.59,
+     "ci_frames": [
+      5.51,
+      6.25
+     ],
+     "ci_people": [
+      4.99,
+      6.69
+     ],
+     "before": 12.12,
+     "per_person": {
+      "p11": 5.63,
+      "p12": 4.66,
+      "p13": 6.68,
+      "p14": 6.59
+     },
+     "floor_all_frames_vs_truth": 7.32
+    },
+    "decomp_abs": {
+     "global_bias": {
+      "rms": 3.44,
+      "share": 0.272
+     },
+     "person_bias": {
+      "rms": 1.46,
+      "share": 0.049
+     },
+     "leakage": {
+      "rms": 3.76,
+      "share": 0.325
+     },
+     "noise": {
+      "rms": 3.91,
+      "share": 0.353
+     },
+     "total_rms": 6.59,
+     "bias_vec": [
+      -2.86,
+      -1.91
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.282,
+      0.332
+     ]
+    },
+    "rel": {
+     "mean": 5.55,
+     "median": 5.04,
+     "ci_frames": [
+      5.13,
+      5.96
+     ],
+     "ci_people": [
+      4.59,
+      6.52
+     ],
+     "before": 10.36,
+     "floor_loo": 3.0,
+     "ratio_to_floor": 1.85,
+     "remaining": 0.347,
+     "below_floor_flag": false,
+     "per_person": {
+      "p11": 4.74,
+      "p12": 4.58,
+      "p13": 6.73,
+      "p14": 6.17
+     },
+     "floor_camlook_vs_truth": 6.22
+    },
+    "decomp_rel": {
+     "global_bias": {
+      "rms": 1.19,
+      "share": 0.035
+     },
+     "person_bias": {
+      "rms": 3.22,
+      "share": 0.251
+     },
+     "leakage": {
+      "rms": 3.76,
+      "share": 0.343
+     },
+     "noise": {
+      "rms": 3.91,
+      "share": 0.372
+     },
+     "total_rms": 6.42,
+     "bias_vec": [
+      -0.01,
+      1.19
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.282,
+      0.332
+     ]
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.433,
+      "r": 0.75
+     },
+     "yaw": {
+      "slope": 0.469,
+      "r": 0.86
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.246,
+      "r": 0.42
+     },
+     "yaw": {
+      "slope": 0.313,
+      "r": 0.76
+     }
+    },
+    "bias_mean_out": [
+     -2.86,
+     -1.91
+    ]
+   },
+   "eth": {
+    "abs": {
+     "mean": 11.0,
+     "median": 10.78,
+     "ci_frames": [
+      10.35,
+      11.7
+     ],
+     "ci_people": [
+      10.04,
+      11.92
+     ],
+     "before": 17.25,
+     "per_person": {
+      "p11": 9.81,
+      "p12": 11.04,
+      "p13": 11.51,
+      "p14": 11.65
+     },
+     "floor_all_frames_vs_truth": 8.53
+    },
+    "decomp_abs": {
+     "global_bias": {
+      "rms": 8.84,
+      "share": 0.529
+     },
+     "person_bias": {
+      "rms": 1.72,
+      "share": 0.02
+     },
+     "leakage": {
+      "rms": 4.08,
+      "share": 0.113
+     },
+     "noise": {
+      "rms": 7.07,
+      "share": 0.338
+     },
+     "total_rms": 12.16,
+     "bias_vec": [
+      -8.64,
+      -1.88
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.331,
+      0.353
+     ]
+    },
+    "rel": {
+     "mean": 7.98,
+     "median": 7.09,
+     "ci_frames": [
+      7.36,
+      8.66
+     ],
+     "ci_people": [
+      6.31,
+      9.87
+     ],
+     "before": 12.05,
+     "floor_loo": 4.33,
+     "ratio_to_floor": 1.84,
+     "remaining": 0.472,
+     "below_floor_flag": false,
+     "per_person": {
+      "p11": 6.0,
+      "p12": 10.54,
+      "p13": 8.69,
+      "p14": 6.67
+     },
+     "floor_camlook_vs_truth": 9.45
+    },
+    "decomp_rel": {
+     "global_bias": {
+      "rms": 1.39,
+      "share": 0.021
+     },
+     "person_bias": {
+      "rms": 4.67,
+      "share": 0.241
+     },
+     "leakage": {
+      "rms": 4.08,
+      "share": 0.184
+     },
+     "noise": {
+      "rms": 7.07,
+      "share": 0.553
+     },
+     "total_rms": 9.51,
+     "bias_vec": [
+      -0.96,
+      1.01
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.331,
+      0.353
+     ]
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.616,
+      "r": 0.79
+     },
+     "yaw": {
+      "slope": 0.566,
+      "r": 0.86
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.285,
+      "r": 0.33
+     },
+     "yaw": {
+      "slope": 0.35,
+      "r": 0.57
+     }
+    },
+    "bias_mean_out": [
+     -8.64,
+     -1.88
+    ]
+   },
+   "l2cs": {
+    "abs": {
+     "mean": 7.33,
+     "median": 6.71,
+     "ci_frames": [
+      6.81,
+      7.85
+     ],
+     "ci_people": [
+      6.57,
+      8.37
+     ],
+     "before": 9.98,
+     "per_person": {
+      "p11": 7.06,
+      "p12": 8.47,
+      "p13": 7.42,
+      "p14": 6.35
+     },
+     "floor_all_frames_vs_truth": 8.26
+    },
+    "decomp_abs": {
+     "global_bias": {
+      "rms": 5.41,
+      "share": 0.414
+     },
+     "person_bias": {
+      "rms": 1.7,
+      "share": 0.041
+     },
+     "leakage": {
+      "rms": 2.57,
+      "share": 0.093
+     },
+     "noise": {
+      "rms": 5.65,
+      "share": 0.452
+     },
+     "total_rms": 8.41,
+     "bias_vec": [
+      -5.03,
+      2.0
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.127,
+      0.243
+     ]
+    },
+    "rel": {
+     "mean": 5.69,
+     "median": 4.75,
+     "ci_frames": [
+      5.2,
+      6.23
+     ],
+     "ci_people": [
+      4.62,
+      6.97
+     ],
+     "before": 7.34,
+     "floor_loo": 8.16,
+     "ratio_to_floor": 0.7,
+     "remaining": -2468702.992,
+     "below_floor_flag": true,
+     "per_person": {
+      "p11": 4.69,
+      "p12": 7.08,
+      "p13": 6.44,
+      "p14": 4.56
+     },
+     "floor_camlook_vs_truth": 5.12
+    },
+    "decomp_rel": {
+     "global_bias": {
+      "rms": 2.31,
+      "share": 0.108
+     },
+     "person_bias": {
+      "rms": 2.33,
+      "share": 0.111
+     },
+     "leakage": {
+      "rms": 2.57,
+      "share": 0.134
+     },
+     "noise": {
+      "rms": 5.65,
+      "share": 0.647
+     },
+     "total_rms": 7.02,
+     "bias_vec": [
+      -0.51,
+      2.26
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.127,
+      0.243
+     ]
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.764,
+      "r": 0.85
+     },
+     "yaw": {
+      "slope": 0.764,
+      "r": 0.88
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.112,
+      "r": 0.24
+     },
+     "yaw": {
+      "slope": 0.256,
+      "r": 0.47
+     }
+    },
+    "bias_mean_out": [
+     -5.03,
+     2.0
+    ]
+   },
+   "look": {
+    "sharp": {
+     "out_over_in": 0.782,
+     "out_over_real_camlook": 0.747,
+     "in_over_real_camlook": 0.989
+    },
+    "contrast": {
+     "out_over_in": 0.99,
+     "out_over_real_camlook": 0.949,
+     "in_over_real_camlook": 0.964
+    },
+    "dark20": {
+     "out_over_in": 1.05,
+     "out_over_real_camlook": 0.922,
+     "in_over_real_camlook": 0.881
+    },
+    "bright95": {
+     "out_over_in": 1.006,
+     "out_over_real_camlook": 0.934,
+     "in_over_real_camlook": 0.913
+    }
+   },
+   "ms_edit_median": 70.5,
+   "encoder_estimate": {
+    "sd": [
+     5.73,
+     9.55
+    ],
+    "note": "eye-normalised frame, deg"
+   }
+  },
+  "sj40": {
+   "n": 152,
+   "people": 40,
+   "sted": {
+    "abs": {
+     "mean": 5.71,
+     "median": 5.45,
+     "ci_frames": [
+      5.22,
+      6.21
+     ],
+     "ci_people": [
+      4.97,
+      6.46
+     ],
+     "before": 12.46,
+     "per_person": null
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.531,
+      "r": 0.78
+     },
+     "yaw": {
+      "slope": 0.432,
+      "r": 0.8
+     }
+    },
+    "bias_mean_out": [
+     -0.55,
+     -1.15
+    ]
+   },
+   "eth": {
+    "abs": {
+     "mean": 10.56,
+     "median": 9.22,
+     "ci_frames": [
+      9.49,
+      11.73
+     ],
+     "ci_people": [
+      8.93,
+      12.37
+     ],
+     "before": 16.42,
+     "per_person": null
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.683,
+      "r": 0.86
+     },
+     "yaw": {
+      "slope": 0.526,
+      "r": 0.77
+     }
+    },
+    "bias_mean_out": [
+     0.02,
+     -2.18
+    ]
+   },
+   "l2cs": {
+    "abs": {
+     "mean": 16.47,
+     "median": 15.58,
+     "ci_frames": [
+      14.96,
+      18.09
+     ],
+     "ci_people": [
+      13.81,
+      19.12
+     ],
+     "before": 16.48,
+     "per_person": null
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.849,
+      "r": 0.89
+     },
+     "yaw": {
+      "slope": 0.786,
+      "r": 0.91
+     }
+    },
+    "bias_mean_out": [
+     7.8,
+     2.47
+    ]
+   },
+   "look": {
+    "sharp": {
+     "out_over_in": 0.657
+    },
+    "contrast": {
+     "out_over_in": 1.022
+    },
+    "dark20": {
+     "out_over_in": 1.017
+    },
+    "bright95": {
+     "out_over_in": 1.012
+    }
+   },
+   "ms_edit_median": 34.5
+  }
+ }
+}
