@@ -1,0 +1,693 @@
+{
+ "meta": {
+  "smoke": false,
+  "folds": 5,
+  "epochs": 6,
+  "boot": 1000
+ },
+ "C0_real_vs_real": {
+  "all": {
+   "auc": 0.487,
+   "lo": 0.467,
+   "hi": 0.507,
+   "n": 1218,
+   "people": 80
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.475,
+    "lo": 0.448,
+    "hi": 0.5,
+    "n": 784,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.498,
+    "lo": 0.46,
+    "hi": 0.53,
+    "n": 312,
+    "people": 19
+   },
+   "mpii": {
+    "auc": 0.568,
+    "lo": 0.458,
+    "hi": 0.738,
+    "n": 68,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.41,
+    "lo": 0.41,
+    "hi": 0.41,
+    "n": 54,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.49,
+   "sclera": 0.489,
+   "lidskin": 0.486,
+   "seam": 0.499,
+   "outside": 0.489
+  },
+  "gradcam_enrichment": {
+   "iris": 0.67,
+   "sclera": 1.12,
+   "lidskin": 1.04,
+   "seam": 1.02,
+   "outside": 1.03
+  },
+  "meet": {
+   "auc": 0.506,
+   "lo": 0.484,
+   "hi": 0.531,
+   "n": 1218,
+   "people": 80
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.492,
+    "lo": 0.475,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.497,
+    "lo": 0.48,
+    "hi": 0.514,
+    "n": 1218,
+    "people": 80
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.487,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.499,
+    "lo": 0.487,
+    "hi": 0.51,
+    "n": 1218,
+    "people": 80
+   },
+   "seam_gradient": {
+    "auc": 0.501,
+    "lo": 0.489,
+    "hi": 0.516,
+    "n": 1218,
+    "people": 80
+   }
+  }
+ },
+ "C1_real_vs_identity_pipeline": {
+  "all": {
+   "auc": 0.502,
+   "lo": 0.478,
+   "hi": 0.526,
+   "n": 1218,
+   "people": 80
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.481,
+    "lo": 0.451,
+    "hi": 0.506,
+    "n": 784,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.502,
+    "lo": 0.466,
+    "hi": 0.544,
+    "n": 312,
+    "people": 19
+   },
+   "mpii": {
+    "auc": 0.632,
+    "lo": 0.551,
+    "hi": 0.784,
+    "n": 68,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.626,
+    "lo": 0.626,
+    "hi": 0.626,
+    "n": 54,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.501,
+   "sclera": 0.495,
+   "lidskin": 0.495,
+   "seam": 0.506,
+   "outside": 0.504
+  },
+  "gradcam_enrichment": {
+   "iris": 0.74,
+   "sclera": 1.05,
+   "lidskin": 1.01,
+   "seam": 1.01,
+   "outside": 1.04
+  },
+  "meet": {
+   "auc": 0.496,
+   "lo": 0.473,
+   "hi": 0.519,
+   "n": 1218,
+   "people": 80
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.491,
+    "lo": 0.475,
+    "hi": 0.509,
+    "n": 1218,
+    "people": 80
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.498,
+    "lo": 0.481,
+    "hi": 0.514,
+    "n": 1218,
+    "people": 80
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.492,
+    "lo": 0.481,
+    "hi": 0.503,
+    "n": 1218,
+    "people": 80
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.494,
+    "lo": 0.484,
+    "hi": 0.506,
+    "n": 1218,
+    "people": 80
+   },
+   "seam_gradient": {
+    "auc": 0.498,
+    "lo": 0.486,
+    "hi": 0.512,
+    "n": 1218,
+    "people": 80
+   }
+  }
+ },
+ "C2_col_real_vs_eott_real": {
+  "all": {
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 636,
+   "people": 42
+  },
+  "per_src": {
+   "mixed": {
+    "auc": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 636,
+    "people": 42
+   }
+  },
+  "meet": {
+   "auc": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "n": 636,
+   "people": 42
+  }
+ },
+ "temporal_real_reference": {
+  "stress/camera_real": {
+   "n": 45,
+   "jit_med_out": 2.22,
+   "jit_med_in": 2.51,
+   "jit_p95_out": 5.38,
+   "jit_p95_in": 5.41,
+   "flicker_ratio": 0.98,
+   "flicker_out": 3.72,
+   "ear_ratio": 1.002,
+   "ear_corr": 1.0,
+   "blinks_out": 1,
+   "blinks_in": 1,
+   "aim_out_deg": 4.1
+  }
+ },
+ "ident": {
+  "all": {
+   "auc": 0.81,
+   "lo": 0.771,
+   "hi": 0.845,
+   "n": 2562,
+   "people": 81
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.822,
+    "lo": 0.793,
+    "hi": 0.85,
+    "n": 1680,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.851,
+    "lo": 0.795,
+    "hi": 0.918,
+    "n": 636,
+    "people": 20
+   },
+   "mpii": {
+    "auc": 0.775,
+    "lo": 0.7,
+    "hi": 0.918,
+    "n": 138,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.692,
+    "lo": 0.692,
+    "hi": 0.692,
+    "n": 108,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.748,
+   "sclera": 0.724,
+   "lidskin": 0.651,
+   "seam": 0.775,
+   "outside": 0.786
+  },
+  "gradcam_enrichment": {
+   "iris": 1.84,
+   "sclera": 1.41,
+   "lidskin": 1.45,
+   "seam": 0.88,
+   "outside": 0.67
+  },
+  "meet": {
+   "auc": 0.717,
+   "lo": 0.686,
+   "hi": 0.75,
+   "n": 2562,
+   "people": 81
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.506,
+    "lo": 0.498,
+    "hi": 0.514,
+    "n": 2562,
+    "people": 81
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.491,
+    "lo": 0.482,
+    "hi": 0.499,
+    "n": 2562,
+    "people": 81
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.496,
+    "lo": 0.485,
+    "hi": 0.505,
+    "n": 2562,
+    "people": 81
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.497,
+    "lo": 0.484,
+    "hi": 0.507,
+    "n": 2562,
+    "people": 81
+   },
+   "seam_gradient": {
+    "auc": 0.499,
+    "lo": 0.488,
+    "hi": 0.51,
+    "n": 2562,
+    "people": 81
+   }
+  },
+  "native": {
+   "all": {
+    "auc": 0.631,
+    "lo": 0.574,
+    "hi": 0.722,
+    "n": 246,
+    "people": 5
+   },
+   "per_src": {
+    "mpii": {
+     "auc": 0.604,
+     "lo": 0.556,
+     "hi": 0.676,
+     "n": 138,
+     "people": 4
+    },
+    "shyam": {
+     "auc": 0.78,
+     "lo": 0.78,
+     "hi": 0.78,
+     "n": 108,
+     "people": 1
+    }
+   },
+   "meet": {
+    "auc": 0.559,
+    "lo": 0.448,
+    "hi": 0.648,
+    "n": 246,
+    "people": 5
+   }
+  },
+  "temporal": {
+   "stress/read_still": {
+    "n": 45,
+    "jit_med_out": 1.43,
+    "jit_med_in": 1.51,
+    "jit_p95_out": 9.75,
+    "jit_p95_in": 9.85,
+    "flicker_ratio": 0.98,
+    "flicker_out": 2.97,
+    "ear_ratio": 1.01,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 7.7
+   },
+   "stress/read_turns": {
+    "n": 45,
+    "jit_med_out": 2.68,
+    "jit_med_in": 2.63,
+    "jit_p95_out": 8.68,
+    "jit_p95_in": 9.24,
+    "flicker_ratio": 0.99,
+    "flicker_out": 4.69,
+    "ear_ratio": 1.005,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 9.1
+   },
+   "stress/read_nods": {
+    "n": 45,
+    "jit_med_out": 2.67,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 4.61,
+    "jit_p95_in": 4.9,
+    "flicker_ratio": 0.98,
+    "flicker_out": 4.15,
+    "ear_ratio": 1.007,
+    "ear_corr": 1.0,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 13.3
+   },
+   "stress/fast_shake": {
+    "n": 45,
+    "jit_med_out": 2.3,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 6.83,
+    "jit_p95_in": 6.84,
+    "flicker_ratio": 0.99,
+    "flicker_out": 4.21,
+    "ear_ratio": 1.001,
+    "ear_corr": 1.0,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 11.6
+   },
+   "video/reading": {
+    "n": 60,
+    "jit_med_out": 0.82,
+    "jit_med_in": 0.76,
+    "jit_p95_out": 5.01,
+    "jit_p95_in": 5.14,
+    "flicker_ratio": 0.99,
+    "flicker_out": 1.33,
+    "ear_ratio": 1.005,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 15.3
+   },
+   "stress/camera_real": {
+    "n": 45,
+    "jit_med_out": 2.22,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 5.38,
+    "jit_p95_in": 5.41,
+    "flicker_ratio": 0.98,
+    "flicker_out": 3.72,
+    "ear_ratio": 1.002,
+    "ear_corr": 1.0,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 4.1
+   }
+  },
+  "sec": 310
+ },
+ "flowcx3gn": {
+  "all": {
+   "auc": 0.993,
+   "lo": 0.986,
+   "hi": 0.998,
+   "n": 2562,
+   "people": 81
+  },
+  "per_src": {
+   "col": {
+    "auc": 0.999,
+    "lo": 0.999,
+    "hi": 1.0,
+    "n": 1680,
+    "people": 56
+   },
+   "eott": {
+    "auc": 0.974,
+    "lo": 0.933,
+    "hi": 0.997,
+    "n": 636,
+    "people": 20
+   },
+   "mpii": {
+    "auc": 0.876,
+    "lo": 0.803,
+    "hi": 0.966,
+    "n": 138,
+    "people": 4
+   },
+   "shyam": {
+    "auc": 0.996,
+    "lo": 0.996,
+    "hi": 0.996,
+    "n": 108,
+    "people": 1
+   }
+  },
+  "occlusion_auc": {
+   "iris": 0.912,
+   "sclera": 0.982,
+   "lidskin": 0.905,
+   "seam": 0.986,
+   "outside": 0.984
+  },
+  "gradcam_enrichment": {
+   "iris": 2.22,
+   "sclera": 2.45,
+   "lidskin": 2.67,
+   "seam": 0.51,
+   "outside": 0.17
+  },
+  "meet": {
+   "auc": 0.786,
+   "lo": 0.752,
+   "hi": 0.824,
+   "n": 2562,
+   "people": 81
+  },
+  "cue_auc_ci": {
+   "colour_dL_core_vs_skin": {
+    "auc": 0.514,
+    "lo": 0.508,
+    "hi": 0.521,
+    "n": 2562,
+    "people": 81
+   },
+   "colour_dab_core_vs_skin": {
+    "auc": 0.483,
+    "lo": 0.473,
+    "hi": 0.491,
+    "n": 2562,
+    "people": 81
+   },
+   "sharp_core_vs_skin": {
+    "auc": 0.392,
+    "lo": 0.361,
+    "hi": 0.413,
+    "n": 2562,
+    "people": 81
+   },
+   "noise_core_vs_skin": {
+    "auc": 0.453,
+    "lo": 0.434,
+    "hi": 0.467,
+    "n": 2562,
+    "people": 81
+   },
+   "seam_gradient": {
+    "auc": 0.48,
+    "lo": 0.467,
+    "hi": 0.492,
+    "n": 2562,
+    "people": 81
+   }
+  },
+  "native": {
+   "all": {
+    "auc": 0.804,
+    "lo": 0.765,
+    "hi": 0.925,
+    "n": 246,
+    "people": 5
+   },
+   "per_src": {
+    "mpii": {
+     "auc": 0.844,
+     "lo": 0.768,
+     "hi": 0.961,
+     "n": 138,
+     "people": 4
+    },
+    "shyam": {
+     "auc": 0.927,
+     "lo": 0.927,
+     "hi": 0.927,
+     "n": 108,
+     "people": 1
+    }
+   },
+   "meet": {
+    "auc": 0.527,
+    "lo": 0.488,
+    "hi": 0.666,
+    "n": 246,
+    "people": 5
+   }
+  },
+  "temporal": {
+   "stress/read_still": {
+    "n": 45,
+    "jit_med_out": 2.1,
+    "jit_med_in": 1.51,
+    "jit_p95_out": 7.68,
+    "jit_p95_in": 9.85,
+    "flicker_ratio": 1.01,
+    "flicker_out": 3.05,
+    "ear_ratio": 1.048,
+    "ear_corr": 0.98,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 3.5
+   },
+   "stress/read_turns": {
+    "n": 45,
+    "jit_med_out": 2.35,
+    "jit_med_in": 2.63,
+    "jit_p95_out": 5.81,
+    "jit_p95_in": 9.24,
+    "flicker_ratio": 1.0,
+    "flicker_out": 4.78,
+    "ear_ratio": 1.048,
+    "ear_corr": 0.98,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 3.8
+   },
+   "stress/read_nods": {
+    "n": 45,
+    "jit_med_out": 2.06,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 4.46,
+    "jit_p95_in": 4.9,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.25,
+    "ear_ratio": 1.08,
+    "ear_corr": 0.77,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 7.3
+   },
+   "stress/fast_shake": {
+    "n": 45,
+    "jit_med_out": 2.43,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 7.84,
+    "jit_p95_in": 6.84,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.3,
+    "ear_ratio": 1.039,
+    "ear_corr": 0.87,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 6.4
+   },
+   "video/reading": {
+    "n": 60,
+    "jit_med_out": 0.87,
+    "jit_med_in": 0.76,
+    "jit_p95_out": 4.83,
+    "jit_p95_in": 5.14,
+    "flicker_ratio": 1.02,
+    "flicker_out": 1.37,
+    "ear_ratio": 1.063,
+    "ear_corr": 0.97,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 6.7
+   },
+   "stress/camera_real": {
+    "n": 45,
+    "jit_med_out": 2.01,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 6.83,
+    "jit_p95_in": 5.41,
+    "flicker_ratio": 1.01,
+    "flicker_out": 3.81,
+    "ear_ratio": 1.05,
+    "ear_corr": 0.94,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 4.0
+   }
+  },
+  "sec": 332
+ },
+ "v10a0gn": {
+  "error": "Error(s) in loading state_dict for FlowNet:\n\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". "
+ },
+ "v10a1gn": {
+  "error": "Error(s) in loading state_dict for FlowNet:\n\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". "
+ },
+ "v10b0gn": {
+  "error": "Error(s) in loading state_dict for FlowNet:\n\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". "
+ },
+ "v10b1gn": {
+  "error": "Error(s) in loading state_dict for FlowNet:\n\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". "
+ },
+ "v10c0gn": {
+  "error": "Error(s) in loading state_dict for FlowNet:\n\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". "
+ },
+ "v10c1gn": {
+  "error": "Error(s) in loading state_dict for FlowNet:\n\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". "
+ }
+}
