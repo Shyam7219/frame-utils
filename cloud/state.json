@@ -2,7 +2,8 @@
  "watch": [
   "KUSER2/eyelock-detect",
   "KUSER3/eyelock-resynth-v12a",
-  "KUSER4/eyelock-resynth-v12b"
+  "KUSER4/eyelock-resynth-v12b",
+  "KUSER3/eyelock-resynth-q13b"
  ],
  "wake_at": null,
  "handled_wake": "2026-12-30 07:04 UTC 2/eyelock-detect: ERROR -> QUEUED; 3/eyelock-resynth-v12a: QUEUED -> RUNNING; 4/eyelock-resynth-v12b: QUEUED -> RUNNING; IDLE HEARTBEAT: 5/8 GPU slots free for 204 min (per-acc active {1: 0, 2: 1, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
@@ -51,19 +52,20 @@
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched.",
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake.",
   "30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE.",
-  "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok)."
+  "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok).",
+  "30 Dec 07:24 UTC AUTOPILOT launched queued job q13b-acc3 on acc3 (brain silent, slots idle)"
  ],
  "gate": {
-  "mathematician": "PASS: eval-only rerun; noise n=sqrt(rho)*z1+sqrt(1-rho)*z2 kept identical math, only moved to numpy float32 (unit variance, rho in [0,.95] clamped); no loss change",
-  "architect": "PASS: change is CPU-branch only in fresh_noise; GPU training path untouched, ONNX/live path not involved, 6.8 ms/frame budget unchanged, no new dep (numpy already imported)",
-  "AI trainer/tuner": "PASS: no training in this job; v10a0 best ckpt (gaze 3.55 deg unified) scored as-is, no ckpt re-selection, so no val/test leakage possible here",
-  "AI scientist": "PASS: targets the missing cue number: v10 raw/meet detector AUC (goal 0.5, gate .84 for launching 5 h run); stack trace in 4 failed runs points at train_resynth.py line 120",
-  "data scientist": "PASS: detect kernel uses same person-disjoint real/edit sets as v8-v10 scoring (eval persons md5%5==0); matched classes, no data change in this job",
-  "AI engineer": "PASS: read the real stack from kernel log (fresh_noise line 120 <- warp 164 <- adapters.edit 115 <- script.py gen 170); dataset eyelock-eval-code versioned with patched file before kernel push",
-  "ML engineer": "PASS: smoke exemption: only the CPU RNG combine changed (byte-identical elsewhere), run #4 already got through temporal eval at 1216 s before crashing, so path is verified up to the crash point",
-  "researcher": "PASS: tests hypothesis 'torch CPU mul/add SIGFPE'; refuted if the kernel crashes again at the same line 120 after numpy-only math; compared later against v8 AUC and real-vs-real ~0.5 control in detect.json",
-  "scientist": "PASS: claims limited: no v10 AUC exists yet (4 crashes), gaze 3.55 vs v11 ~6 deg gap is unverified; nothing reported as a result until detect.json has CIs"
+  "mathematician": "PASS: 2 cfgs seed 52, 1 h, bootstrap CI on gaze rows n>=80 persons; loss weights W_ADV<=0.1, W_GRAIN<=1.0 within v10 range tested (0.05/0.5)",
+  "architect": "PASS: model class unchanged from v10a0 (6.8 ms/frame CPU, ONNX-exportable, <=33 ms budget), only loss weights/seed vary",
+  "AI trainer/tuner": "PASS: SELFTEST copy-collapse probe runs in driver, LR default 5e-4 unchanged, best ckpt picked on val split not test, 1 h run so no overfit risk",
+  "AI scientist": "PASS: seed 52 replicate of v10a0 recipe: refuted if gaze differs >0.5 deg from 3.55; serves goal gaze 3 deg and AUC 0.5 via in-kernel detect",
+  "data scientist": "PASS: same 80-person person-disjoint split, md5(pid)%5==0 eval persons never trained, matched real/edit classes as v8-v12",
+  "AI engineer": "PASS: make_driver2 same path as v12b (pushed OK on acc4), datasets eyelock-* attached via EXTRA_DS, score.json written to cfg dirs, KUSER3 placeholders filled by kg",
+  "ML engineer": "PASS: smoke exemption: code byte-identical to v12b run (running OK 07:04), only env values and seed changed",
+  "researcher": "PASS: compares vs v10a0 3.55 deg unified gaze and v12b replicate; control = identity floor in score.json; best-ckpt flagged optimistic",
+  "scientist": "PASS: claims limited to gaze deg on mpii/sj40/sj89 with CI; no undetectability claim until detect AUC for v10 exists"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-0720-v10detect4"
+ "gate_job": "q13b-acc3"
 }
