@@ -1,0 +1,121 @@
+Downloading core.cpython-313.pyc to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 1.23MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 1.45MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to cloud/results/20261230-0401-fetch10/trace/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 816kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/adapters.py
+Downloading core.py to cloud/results/20261230-0401-fetch10/trace/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 9.68MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/core.py
+Downloading datasets.py to cloud/results/20261230-0401-fetch10/trace/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 16.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/datasets.py
+Downloading scorecard.py to cloud/results/20261230-0401-fetch10/trace/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 2.31MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/bench/unified/scorecard.py
+Downloading common.py to cloud/results/20261230-0401-fetch10/trace/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 779kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/proto/geowarp/common.py
+Downloading train_flow.py to cloud/results/20261230-0401-fetch10/trace/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 1.01MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to cloud/results/20261230-0401-fetch10/trace/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 30.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/root/train/export_onnx.py
+Downloading mpii_.pkl to cloud/results/20261230-0401-fetch10/trace/trace/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:00, 5.78MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 18.3MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/cache/mpii_.pkl
+Downloading shyam_.pkl to cloud/results/20261230-0401-fetch10/trace/trace/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s] 74%|███████▍  | 1.00M/1.36M [00:00<00:00, 5.50MB/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 6.96MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/cache/shyam_.pkl
+Downloading stress_.pkl to cloud/results/20261230-0401-fetch10/trace/trace/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s] 59%|█████▊    | 1.00M/1.70M [00:00<00:00, 4.89MB/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 7.39MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/cache/stress_.pkl
+Downloading detect.log to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/2.45k [00:00<?, ?B/s]100%|██████████| 2.45k/2.45k [00:00<00:00, 19.8MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/detect.log
+Downloading oof_trace_C0.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.37k [00:00<?, ?B/s]100%|██████████| 1.37k/1.37k [00:00<00:00, 11.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_C0.npz
+Downloading oof_trace_C0_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 11.8MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_C0_meet.npz
+Downloading oof_trace_C1_current.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.37k [00:00<?, ?B/s]100%|██████████| 1.37k/1.37k [00:00<00:00, 10.7MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_C1_current.npz
+Downloading oof_trace_C1_current_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 12.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_C1_current_meet.npz
+Downloading oof_trace_rt_cubic_feather_rint.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 8.79MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_cubic_feather_rint.npz
+Downloading oof_trace_rt_cubic_feather_rint_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 12.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_cubic_feather_rint_meet.npz
+Downloading oof_trace_rt_lanczos_feather_rint.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.37k [00:00<?, ?B/s]100%|██████████| 1.37k/1.37k [00:00<00:00, 11.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_lanczos_feather_rint.npz
+Downloading oof_trace_rt_lanczos_feather_rint_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 10.9MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_lanczos_feather_rint_meet.npz
+Downloading oof_trace_rt_linear_feather_rint.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 12.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_linear_feather_rint.npz
+Downloading oof_trace_rt_linear_feather_rint_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 11.9MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_linear_feather_rint_meet.npz
+Downloading oof_trace_rt_linear_hard_rint.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.37k [00:00<?, ?B/s]100%|██████████| 1.37k/1.37k [00:00<00:00, 9.84MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_linear_hard_rint.npz
+Downloading oof_trace_rt_linear_hard_rint_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.39k [00:00<?, ?B/s]100%|██████████| 1.39k/1.39k [00:00<00:00, 11.7MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_rt_linear_hard_rint_meet.npz
+Downloading oof_trace_trunc_bias_only.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 12.1MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_trunc_bias_only.npz
+Downloading oof_trace_trunc_bias_only_meet.npz to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/1.38k [00:00<?, ?B/s]100%|██████████| 1.38k/1.38k [00:00<00:00, 9.08MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/oof_trace_trunc_bias_only_meet.npz
+Downloading pipeline_trace.json to cloud/results/20261230-0401-fetch10/trace/trace
+  0%|          | 0.00/3.46k [00:00<?, ?B/s]100%|██████████| 3.46k/3.46k [00:00<00:00, 23.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace/pipeline_trace.json
+Downloading detect.cpython-313.pyc to cloud/results/20261230-0401-fetch10/trace/trace_code/__pycache__
+  0%|          | 0.00/67.1k [00:00<?, ?B/s]100%|██████████| 67.1k/67.1k [00:00<00:00, 2.01MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace_code/__pycache__/detect.cpython-313.pyc
+Downloading detect.py to cloud/results/20261230-0401-fetch10/trace/trace_code
+  0%|          | 0.00/30.5k [00:00<?, ?B/s]100%|██████████| 30.5k/30.5k [00:00<00:00, 797kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/trace/trace_code/detect.py
+Kernel log downloaded to cloud/results/20261230-0401-fetch10/trace/eyelock-pipeline-trace.log 

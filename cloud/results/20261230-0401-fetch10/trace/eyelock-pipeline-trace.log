@@ -1,0 +1,64 @@
+[{"stream_name":"stdout","time":1.188292267,"data":"detect.py from GitHub main\n"}
+,{"stream_name":"stdout","time":10.279891009,"data":"pip onnxruntime-gpu 0\n"}
+,{"stream_name":"stdout","time":11.813814193,"data":"pip h5py 0\n"}
+,{"stream_name":"stdout","time":13.436074801,"data":"pip scikit-image 0\n"}
+,{"stream_name":"stdout","time":17.070236175,"data":"pip mediapipe\u003e=0.10.30,\u003c1 0\n"}
+,{"stream_name":"stderr","time":57.044926944,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":57.044965425,"data":"W0000 00:00:1798602476.166060     121 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.\n"}
+,{"stream_name":"stderr","time":57.36180775,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":57.365582124,"data":"W0000 00:00:1798602476.486812     125 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stderr","time":57.392063158,"data":"W0000 00:00:1798602476.513255     125 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stdout","time":73.074418679,"data":"  cache mpii: 0/539\n"}
+,{"stream_name":"stdout","time":80.367906998,"data":"  cache mpii: 50/539\n"}
+,{"stream_name":"stdout","time":87.470568224,"data":"  cache mpii: 100/539\n"}
+,{"stream_name":"stdout","time":94.510208063,"data":"  cache mpii: 150/539\n"}
+,{"stream_name":"stdout","time":101.616123072,"data":"  cache mpii: 200/539\n"}
+,{"stream_name":"stdout","time":108.606558813,"data":"  cache mpii: 250/539\n"}
+,{"stream_name":"stdout","time":115.668288236,"data":"  cache mpii: 300/539\n"}
+,{"stream_name":"stdout","time":122.707154066,"data":"  cache mpii: 350/539\n"}
+,{"stream_name":"stdout","time":129.671243549,"data":"  cache mpii: 400/539\n"}
+,{"stream_name":"stdout","time":136.734847531,"data":"  cache mpii: 450/539\n"}
+,{"stream_name":"stdout","time":143.828779389,"data":"  cache mpii: 500/539\n"}
+,{"stream_name":"stdout","time":177.1265994,"data":"  cache shyam: 0/176\n"}
+,{"stream_name":"stdout","time":179.25798211,"data":"  cache shyam: 50/176\n"}
+,{"stream_name":"stdout","time":181.324863251,"data":"  cache shyam: 100/176\n"}
+,{"stream_name":"stdout","time":183.413309245,"data":"  cache shyam: 150/176\n"}
+,{"stream_name":"stdout","time":192.071787991,"data":"  cache stress: 0/221\n"}
+,{"stream_name":"stdout","time":195.953471675,"data":"  cache stress: 50/221\n"}
+,{"stream_name":"stdout","time":199.804696641,"data":"  cache stress: 100/221\n"}
+,{"stream_name":"stdout","time":203.666482301,"data":"  cache stress: 150/221\n"}
+,{"stream_name":"stdout","time":207.522555078,"data":"  cache stress: 200/221\n"}
+,{"stream_name":"stdout","time":211.325113277,"data":"[trace] frame-sourced REAL 123 -\u003e halves 61/61, people 5 (178s)\n"}
+,{"stream_name":"stdout","time":211.496073721,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":211.786745634,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 41%|████      | 18.2M/44.7M [00:00\u003c00:00, 191MB/s]\r 86%|████████▌ | 38.5M/44.7M [00:00\u003c00:00, 203MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 202MB/s]\n"}
+,{"stream_name":"stderr","time":211.847841897,"data":"/kaggle/working/trace_code/detect.py:258: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":211.847893167,"data":"  sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=steps); scaler = torch.cuda.amp.GradScaler(enabled=dev == \"cuda\")\n"}
+,{"stream_name":"stdout","time":219.159068181,"data":"  [trace_C0] AUC {'auc': 0.528, 'lo': 0.426, 'hi': 0.717, 'n': 122, 'people': 5}  per_src mpii: 0.584, shyam: 0.524  (8s)\n"}
+,{"stream_name":"stdout","time":224.229802251,"data":"  [trace_C0_meet] AUC {'auc': 0.594, 'lo': 0.445, 'hi': 0.785, 'n': 122, 'people': 5}  per_src mpii: 0.619, shyam: 0.501  (5s)\n"}
+,{"stream_name":"stdout","time":233.918314098,"data":"  [trace_C1_current] AUC {'auc': 0.624, 'lo': 0.569, 'hi': 0.741, 'n': 122, 'people': 5}  per_src mpii: 0.668, shyam: 0.564  (7s)\n"}
+,{"stream_name":"stdout","time":239.074243252,"data":"  [trace_C1_current_meet] AUC {'auc': 0.574, 'lo': 0.481, 'hi': 0.725, 'n': 122, 'people': 5}  per_src mpii: 0.612, shyam: 0.473  (5s)\n"}
+,{"stream_name":"stdout","time":249.048555493,"data":"  [trace_rt_linear_feather_rint] AUC {'auc': 0.586, 'lo': 0.491, 'hi': 0.716, 'n': 122, 'people': 5}  per_src mpii: 0.615, shyam: 0.554  (7s)\n"}
+,{"stream_name":"stdout","time":254.350083286,"data":"  [trace_rt_linear_feather_rint_meet] AUC {'auc': 0.577, 'lo': 0.461, 'hi': 0.768, 'n': 122, 'people': 5}  per_src mpii: 0.627, shyam: 0.424  (5s)\n"}
+,{"stream_name":"stdout","time":264.446791861,"data":"  [trace_rt_linear_hard_rint] AUC {'auc': 0.553, 'lo': 0.441, 'hi': 0.724, 'n': 122, 'people': 5}  per_src mpii: 0.607, shyam: 0.509  (7s)\n"}
+,{"stream_name":"stdout","time":269.817909858,"data":"  [trace_rt_linear_hard_rint_meet] AUC {'auc': 0.59, 'lo': 0.484, 'hi': 0.762, 'n': 122, 'people': 5}  per_src mpii: 0.619, shyam: 0.488  (5s)\n"}
+,{"stream_name":"stdout","time":280.134464969,"data":"  [trace_rt_cubic_feather_rint] AUC {'auc': 0.533, 'lo': 0.411, 'hi': 0.718, 'n': 122, 'people': 5}  per_src mpii: 0.594, shyam: 0.486  (7s)\n"}
+,{"stream_name":"stdout","time":285.466238103,"data":"  [trace_rt_cubic_feather_rint_meet] AUC {'auc': 0.572, 'lo': 0.479, 'hi': 0.735, 'n': 122, 'people': 5}  per_src mpii: 0.615, shyam: 0.449  (5s)\n"}
+,{"stream_name":"stdout","time":295.508069846,"data":"  [trace_rt_lanczos_feather_rint] AUC {'auc': 0.543, 'lo': 0.421, 'hi': 0.71, 'n': 122, 'people': 5}  per_src mpii: 0.591, shyam: 0.494  (7s)\n"}
+,{"stream_name":"stdout","time":300.700212769,"data":"  [trace_rt_lanczos_feather_rint_meet] AUC {'auc': 0.574, 'lo': 0.451, 'hi': 0.774, 'n': 122, 'people': 5}  per_src mpii: 0.608, shyam: 0.488  (5s)\n"}
+,{"stream_name":"stdout","time":309.674430563,"data":"  [trace_trunc_bias_only] AUC {'auc': 0.506, 'lo': 0.419, 'hi': 0.704, 'n': 122, 'people': 5}  per_src mpii: 0.586, shyam: 0.462  (7s)\n"}
+,{"stream_name":"stdout","time":314.828777329,"data":"  [trace_trunc_bias_only_meet] AUC {'auc': 0.58, 'lo': 0.463, 'hi': 0.814, 'n': 122, 'people': 5}  per_src mpii: 0.634, shyam: 0.488  (5s)\n"}
+,{"stream_name":"stdout","time":314.832892082,"data":"[trace] done -\u003e /kaggle/working/trace/pipeline_trace.json: {'worst_meet': 'rt_linear_hard_rint', 'best_meet': 'rt_cubic_feather_rint', 'meet_auc': {'C1_current': 0.574, 'rt_linear_feather_rint': 0.577, 'rt_linear_hard_rint': 0.59, 'rt_cubic_feather_rint': 0.572, 'rt_lanczos_feather_rint': 0.574, 'trunc_bias_only': 0.58}, 'raw_auc': {'C1_current': 0.624, 'rt_linear_feather_rint': 0.586, 'rt_linear_hard_rint': 0.553, 'rt_cubic_feather_rint': 0.533, 'rt_lanczos_feather_rint': 0.543, 'trunc_bias_only': 0.506}}\n"}
+,{"stream_name":"stderr","time":315.62192489,"data":"Exception ignored in: \u003cfunction FaceLandmarker.__del__ at 0x7bf3c9980e00\u003e\n"}
+,{"stream_name":"stderr","time":315.621959756,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":315.621965882,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3353, in __del__\n"}
+,{"stream_name":"stderr","time":315.621998841,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/vision/face_landmarker.py\", line 3328, in close\n"}
+,{"stream_name":"stderr","time":315.62200402,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/core/serial_dispatcher.py\", line 74, in shutdown_aware_handler\n"}
+,{"stream_name":"stderr","time":315.622008271,"data":"  File \"/usr/local/lib/python3.13/dist-packages/mediapipe/tasks/python/core/mediapipe_c_utils.py\", line 126, in dispatcher_wrapper\n"}
+,{"stream_name":"stderr","time":315.622052609,"data":"TypeError: 'NoneType' object is not callable\n"}
+,{"stream_name":"stderr","time":321.897466835,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":321.897490202,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":322.088501049,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":322.08853678,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":322.847428935,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":323.358418166,"data":"[NbConvertApp] Writing 315363 bytes to __results__.html\n"}
+]

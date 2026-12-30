@@ -1,0 +1,149 @@
+Downloading adapters.cpython-313.pyc to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/__pycache__
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 2.27MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 879kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 1.60MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to cloud/results/20261230-0401-fetch10/ue/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 627kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/adapters.py
+Downloading core.py to cloud/results/20261230-0401-fetch10/ue/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 3.29MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/core.py
+Downloading datasets.py to cloud/results/20261230-0401-fetch10/ue/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 6.11MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/datasets.py
+Downloading scorecard.py to cloud/results/20261230-0401-fetch10/ue/root/bench/unified
+  0%|          | 0.00/14.9k [00:00<?, ?B/s]100%|██████████| 14.9k/14.9k [00:00<00:00, 2.54MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/bench/unified/scorecard.py
+Downloading common.py to cloud/results/20261230-0401-fetch10/ue/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 1.35MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to cloud/results/20261230-0401-fetch10/ue/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 1.24MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to cloud/results/20261230-0401-fetch10/ue/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 907kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to cloud/results/20261230-0401-fetch10/ue/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 29.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/root/train/export_onnx.py
+Downloading mpii_per100_pidsp11-p12-p13-p14.pkl to cloud/results/20261230-0401-fetch10/ue/unified/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:00, 6.91MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 21.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cache/mpii_per100_pidsp11-p12-p13-p14.pkl
+Downloading shyam_.pkl to cloud/results/20261230-0401-fetch10/ue/unified/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 14.3MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cache/shyam_.pkl
+Downloading sj40_.pkl to cloud/results/20261230-0401-fetch10/ue/unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s] 85%|████████▌ | 1.00M/1.18M [00:00<00:00, 5.27MB/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 5.97MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cache/sj40_.pkl
+Downloading stress_nclip45.pkl to cloud/results/20261230-0401-fetch10/ue/unified/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s] 59%|█████▊    | 1.00M/1.70M [00:00<00:00, 5.36MB/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 8.09MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cache/stress_nclip45.pkl
+Downloading video_.pkl to cloud/results/20261230-0401-fetch10/ue/unified/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 3.85MB/s]100%|██████████| 469k/469k [00:00<00:00, 3.84MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cache/video_.pkl
+Downloading cmp_mf5_acc1__flow3gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 17.3kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__flow3gn.json
+Downloading cmp_mf5_acc1__flowcx3gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 20.4kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__flowcx3gn.json
+Downloading cmp_mf5_acc1__v10a0gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 19.6kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__v10a0gn.json
+Downloading cmp_mf5_acc1__v10a1gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 20.6kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__v10a1gn.json
+Downloading cmp_mf5_acc1__v10b0gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 13.6kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__v10b0gn.json
+Downloading cmp_mf5_acc1__v10b1gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 20.1kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__v10b1gn.json
+Downloading cmp_mf5_acc1__v10c0gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 18.9kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__v10c0gn.json
+Downloading cmp_mf5_acc1__v10c1gn.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/2.00 [00:00<?, ?B/s]100%|██████████| 2.00/2.00 [00:00<00:00, 20.2kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/cmp_mf5_acc1__v10c1gn.json
+Downloading flow3gn.card.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 776kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flow3gn.card.json
+Downloading flow3gn__mpii.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 4.43MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flow3gn__mpii.json
+Downloading flow3gn__shyam.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 893kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flow3gn__shyam.json
+Downloading flow3gn__sj40.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 2.55MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flow3gn__sj40.json
+Downloading flow3gn__stress.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/102k [00:00<?, ?B/s]100%|██████████| 102k/102k [00:00<00:00, 2.63MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flow3gn__stress.json
+Downloading flow3gn__video.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 1.84MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flow3gn__video.json
+Downloading flowcx3gn.card.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 1.34MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flowcx3gn.card.json
+Downloading flowcx3gn__mpii.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 4.16MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flowcx3gn__mpii.json
+Downloading flowcx3gn__shyam.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 718kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flowcx3gn__shyam.json
+Downloading flowcx3gn__sj40.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 1.12MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flowcx3gn__sj40.json
+Downloading flowcx3gn__stress.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/102k [00:00<?, ?B/s]100%|██████████| 102k/102k [00:00<00:00, 1.06MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flowcx3gn__stress.json
+Downloading flowcx3gn__video.json to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 1.06MB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/flowcx3gn__video.json
+Downloading run.log to cloud/results/20261230-0401-fetch10/ue/unified
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 949kB/s]
+
+Output file downloaded to cloud/results/20261230-0401-fetch10/ue/unified/run.log
+Kernel log downloaded to cloud/results/20261230-0401-fetch10/ue/eyelock-unified-eval.log 

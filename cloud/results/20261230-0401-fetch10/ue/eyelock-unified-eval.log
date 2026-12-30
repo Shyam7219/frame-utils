@@ -1,0 +1,463 @@
+[{"stream_name":"stdout","time":12.414689294,"data":"pip onnxruntime-gpu 0 \n"}
+,{"stream_name":"stdout","time":14.031666545,"data":"pip h5py 0 \n"}
+,{"stream_name":"stdout","time":15.644268761,"data":"pip scikit-image 0 \n"}
+,{"stream_name":"stdout","time":18.872535076,"data":"pip mediapipe\u003e=0.10.30,\u003c1 0 to account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stdout","time":18.872571444,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":18.872577297,"data":"ydf 0.15.0 requires protobuf\u003c7.0.0,\u003e=5.29.1, but you have protobuf 7.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":18.872580949,"data":"\n"}
+,{"stream_name":"stdout","time":19.185779352,"data":"ort 1.32.0 ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']\n"}
+,{"stream_name":"stdout","time":22.827563339,"data":"inputs: ['/kaggle/input/datasets/KUSER2/eyelock-eval-bundle/benchdata/eth_xgaze_resnet18.onnx', '/kaggle/input/datasets/KUSER2/eyelock-eval-bundle/benchdata/resnet18_gaze.onnx', '/kaggle/input/datasets/KUSER2/eyelock-eval-bundle/models_ours/mf11d_acc4.onnx', '/kaggle/input/datasets/KUSER2/eyelock-eval-bundle/models_ours/mf11d_acc4m.onnx', '/kaggle/input/datasets/KUSER2/eyelock-eval-bundle/models_ours/mf5_acc1.onnx', '/kaggle/input/datasets/KUSER2/eyelock-eval-extra/r13gb_acc2.onnx', '/kaggle/input/datasets/KUSER2/eyelock-eval-extra/r13gb_acc4.onnx']\n"}
+,{"stream_name":"stdout","time":36.599926867,"data":"CANDS ['flow3gn=flow:/kaggle/input/datasets/KUSER2/eyelock-eval-extra/flow_seed2_best.pt:gn', 'flowcx3gn=flow:/kaggle/input/eyelock-eval-cx3/flow_cx3_best.pt:gn', 'v10a0gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10a0_best.pt:gn', 'v10a1gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10a1_best.pt:gn', 'v10b0gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10b0_best.pt:gn', 'v10b1gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10b1_best.pt:gn', 'v10c0gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10c0_best.pt:gn', 'v10c1gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10c1_best.pt:gn']\n"}
+,{"stream_name":"stdout","time":36.600007908,"data":"\u003e\u003e run --cand flow3gn=flow:/kaggle/input/datasets/KUSER2/eyelock-eval-extra/flow_seed2_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":377.466696409,"data":" [\n"}
+,{"stream_name":"stdout","time":377.466755217,"data":"      6.33,\n"}
+,{"stream_name":"stdout","time":377.466760217,"data":"      8.74\n"}
+,{"stream_name":"stdout","time":377.466777726,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.466782975,"data":"     \"before\": 11.7,\n"}
+,{"stream_name":"stdout","time":377.466788103,"data":"     \"floor_loo\": 4.85,\n"}
+,{"stream_name":"stdout","time":377.466793089,"data":"     \"ratio_to_floor\": 1.57,\n"}
+,{"stream_name":"stdout","time":377.466798093,"data":"     \"remaining\": 0.406,\n"}
+,{"stream_name":"stdout","time":377.466802359,"data":"     \"below_floor_flag\": false,\n"}
+,{"stream_name":"stdout","time":377.466806641,"data":"     \"per_person\": {\n"}
+,{"stream_name":"stdout","time":377.466810931,"data":"      \"p11\": 5.73,\n"}
+,{"stream_name":"stdout","time":377.466815075,"data":"      \"p12\": 8.9,\n"}
+,{"stream_name":"stdout","time":377.466819251,"data":"      \"p13\": 8.21,\n"}
+,{"stream_name":"stdout","time":377.466823439,"data":"      \"p14\": 7.67\n"}
+,{"stream_name":"stdout","time":377.466827598,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.466831543,"data":"     \"floor_camlook_vs_truth\": 9.76\n"}
+,{"stream_name":"stdout","time":377.466835972,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.466855238,"data":"    \"decomp_rel\": {\n"}
+,{"stream_name":"stdout","time":377.466858044,"data":"     \"global_bias\": {\n"}
+,{"stream_name":"stdout","time":377.466861041,"data":"      \"rms\": 2.15,\n"}
+,{"stream_name":"stdout","time":377.466876218,"data":"      \"share\": 0.059\n"}
+,{"stream_name":"stdout","time":377.466880221,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.466883837,"data":"     \"person_bias\": {\n"}
+,{"stream_name":"stdout","time":377.466887183,"data":"      \"rms\": 4.08,\n"}
+,{"stream_name":"stdout","time":377.466891009,"data":"      \"share\": 0.21\n"}
+,{"stream_name":"stdout","time":377.466894831,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.466898059,"data":"     \"leakage\": {\n"}
+,{"stream_name":"stdout","time":377.466901303,"data":"      \"rms\": 4.05,\n"}
+,{"stream_name":"stdout","time":377.46690452,"data":"      \"share\": 0.207\n"}
+,{"stream_name":"stdout","time":377.46690775,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.46691083,"data":"     \"noise\": {\n"}
+,{"stream_name":"stdout","time":377.466914069,"data":"      \"rms\": 6.45,\n"}
+,{"stream_name":"stdout","time":377.466917302,"data":"      \"share\": 0.524\n"}
+,{"stream_name":"stdout","time":377.466920497,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.466923573,"data":"     \"total_rms\": 8.9,\n"}
+,{"stream_name":"stdout","time":377.466926765,"data":"     \"bias_vec\": [\n"}
+,{"stream_name":"stdout","time":377.466930041,"data":"      0.08,\n"}
+,{"stream_name":"stdout","time":377.46693324,"data":"      2.15\n"}
+,{"stream_name":"stdout","time":377.466936364,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.466939461,"data":"     \"within_person_slope_pitch_yaw\": [\n"}
+,{"stream_name":"stdout","time":377.466942787,"data":"      0.36,\n"}
+,{"stream_name":"stdout","time":377.46694593,"data":"      0.346\n"}
+,{"stream_name":"stdout","time":377.46694912,"data":"     ]\n"}
+,{"stream_name":"stdout","time":377.466957586,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.466971089,"data":"    \"leak_vs_judge_in\": {\n"}
+,{"stream_name":"stdout","time":377.466975052,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":377.466986432,"data":"      \"slope\": 0.658,\n"}
+,{"stream_name":"stdout","time":377.466990174,"data":"      \"r\": 0.84\n"}
+,{"stream_name":"stdout","time":377.466993427,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.466996524,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":377.466999692,"data":"      \"slope\": 0.512,\n"}
+,{"stream_name":"stdout","time":377.467002844,"data":"      \"r\": 0.84\n"}
+,{"stream_name":"stdout","time":377.467006019,"data":"     }\n"}
+,{"stream_name":"stdout","time":377.467009211,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.467012315,"data":"    \"leak_vs_truth\": {\n"}
+,{"stream_name":"stdout","time":377.467015566,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":377.467018745,"data":"      \"slope\": 0.341,\n"}
+,{"stream_name":"stdout","time":377.46702194,"data":"      \"r\": 0.38\n"}
+,{"stream_name":"stdout","time":377.467025114,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467028213,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":377.467031364,"data":"      \"slope\": 0.349,\n"}
+,{"stream_name":"stdout","time":377.467034539,"data":"      \"r\": 0.6\n"}
+,{"stream_name":"stdout","time":377.467037759,"data":"     }\n"}
+,{"stream_name":"stdout","time":377.46704082,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.46705337,"data":"    \"bias_mean_out\": [\n"}
+,{"stream_name":"stdout","time":377.467076889,"data":"     -8.18,\n"}
+,{"stream_name":"stdout","time":377.467081029,"data":"     -1.36\n"}
+,{"stream_name":"stdout","time":377.467084691,"data":"    ]\n"}
+,{"stream_name":"stdout","time":377.467088431,"data":"   },\n"}
+,{"stream_name":"stdout","time":377.467092018,"data":"   \"l2cs\": {\n"}
+,{"stream_name":"stdout","time":377.467095424,"data":"    \"abs\": {\n"}
+,{"stream_name":"stdout","time":377.467098723,"data":"     \"mean\": 6.93,\n"}
+,{"stream_name":"stdout","time":377.467102006,"data":"     \"median\": 6.23,\n"}
+,{"stream_name":"stdout","time":377.467105255,"data":"     \"ci_frames\": [\n"}
+,{"stream_name":"stdout","time":377.467108484,"data":"      6.55,\n"}
+,{"stream_name":"stdout","time":377.467111646,"data":"      7.31\n"}
+,{"stream_name":"stdout","time":377.467114776,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.467117912,"data":"     \"ci_people\": [\n"}
+,{"stream_name":"stdout","time":377.467121189,"data":"      6.32,\n"}
+,{"stream_name":"stdout","time":377.467124317,"data":"      7.52\n"}
+,{"stream_name":"stdout","time":377.467127434,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.467130485,"data":"     \"before\": 9.7,\n"}
+,{"stream_name":"stdout","time":377.467133697,"data":"     \"per_person\": {\n"}
+,{"stream_name":"stdout","time":377.467136932,"data":"      \"p11\": 7.46,\n"}
+,{"stream_name":"stdout","time":377.467143322,"data":"      \"p12\": 7.28,\n"}
+,{"stream_name":"stdout","time":377.467146742,"data":"      \"p13\": 6.88,\n"}
+,{"stream_name":"stdout","time":377.467155921,"data":"      \"p14\": 6.1\n"}
+,{"stream_name":"stdout","time":377.467159158,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467172694,"data":"     \"floor_all_frames_vs_truth\": 7.92\n"}
+,{"stream_name":"stdout","time":377.467176792,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.46718065,"data":"    \"decomp_abs\": {\n"}
+,{"stream_name":"stdout","time":377.467185554,"data":"     \"global_bias\": {\n"}
+,{"stream_name":"stdout","time":377.467189024,"data":"      \"rms\": 5.15,\n"}
+,{"stream_name":"stdout","time":377.467192259,"data":"      \"share\": 0.419\n"}
+,{"stream_name":"stdout","time":377.467195501,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467198687,"data":"     \"person_bias\": {\n"}
+,{"stream_name":"stdout","time":377.467201904,"data":"      \"rms\": 1.83,\n"}
+,{"stream_name":"stdout","time":377.467205277,"data":"      \"share\": 0.053\n"}
+,{"stream_name":"stdout","time":377.467208526,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467211572,"data":"     \"leakage\": {\n"}
+,{"stream_name":"stdout","time":377.467214805,"data":"      \"rms\": 2.17,\n"}
+,{"stream_name":"stdout","time":377.467217994,"data":"      \"share\": 0.075\n"}
+,{"stream_name":"stdout","time":377.467221197,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.46722429,"data":"     \"noise\": {\n"}
+,{"stream_name":"stdout","time":377.467227439,"data":"      \"rms\": 5.36,\n"}
+,{"stream_name":"stdout","time":377.467230644,"data":"      \"share\": 0.453\n"}
+,{"stream_name":"stdout","time":377.467233814,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467253736,"data":"     \"total_rms\": 7.95,\n"}
+,{"stream_name":"stdout","time":377.467260141,"data":"     \"bias_vec\": [\n"}
+,{"stream_name":"stdout","time":377.467263614,"data":"      -4.92,\n"}
+,{"stream_name":"stdout","time":377.467266852,"data":"      1.51\n"}
+,{"stream_name":"stdout","time":377.467273728,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.467277017,"data":"     \"within_person_slope_pitch_yaw\": [\n"}
+,{"stream_name":"stdout","time":377.467280386,"data":"      0.145,\n"}
+,{"stream_name":"stdout","time":377.46728359,"data":"      0.202\n"}
+,{"stream_name":"stdout","time":377.467286784,"data":"     ]\n"}
+,{"stream_name":"stdout","time":377.467289869,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.467292967,"data":"    \"rel\": {\n"}
+,{"stream_name":"stdout","time":377.467296165,"data":"     \"mean\": 5.26,\n"}
+,{"stream_name":"stdout","time":377.467299388,"data":"     \"median\": 4.53,\n"}
+,{"stream_name":"stdout","time":377.467302584,"data":"     \"ci_frames\": [\n"}
+,{"stream_name":"stdout","time":377.467305889,"data":"      4.92,\n"}
+,{"stream_name":"stdout","time":377.467310692,"data":"      5.63\n"}
+,{"stream_name":"stdout","time":377.467316793,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.467319456,"data":"     \"ci_people\": [\n"}
+,{"stream_name":"stdout","time":377.467334931,"data":"      4.35,\n"}
+,{"stream_name":"stdout","time":377.467339,"data":"      6.19\n"}
+,{"stream_name":"stdout","time":377.467350388,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.46735408,"data":"     \"before\": 7.14,\n"}
+,{"stream_name":"stdout","time":377.467357399,"data":"     \"floor_loo\": 8.64,\n"}
+,{"stream_name":"stdout","time":377.467360686,"data":"     \"ratio_to_floor\": 0.61,\n"}
+,{"stream_name":"stdout","time":377.467363957,"data":"     \"remaining\": -3376849.29,\n"}
+,{"stream_name":"stdout","time":377.467367306,"data":"     \"below_floor_flag\": true,\n"}
+,{"stream_name":"stdout","time":377.467370625,"data":"     \"per_person\": {\n"}
+,{"stream_name":"stdout","time":377.467373864,"data":"      \"p11\": 4.12,\n"}
+,{"stream_name":"stdout","time":377.467377078,"data":"      \"p12\": 6.09,\n"}
+,{"stream_name":"stdout","time":377.467380403,"data":"      \"p13\": 6.17,\n"}
+,{"stream_name":"stdout","time":377.46738363,"data":"      \"p14\": 4.66\n"}
+,{"stream_name":"stdout","time":377.46738686,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467390012,"data":"     \"floor_camlook_vs_truth\": 5.02\n"}
+,{"stream_name":"stdout","time":377.467393438,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.467396565,"data":"    \"decomp_rel\": {\n"}
+,{"stream_name":"stdout","time":377.467399844,"data":"     \"global_bias\": {\n"}
+,{"stream_name":"stdout","time":377.4674031,"data":"      \"rms\": 2.01,\n"}
+,{"stream_name":"stdout","time":377.467408115,"data":"      \"share\": 0.1\n"}
+,{"stream_name":"stdout","time":377.467414145,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467416674,"data":"     \"person_bias\": {\n"}
+,{"stream_name":"stdout","time":377.467430511,"data":"      \"rms\": 1.75,\n"}
+,{"stream_name":"stdout","time":377.467434641,"data":"      \"share\": 0.076\n"}
+,{"stream_name":"stdout","time":377.467438359,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467441503,"data":"     \"leakage\": {\n"}
+,{"stream_name":"stdout","time":377.467445497,"data":"      \"rms\": 2.17,\n"}
+,{"stream_name":"stdout","time":377.467448905,"data":"      \"share\": 0.116\n"}
+,{"stream_name":"stdout","time":377.467452122,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467455199,"data":"     \"noise\": {\n"}
+,{"stream_name":"stdout","time":377.467458347,"data":"      \"rms\": 5.36,\n"}
+,{"stream_name":"stdout","time":377.46746152,"data":"      \"share\": 0.708\n"}
+,{"stream_name":"stdout","time":377.467468526,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467471663,"data":"     \"total_rms\": 6.36,\n"}
+,{"stream_name":"stdout","time":377.467474808,"data":"     \"bias_vec\": [\n"}
+,{"stream_name":"stdout","time":377.467478056,"data":"      -0.76,\n"}
+,{"stream_name":"stdout","time":377.4674812,"data":"      1.86\n"}
+,{"stream_name":"stdout","time":377.46748559,"data":"     ],\n"}
+,{"stream_name":"stdout","time":377.46748884,"data":"     \"within_person_slope_pitch_yaw\": [\n"}
+,{"stream_name":"stdout","time":377.467492141,"data":"      0.145,\n"}
+,{"stream_name":"stdout","time":377.467495348,"data":"      0.202\n"}
+,{"stream_name":"stdout","time":377.467498523,"data":"     ]\n"}
+,{"stream_name":"stdout","time":377.467506805,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.467509581,"data":"    \"leak_vs_judge_in\": {\n"}
+,{"stream_name":"stdout","time":377.467512501,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":377.467526243,"data":"      \"slope\": 0.837,\n"}
+,{"stream_name":"stdout","time":377.467530771,"data":"      \"r\": 0.86\n"}
+,{"stream_name":"stdout","time":377.467534491,"data":"     },\n"}
+,{"stream_name":"stdout","time":377.467537726,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":377.467541858,"data":"      \"slope\": 0.715,\n"}
+,{"stream_name":"stdout","time":377.467545206,"data":"      \"r\": 0.89\n"}
+,{"stream_name":"stdout","time":377.467548449,"data":"     }\n"}
+,{"stream_name":"stdout","time":377.46755157,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.467554703,"data":"    \"leak_vs_truth\": {\n"}
+,{"stream_name":"stdout","time":377.467557869,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":377.467561064,"data":"      \"slope\": 0.152,\n"}
+,{"stream_name":"stdout","time":377.467564264,"data":"      \"r\":\n"}
+,{"stream_name":"stdout","time":377.467567492,"data":"\n"}
+,{"stream_name":"stdout","time":377.467570654,"data":"\u003e\u003e run --cand flowcx3gn=flow:/kaggle/input/eyelock-eval-cx3/flow_cx3_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":493.776571437,"data":"ci_people\": [\n"}
+,{"stream_name":"stdout","time":493.776607212,"data":"      6.04,\n"}
+,{"stream_name":"stdout","time":493.776612131,"data":"      9.08\n"}
+,{"stream_name":"stdout","time":493.776616886,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776621467,"data":"     \"before\": 11.7,\n"}
+,{"stream_name":"stdout","time":493.77662714,"data":"     \"floor_loo\": 4.85,\n"}
+,{"stream_name":"stdout","time":493.776632152,"data":"     \"ratio_to_floor\": 1.57,\n"}
+,{"stream_name":"stdout","time":493.776636537,"data":"     \"remaining\": 0.403,\n"}
+,{"stream_name":"stdout","time":493.776640909,"data":"     \"below_floor_flag\": false,\n"}
+,{"stream_name":"stdout","time":493.776645545,"data":"     \"per_person\": {\n"}
+,{"stream_name":"stdout","time":493.776650227,"data":"      \"p11\": 5.42,\n"}
+,{"stream_name":"stdout","time":493.77665501,"data":"      \"p12\": 9.21,\n"}
+,{"stream_name":"stdout","time":493.776659487,"data":"      \"p13\": 8.79,\n"}
+,{"stream_name":"stdout","time":493.776664326,"data":"      \"p14\": 7.02\n"}
+,{"stream_name":"stdout","time":493.776669014,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776673666,"data":"     \"floor_camlook_vs_truth\": 9.76\n"}
+,{"stream_name":"stdout","time":493.77667842,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.776682936,"data":"    \"decomp_rel\": {\n"}
+,{"stream_name":"stdout","time":493.776687396,"data":"     \"global_bias\": {\n"}
+,{"stream_name":"stdout","time":493.776700917,"data":"      \"rms\": 1.85,\n"}
+,{"stream_name":"stdout","time":493.776704628,"data":"      \"share\": 0.043\n"}
+,{"stream_name":"stdout","time":493.776708377,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776711534,"data":"     \"person_bias\": {\n"}
+,{"stream_name":"stdout","time":493.776715211,"data":"      \"rms\": 3.61,\n"}
+,{"stream_name":"stdout","time":493.776718964,"data":"      \"share\": 0.162\n"}
+,{"stream_name":"stdout","time":493.77672249,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776726255,"data":"     \"leakage\": {\n"}
+,{"stream_name":"stdout","time":493.776729976,"data":"      \"rms\": 4.55,\n"}
+,{"stream_name":"stdout","time":493.77673315,"data":"      \"share\": 0.257\n"}
+,{"stream_name":"stdout","time":493.776736756,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776740364,"data":"     \"noise\": {\n"}
+,{"stream_name":"stdout","time":493.776743984,"data":"      \"rms\": 6.57,\n"}
+,{"stream_name":"stdout","time":493.776747363,"data":"      \"share\": 0.537\n"}
+,{"stream_name":"stdout","time":493.776750666,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776763544,"data":"     \"total_rms\": 8.96,\n"}
+,{"stream_name":"stdout","time":493.776768262,"data":"     \"bias_vec\": [\n"}
+,{"stream_name":"stdout","time":493.776776933,"data":"      -0.66,\n"}
+,{"stream_name":"stdout","time":493.776779809,"data":"      1.73\n"}
+,{"stream_name":"stdout","time":493.776782042,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776784112,"data":"     \"within_person_slope_pitch_yaw\": [\n"}
+,{"stream_name":"stdout","time":493.776786392,"data":"      0.392,\n"}
+,{"stream_name":"stdout","time":493.776788453,"data":"      0.393\n"}
+,{"stream_name":"stdout","time":493.776790618,"data":"     ]\n"}
+,{"stream_name":"stdout","time":493.776792698,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.776794764,"data":"    \"leak_vs_judge_in\": {\n"}
+,{"stream_name":"stdout","time":493.776796952,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":493.776799186,"data":"      \"slope\": 0.658,\n"}
+,{"stream_name":"stdout","time":493.776801379,"data":"      \"r\": 0.87\n"}
+,{"stream_name":"stdout","time":493.776803577,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776805649,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":493.776807871,"data":"      \"slope\": 0.562,\n"}
+,{"stream_name":"stdout","time":493.776810037,"data":"      \"r\": 0.87\n"}
+,{"stream_name":"stdout","time":493.77681218,"data":"     }\n"}
+,{"stream_name":"stdout","time":493.776814624,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.776816797,"data":"    \"leak_vs_truth\": {\n"}
+,{"stream_name":"stdout","time":493.776818969,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":493.776821112,"data":"      \"slope\": 0.386,\n"}
+,{"stream_name":"stdout","time":493.776823262,"data":"      \"r\": 0.45\n"}
+,{"stream_name":"stdout","time":493.776825401,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776827498,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":493.776829634,"data":"      \"slope\": 0.389,\n"}
+,{"stream_name":"stdout","time":493.776831778,"data":"      \"r\": 0.62\n"}
+,{"stream_name":"stdout","time":493.776833914,"data":"     }\n"}
+,{"stream_name":"stdout","time":493.776835973,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.776838052,"data":"    \"bias_mean_out\": [\n"}
+,{"stream_name":"stdout","time":493.776840234,"data":"     -8.91,\n"}
+,{"stream_name":"stdout","time":493.776846153,"data":"     -1.79\n"}
+,{"stream_name":"stdout","time":493.776848374,"data":"    ]\n"}
+,{"stream_name":"stdout","time":493.776850503,"data":"   },\n"}
+,{"stream_name":"stdout","time":493.776852564,"data":"   \"l2cs\": {\n"}
+,{"stream_name":"stdout","time":493.776854757,"data":"    \"abs\": {\n"}
+,{"stream_name":"stdout","time":493.776856917,"data":"     \"mean\": 7.49,\n"}
+,{"stream_name":"stdout","time":493.776859095,"data":"     \"median\": 6.98,\n"}
+,{"stream_name":"stdout","time":493.776861296,"data":"     \"ci_frames\": [\n"}
+,{"stream_name":"stdout","time":493.776863497,"data":"      7.1,\n"}
+,{"stream_name":"stdout","time":493.776865753,"data":"      7.88\n"}
+,{"stream_name":"stdout","time":493.776867878,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776869961,"data":"     \"ci_people\": [\n"}
+,{"stream_name":"stdout","time":493.776872132,"data":"      6.81,\n"}
+,{"stream_name":"stdout","time":493.77687424,"data":"      8.13\n"}
+,{"stream_name":"stdout","time":493.776876325,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776878405,"data":"     \"before\": 9.7,\n"}
+,{"stream_name":"stdout","time":493.776880579,"data":"     \"per_person\": {\n"}
+,{"stream_name":"stdout","time":493.776882762,"data":"      \"p11\": 7.82,\n"}
+,{"stream_name":"stdout","time":493.776884942,"data":"      \"p12\": 7.63,\n"}
+,{"stream_name":"stdout","time":493.776887094,"data":"      \"p13\": 7.98,\n"}
+,{"stream_name":"stdout","time":493.776889251,"data":"      \"p14\": 6.54\n"}
+,{"stream_name":"stdout","time":493.776891436,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776893553,"data":"     \"floor_all_frames_vs_truth\": 7.92\n"}
+,{"stream_name":"stdout","time":493.776895782,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.776897856,"data":"    \"decomp_abs\": {\n"}
+,{"stream_name":"stdout","time":493.776900036,"data":"     \"global_bias\": {\n"}
+,{"stream_name":"stdout","time":493.776902205,"data":"      \"rms\": 5.69,\n"}
+,{"stream_name":"stdout","time":493.776904359,"data":"      \"share\": 0.449\n"}
+,{"stream_name":"stdout","time":493.776906526,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776908612,"data":"     \"person_bias\": {\n"}
+,{"stream_name":"stdout","time":493.776910788,"data":"      \"rms\": 1.85,\n"}
+,{"stream_name":"stdout","time":493.776912931,"data":"      \"share\": 0.048\n"}
+,{"stream_name":"stdout","time":493.776915093,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776917171,"data":"     \"leakage\": {\n"}
+,{"stream_name":"stdout","time":493.776919344,"data":"      \"rms\": 2.5,\n"}
+,{"stream_name":"stdout","time":493.776921486,"data":"      \"share\": 0.086\n"}
+,{"stream_name":"stdout","time":493.776923646,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776925723,"data":"     \"noise\": {\n"}
+,{"stream_name":"stdout","time":493.776927872,"data":"      \"rms\": 5.49,\n"}
+,{"stream_name":"stdout","time":493.776930016,"data":"      \"share\": 0.417\n"}
+,{"stream_name":"stdout","time":493.776932164,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.776934237,"data":"     \"total_rms\": 8.49,\n"}
+,{"stream_name":"stdout","time":493.776936405,"data":"     \"bias_vec\": [\n"}
+,{"stream_name":"stdout","time":493.776938567,"data":"      -5.36,\n"}
+,{"stream_name":"stdout","time":493.776940672,"data":"      1.91\n"}
+,{"stream_name":"stdout","time":493.776942762,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776944876,"data":"     \"within_person_slope_pitch_yaw\": [\n"}
+,{"stream_name":"stdout","time":493.776949345,"data":"      0.18,\n"}
+,{"stream_name":"stdout","time":493.776955327,"data":"      0.228\n"}
+,{"stream_name":"stdout","time":493.776957846,"data":"     ]\n"}
+,{"stream_name":"stdout","time":493.776959997,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.776962627,"data":"    \"rel\": {\n"}
+,{"stream_name":"stdout","time":493.776964839,"data":"     \"mean\": 5.68,\n"}
+,{"stream_name":"stdout","time":493.776967049,"data":"     \"median\": 4.76,\n"}
+,{"stream_name":"stdout","time":493.776969237,"data":"     \"ci_frames\": [\n"}
+,{"stream_name":"stdout","time":493.776972426,"data":"      5.31,\n"}
+,{"stream_name":"stdout","time":493.776975458,"data":"      6.09\n"}
+,{"stream_name":"stdout","time":493.776978584,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776981596,"data":"     \"ci_people\": [\n"}
+,{"stream_name":"stdout","time":493.776983862,"data":"      4.56,\n"}
+,{"stream_name":"stdout","time":493.77698874,"data":"      6.84\n"}
+,{"stream_name":"stdout","time":493.776991029,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.776993228,"data":"     \"before\": 7.14,\n"}
+,{"stream_name":"stdout","time":493.776995454,"data":"     \"floor_loo\": 8.64,\n"}
+,{"stream_name":"stdout","time":493.776997599,"data":"     \"ratio_to_floor\": 0.66,\n"}
+,{"stream_name":"stdout","time":493.776999862,"data":"     \"remaining\": -2954480.144,\n"}
+,{"stream_name":"stdout","time":493.777002061,"data":"     \"below_floor_flag\": true,\n"}
+,{"stream_name":"stdout","time":493.777004551,"data":"     \"per_person\": {\n"}
+,{"stream_name":"stdout","time":493.77700669,"data":"      \"p11\": 4.3,\n"}
+,{"stream_name":"stdout","time":493.777008913,"data":"      \"p12\": 6.3,\n"}
+,{"stream_name":"stdout","time":493.777029633,"data":"      \"p13\": 7.17,\n"}
+,{"stream_name":"stdout","time":493.777033652,"data":"      \"p14\": 4.95\n"}
+,{"stream_name":"stdout","time":493.77703734,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.777041045,"data":"     \"floor_camlook_vs_truth\": 5.02\n"}
+,{"stream_name":"stdout","time":493.777044722,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.777048101,"data":"    \"decomp_rel\": {\n"}
+,{"stream_name":"stdout","time":493.777051714,"data":"     \"global_bias\": {\n"}
+,{"stream_name":"stdout","time":493.777055342,"data":"      \"rms\": 2.55,\n"}
+,{"stream_name":"stdout","time":493.777059151,"data":"      \"share\": 0.138\n"}
+,{"stream_name":"stdout","time":493.777062627,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.777065298,"data":"     \"person_bias\": {\n"}
+,{"stream_name":"stdout","time":493.777068554,"data":"      \"rms\": 2.12,\n"}
+,{"stream_name":"stdout","time":493.777071478,"data":"      \"share\": 0.095\n"}
+,{"stream_name":"stdout","time":493.777074893,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.77707829,"data":"     \"leakage\": {\n"}
+,{"stream_name":"stdout","time":493.777081246,"data":"      \"rms\": 2.5,\n"}
+,{"stream_name":"stdout","time":493.777084343,"data":"      \"share\": 0.132\n"}
+,{"stream_name":"stdout","time":493.777087417,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.777090327,"data":"     \"noise\": {\n"}
+,{"stream_name":"stdout","time":493.777094559,"data":"      \"rms\": 5.49,\n"}
+,{"stream_name":"stdout","time":493.77709756,"data":"      \"share\": 0.636\n"}
+,{"stream_name":"stdout","time":493.777100922,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.777104332,"data":"     \"total_rms\": 6.88,\n"}
+,{"stream_name":"stdout","time":493.777111868,"data":"     \"bias_vec\": [\n"}
+,{"stream_name":"stdout","time":493.777115469,"data":"      -1.2,\n"}
+,{"stream_name":"stdout","time":493.777118708,"data":"      2.26\n"}
+,{"stream_name":"stdout","time":493.777121783,"data":"     ],\n"}
+,{"stream_name":"stdout","time":493.777124815,"data":"     \"within_person_slope_pitch_yaw\": [\n"}
+,{"stream_name":"stdout","time":493.777127884,"data":"      0.18,\n"}
+,{"stream_name":"stdout","time":493.777131227,"data":"      0.228\n"}
+,{"stream_name":"stdout","time":493.777134993,"data":"     ]\n"}
+,{"stream_name":"stdout","time":493.777138733,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.777142222,"data":"    \"leak_vs_judge_in\": {\n"}
+,{"stream_name":"stdout","time":493.77714591,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":493.777149302,"data":"      \"slope\": 0.844,\n"}
+,{"stream_name":"stdout","time":493.777154209,"data":"      \"r\": 0.89\n"}
+,{"stream_name":"stdout","time":493.777161276,"data":"     },\n"}
+,{"stream_name":"stdout","time":493.77716343,"data":"     \"yaw\": {\n"}
+,{"stream_name":"stdout","time":493.777165652,"data":"      \"slope\": 0.778,\n"}
+,{"stream_name":"stdout","time":493.777167875,"data":"      \"r\": 0.91\n"}
+,{"stream_name":"stdout","time":493.777170021,"data":"     }\n"}
+,{"stream_name":"stdout","time":493.7771723,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.777174458,"data":"    \"leak_vs_truth\": {\n"}
+,{"stream_name":"stdout","time":493.777176692,"data":"     \"pitch\": {\n"}
+,{"stream_name":"stdout","time":493.777178835,"data":"      \"slope\": 0.18\n"}
+,{"stream_name":"stdout","time":493.777180976,"data":"\n"}
+,{"stream_name":"stdout","time":493.777183147,"data":"\u003e\u003e run --cand v10a0gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10a0_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":496.554103955,"data":"                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":496.554133824,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 2639, in load_state_dict\n"}
+,{"stream_name":"stdout","time":496.554142217,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stdout","time":496.554144916,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":496.554147556,"data":"    )\n"}
+,{"stream_name":"stdout","time":496.554149794,"data":"RuntimeError: Error(s) in loading state_dict for FlowNet:\n"}
+,{"stream_name":"stdout","time":496.554154834,"data":"\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". \n"}
+,{"stream_name":"stdout","time":496.554178479,"data":"\n"}
+,{"stream_name":"stdout","time":496.554180967,"data":"\u003e\u003e run --cand v10a1gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10a1_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":499.305767321,"data":"                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":499.305807815,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 2639, in load_state_dict\n"}
+,{"stream_name":"stdout","time":499.305814097,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stdout","time":499.305818504,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":499.305822521,"data":"    )\n"}
+,{"stream_name":"stdout","time":499.305826013,"data":"RuntimeError: Error(s) in loading state_dict for FlowNet:\n"}
+,{"stream_name":"stdout","time":499.305842107,"data":"\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". \n"}
+,{"stream_name":"stdout","time":499.305869718,"data":"\n"}
+,{"stream_name":"stdout","time":499.305872342,"data":"\u003e\u003e run --cand v10b0gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10b0_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":502.054903221,"data":"                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":502.054931984,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 2639, in load_state_dict\n"}
+,{"stream_name":"stdout","time":502.054937382,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stdout","time":502.054941274,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":502.054945454,"data":"    )\n"}
+,{"stream_name":"stdout","time":502.054949411,"data":"RuntimeError: Error(s) in loading state_dict for FlowNet:\n"}
+,{"stream_name":"stdout","time":502.055382823,"data":"\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". \n"}
+,{"stream_name":"stdout","time":502.055435651,"data":"\n"}
+,{"stream_name":"stdout","time":502.055441226,"data":"\u003e\u003e run --cand v10b1gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10b1_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":504.778071289,"data":"                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":504.778099328,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 2639, in load_state_dict\n"}
+,{"stream_name":"stdout","time":504.778104476,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stdout","time":504.778108482,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":504.778113101,"data":"    )\n"}
+,{"stream_name":"stdout","time":504.778117341,"data":"RuntimeError: Error(s) in loading state_dict for FlowNet:\n"}
+,{"stream_name":"stdout","time":504.778125092,"data":"\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". \n"}
+,{"stream_name":"stdout","time":504.778164854,"data":"\n"}
+,{"stream_name":"stdout","time":504.778167163,"data":"\u003e\u003e run --cand v10c0gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10c0_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":507.514267756,"data":"                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":507.514296195,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 2639, in load_state_dict\n"}
+,{"stream_name":"stdout","time":507.514313761,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stdout","time":507.51431777,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":507.514321825,"data":"    )\n"}
+,{"stream_name":"stdout","time":507.514325383,"data":"RuntimeError: Error(s) in loading state_dict for FlowNet:\n"}
+,{"stream_name":"stdout","time":507.514331226,"data":"\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". \n"}
+,{"stream_name":"stdout","time":507.514361311,"data":"\n"}
+,{"stream_name":"stdout","time":507.514363968,"data":"\u003e\u003e run --cand v10c1gn=flow:/kaggle/input/eyelock-eval-cx10/flow_v10c1_best.pt:gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":510.205122447,"data":"                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":510.2051549,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 2639, in load_state_dict\n"}
+,{"stream_name":"stdout","time":510.20515831,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stdout","time":510.205160626,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stdout","time":510.205163673,"data":"    )\n"}
+,{"stream_name":"stdout","time":510.205179181,"data":"RuntimeError: Error(s) in loading state_dict for FlowNet:\n"}
+,{"stream_name":"stdout","time":510.205185322,"data":"\tUnexpected key(s) in state_dict: \"syn.i0.dw.weight\", \"syn.i0.b1.weight\", \"syn.i0.b1.bias\", \"syn.i0.b1.running_mean\", \"syn.i0.b1.running_var\", \"syn.i0.b1.num_batches_tracked\", \"syn.i0.pw.weight\", \"syn.i0.b2.weight\", \"syn.i0.b2.bias\", \"syn.i0.b2.running_mean\", \"syn.i0.b2.running_var\", \"syn.i0.b2.num_batches_tracked\", \"syn.f0.l.weight\", \"syn.f0.l.bias\", \"syn.e1.0.dw.weight\", \"syn.e1.0.b1.weight\", \"syn.e1.0.b1.bias\", \"syn.e1.0.b1.running_mean\", \"syn.e1.0.b1.running_var\", \"syn.e1.0.b1.num_batches_tracked\", \"syn.e1.0.pw.weight\", \"syn.e1.0.b2.weight\", \"syn.e1.0.b2.bias\", \"syn.e1.0.b2.running_mean\", \"syn.e1.0.b2.running_var\", \"syn.e1.0.b2.num_batches_tracked\", \"syn.e1.1.dw.weight\", \"syn.e1.1.b1.weight\", \"syn.e1.1.b1.bias\", \"syn.e1.1.b1.running_mean\", \"syn.e1.1.b1.running_var\", \"syn.e1.1.b1.num_batches_tracked\", \"syn.e1.1.pw.weight\", \"syn.e1.1.b2.weight\", \"syn.e1.1.b2.bias\", \"syn.e1.1.b2.running_mean\", \"syn.e1.1.b2.running_var\", \"syn.e1.1.b2.num_batches_tracked\", \"syn.f1.l.weight\", \"syn.f1.l.bias\", \"syn.e2.0.dw.weight\", \"syn.e2.0.b1.weight\", \"syn.e2.0.b1.bias\", \"syn.e2.0.b1.running_mean\", \"syn.e2.0.b1.running_var\", \"syn.e2.0.b1.num_batches_tracked\", \"syn.e2.0.pw.weight\", \"syn.e2.0.b2.weight\", \"syn.e2.0.b2.bias\", \"syn.e2.0.b2.running_mean\", \"syn.e2.0.b2.running_var\", \"syn.e2.0.b2.num_batches_tracked\", \"syn.e2.1.dw.weight\", \"syn.e2.1.b1.weight\", \"syn.e2.1.b1.bias\", \"syn.e2.1.b1.running_mean\", \"syn.e2.1.b1.running_var\", \"syn.e2.1.b1.num_batches_tracked\", \"syn.e2.1.pw.weight\", \"syn.e2.1.b2.weight\", \"syn.e2.1.b2.bias\", \"syn.e2.1.b2.running_mean\", \"syn.e2.1.b2.running_var\", \"syn.e2.1.b2.num_batches_tracked\", \"syn.e2.2.dw.weight\", \"syn.e2.2.b1.weight\", \"syn.e2.2.b1.bias\", \"syn.e2.2.b1.running_mean\", \"syn.e2.2.b1.running_var\", \"syn.e2.2.b1.num_batches_tracked\", \"syn.e2.2.pw.weight\", \"syn.e2.2.b2.weight\", \"syn.e2.2.b2.bias\", \"syn.e2.2.b2.running_mean\", \"syn.e2.2.b2.running_var\", \"syn.e2.2.b2.num_batches_tracked\", \"syn.f2.l.weight\", \"syn.f2.l.bias\", \"syn.d1.dw.weight\", \"syn.d1.b1.weight\", \"syn.d1.b1.bias\", \"syn.d1.b1.running_mean\", \"syn.d1.b1.running_var\", \"syn.d1.b1.num_batches_tracked\", \"syn.d1.pw.weight\", \"syn.d1.b2.weight\", \"syn.d1.b2.bias\", \"syn.d1.b2.running_mean\", \"syn.d1.b2.running_var\", \"syn.d1.b2.num_batches_tracked\", \"syn.g1.l.weight\", \"syn.g1.l.bias\", \"syn.d0.dw.weight\", \"syn.d0.b1.weight\", \"syn.d0.b1.bias\", \"syn.d0.b1.running_mean\", \"syn.d0.b1.running_var\", \"syn.d0.b1.num_batches_tracked\", \"syn.d0.pw.weight\", \"syn.d0.b2.weight\", \"syn.d0.b2.bias\", \"syn.d0.b2.running_mean\", \"syn.d0.b2.running_var\", \"syn.d0.b2.num_batches_tracked\", \"syn.out.weight\", \"syn.out.bias\". \n"}
+,{"stream_name":"stdout","time":510.205213214,"data":"\n"}
+,{"stream_name":"stdout","time":510.205216507,"data":"\u003e\u003e compare mf5_acc1 flow3gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":510.609009942,"data":"{}\n"}
+,{"stream_name":"stdout","time":510.609034777,"data":"\n"}
+,{"stream_name":"stdout","time":510.609039529,"data":"\u003e\u003e compare mf5_acc1 flowcx3gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":511.026708285,"data":"{}\n"}
+,{"stream_name":"stdout","time":511.026741082,"data":"\n"}
+,{"stream_name":"stdout","time":511.026745004,"data":"\u003e\u003e compare mf5_acc1 v10a0gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":511.469077487,"data":"{}\n"}
+,{"stream_name":"stdout","time":511.469096838,"data":"\n"}
+,{"stream_name":"stdout","time":511.469099959,"data":"\u003e\u003e compare mf5_acc1 v10a1gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":511.867019397,"data":"{}\n"}
+,{"stream_name":"stdout","time":511.867042927,"data":"\n"}
+,{"stream_name":"stdout","time":511.867047538,"data":"\u003e\u003e compare mf5_acc1 v10b0gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":512.277729325,"data":"{}\n"}
+,{"stream_name":"stdout","time":512.277754515,"data":"\n"}
+,{"stream_name":"stdout","time":512.277759299,"data":"\u003e\u003e compare mf5_acc1 v10b1gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":512.689785972,"data":"{}\n"}
+,{"stream_name":"stdout","time":512.689813493,"data":"\n"}
+,{"stream_name":"stdout","time":512.689825111,"data":"\u003e\u003e compare mf5_acc1 v10c0gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":513.080833024,"data":"{}\n"}
+,{"stream_name":"stdout","time":513.080887576,"data":"\n"}
+,{"stream_name":"stdout","time":513.080892724,"data":"\u003e\u003e compare mf5_acc1 v10c1gn --sets mpii,shyam,video,stress,sj40 --per 100\n"}
+,{"stream_name":"stdout","time":513.478130344,"data":"{}\n"}
+,{"stream_name":"stdout","time":513.478157171,"data":"\n"}
+,{"stream_name":"stdout","time":513.478161441,"data":"done; outputs in /kaggle/working/unified\n"}
+,{"stream_name":"stderr","time":515.659042725,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":515.65907736,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":515.902199878,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":515.902223884,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":516.726211235,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":517.248734677,"data":"[NbConvertApp] Writing 308987 bytes to __results__.html\n"}
+]
