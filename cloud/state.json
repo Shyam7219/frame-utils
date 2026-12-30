@@ -1,15 +1,10 @@
 {
- "watch": [
-  "KUSER2/eyelock-resynth-v10a",
-  "KUSER3/eyelock-unified-eval3",
-  "KUSER2/eyelock-detect",
-  "KUSER4/eyelock-resynth-v10b",
-  "KUSER1/eyelock-resynth-v10c"
- ],
+ "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-29T20:08:20Z",
- "phase": "v9 scoring: unified-eval3 pushed on acc3 (all 11 datasets attached); detect+v10a on acc2",
+ "handled_wake": "2026-12-29 22:03 UTC 4/eyelock-resynth-v10b: RUNNING -> COMPLETE; 1/eyelock-resynth-v10c: RUNNING -> COMPLETE",
+ "phase": "v10 a/b/c trained (1h); training logs fetched, NO in-kernel AUC/score.json exists; scoring pending",
  "next_actions": [
+  "30 Dec 03:40 brain: v10a/b/c all COMPLETE, logs in cloud/results/20261230-0333-v10out (only flow_seed*_log.json, no score.json: in-kernel scoring (SPEED rule 1) NOT implemented in r14 driver). Val gaze_deg ~1.5-2.3 (v10c cfg1 best cx_gaze 1.51, cam_deg_meet 3.3 on c0). ALL 4 ACC GPU slots idle. Next: (1) fetch ckpts of v10a/b/c cfgs into a dataset on acc3 and run unified-eval + detect kernels (acc3 eval kernel exists); (2) add in-kernel scoring to r14 driver; (3) implement PASTE_FEATHER env. Gate each.",
   "29 Dec 23:30 brain: v10b (acc4) + v10c (acc1) launching via job 20261229-2330-v10bc (in watch). STILL TODO: PIPELINE TRACE diag code (per-substep identity AUC) not written; feathered paste-back is NOT implemented in train code (needs code change). On v10b/c COMPLETE fetch to $OUT/<slug>/cfg$k and compare cue_sharp/meet AUC vs v10a.",
   "STILL IDLE 29 Dec 20:10 UTC (session Claude): acc1 and acc4 have had nothing running since ~18:40 UTC. Items (2) acc1 PIPELINE TRACE diag and (3) acc4 v10b resynth ablation from the 19:25 action are NOT launched - launch both on this wake (write the diag script if needed; v10b = copy of v10a driver with W_GRAIN 2 + feathered paste-back env). Gate 9/9 each. Do not just ack.",
   "29 Dec 23:00: unified-eval3 on acc3 pushed (in watch). acc1 and acc4 STILL IDLE: (1) acc1 PIPELINE TRACE diag code not yet written (needs per-substep identity AUC script + kernel); (2) acc4 v10b needs datasets gazenet/eott/lppairs/columbia/saccadejs/eval-cx8 copied to acc4 (same copy method as 20261229-2210-acc3eval; use --dir-mode zip for folder datasets). Gate each.",

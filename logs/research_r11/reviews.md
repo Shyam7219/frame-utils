@@ -75,3 +75,14 @@
 - ML engineer: env-only changes skip smoke; ok.
 - researcher: compare vs v10a cue_sharp_auc, not only meet AUC.
 - scientist: no claim until score.json read.
+
+## 30 Dec 03:40 v10 result review (logs only, no AUC yet)
+- mathematician: val gaze 1.5-2.3 deg single seed, no CI; AUC unmeasured so no ranking of W_GRAIN 1/2/4 allowed.
+- architect: no change; ONNX 6.8 ms unaffected.
+- AI trainer/tuner: 7-9 log points/cfg in 1h, no collapse flag seen; improve: log detector AUC every 1000 it.
+- AI scientist: grain weight effect on meet AUC still untested; refute if v10 meet AUC >= v10a .78.
+- data scientist: val is p11,p12 only; add mpii/sj40 held-out via in-kernel score.
+- AI engineer: logs fetched ok; r14 driver lacks score.json writer, so results are unscorable (cost another round).
+- ML engineer: all 4 GPUs idle after finish; improve: queue scoring kernel in same launch job.
+- researcher: compare vs v10a cue_sharp/meet AUC once scored.
+- scientist: nothing proven about undetectability; gaze val only.
