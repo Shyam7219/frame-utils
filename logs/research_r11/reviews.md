@@ -188,3 +188,14 @@
 - ML engineer: smoke the detect kernel for 5 min before a full rerun.
 - researcher: v10 vs v11 comparison blocked on detect AUC.
 - scientist: v10 3.55 deg claim remains unverified by detect.
+
+## 30 Dec 08:45 detect #6 (fresh_noise bypass), after runs 3-5 SIGFPE
+- mathematician: noise=0 changes pixel stats by sigma<=1.5/255; AUC may be optimistic for the detector, report both if noise is later fixed.
+- architect: no live-model impact; runtime patch only.
+- AI trainer/tuner: no training; v12b (1 h) score.json still to fetch.
+- AI scientist: 4 detect reruns burned ~3 h on one crash; next time bisect with a 5-min CPU kernel, not full detect.
+- data scientist: split unchanged.
+- AI engineer: gate caught a no-number line (fixed); log must show "fresh_noise bypass True".
+- ML engineer: add a 5-min smoke for scoring kernels (saves ~3 h per crash).
+- researcher: hypothesis "torch CPU arithmetic" refuted twice; now "noise path itself".
+- scientist: no claim about v10 meet AUC until detect.json exists.
