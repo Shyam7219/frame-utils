@@ -3,7 +3,7 @@
   "KUSER2/eyelock-resynth-p1smoke"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30T17:36:34Z",
+ "handled_wake": "2026-12-30 17:38 UTC 2/eyelock-resynth-p1smoke: None -> QUEUED",
  "phase": "30 Dec 17:45: P1 smoke pushed on acc2 (D_MATCH, 0.25h). On finish: check log for D_MATCH, finite d_loss, score.json detect; then launch 3x1h ablations acc2/3/4 (cx9 must be copied to acc3/acc4 first) and fill cloud/queue. | 30 Dec 17:50 wake: smoke still QUEUED acc2; ablations gated on D_MATCH smoke",
  "next_actions": [
   "30 Dec (session agent, main 0d7cd10) fixes #2 #3 #11 READY, all opt-in env (defaults unchanged): WIDTH=k (train_resynth/train_flow; params 1:127k, 2.5:538k, 3:734k, 3.5:960k ~1M; torch-CPU Mac batch1 23.5 vs 73 ms -> expect ~3x the 6.8 ms ONNX budget at 3.5, check Core ML before any live use; INIT_CKPT ignored when WIDTH!=1). LABEL_AGREE=deg (train_resynth only): drops TRAINING frames of LOOKS_ONLY sources (sj,sx,gi,tg) where stored label vs gaze_best.pt estimator differ > deg; MPII/Columbia/EOTT/val/held-out untouched. SCORE_TEMPORAL=1 (cfg env, score_after): video+stress sequences -> score.json temporal (gaze jitter_excess_std per judge, pixel_flicker ratio). LAUNCH (after the P1 D_MATCH smoke, never instead of it): one 1h ablation kernel, drivers generated fresh from main (make_driver2 SCORE_AFTER=1), recipe = v8b1/v9 (SJ_P .5, LOOKS_ONLY sx,gi,tg, MAX_FLOW 12, PREFETCH 8): cfg0 WIDTH 1 LABEL_AGREE 4 from scratch, cfg1 WIDTH 3 LABEL_AGREE 4 from scratch (same seed), both SCORE_TEMPORAL=1; 15-min smoke first. Judge by P2 rule (meet AUC <=0.60 AND gaze not worse beyond CI). acc1 quota_out.",
