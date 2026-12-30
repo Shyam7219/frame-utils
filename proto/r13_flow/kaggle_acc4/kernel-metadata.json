@@ -1,6 +1,6 @@
 {
- "id": "KUSER4/eyelock-flow-v9c",
- "title": "eyelock-flow-v9c",
+ "id": "KUSER4/eyelock-flow-train",
+ "title": "eyelock-flow-train",
  "code_file": "train_flow_driver.py",
  "language": "python",
  "kernel_type": "script",
@@ -9,11 +9,9 @@
  "enable_internet": true,
  "dataset_sources": [
   "KUSER4/eyelock-gazenet",
-  "KUSER4/eyelock-eott",
-  "KUSER4/eyelock-lppairs",
-  "KUSER4/eyelock-cgpairs",
   "KUSER4/eyelock-columbia",
-  "KUSER4/eyelock-saccadejs"
+  "KUSER4/eyelock-eott",
+  "KUSER4/eyelock-lppairs"
  ],
  "competition_sources": [],
  "kernel_sources": []

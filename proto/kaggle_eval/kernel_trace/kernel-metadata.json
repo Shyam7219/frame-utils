@@ -1,0 +1,21 @@
+{
+ "id": "KUSER1/eyelock-pipeline-trace",
+ "title": "eyelock-pipeline-trace",
+ "code_file": "pipeline_trace.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "KUSER1/eyelock-eval-bundle",
+  "KUSER1/eyelock-eval-code",
+  "KUSER1/eyelock-eval-extra",
+  "KUSER1/eyelock-columbia",
+  "KUSER1/eyelock-eott"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

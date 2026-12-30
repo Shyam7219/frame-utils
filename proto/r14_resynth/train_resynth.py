@@ -378,11 +378,12 @@ def main():
     VAL = os.environ.get("VAL_SET", "p11,p12").split(",")          # checkpoint selection on people the lab test does not use (scientist.md: p13/p14 leak)
     TRAIN = [p for p in DATA if p not in VAL and p not in LAB and p not in ME]
     MP = [p for p in TRAIN if p[:1] == "p"]; OTH = [p for p in TRAIN if p[:1] != "p"]; MPII_P = float(os.environ.get("MPII_P", "0.6"))
+    SJ = [p for p in OTH if p[:2] in ("sj", "sx")]; _sjs = set(SJ); OTH = [p for p in OTH if p not in _sjs]; NSJ = [p for p in TRAIN if p not in _sjs]; SJ_P = float(os.environ.get("SJ_P", "0.25"))   # SaccadeJS (~1.1k people) gets its own share, else it would take ~93 % of draws; empty when USE_SJ=0 -> behaviour + RNG stream unchanged
     LOOKS = tuple(os.environ.get("LOOKS_ONLY", "sj,sx,gi,tg").split(","))   # estimated labels: drive the condition by the training estimator instead (see below)
     HEAD_TOL = math.radians(float(os.environ.get("HEAD_TOL", "6")))   # pairs must share head pose: the mover should only explain the EYE change
     MAXD = math.radians(float(os.environ.get("MAXD", "25")))         # eye-contact regime: |target - current| up to ~25 deg
     ID_P = float(os.environ.get("ID_P", "0.1")); CAM_P = float(os.environ.get("CAM_P", "0.3"))
-    print("DEV", DEV, "TRAIN people", len(TRAIN), f"(MPII {len(MP)}, other {len(OTH)}) VAL {VAL} teacher sets {len(TP)}", flush=True)
+    print("DEV", DEV, "TRAIN people", len(TRAIN), f"(MPII {len(MP)}, other {len(OTH)}, SJ {len(SJ)} @ {SJ_P if SJ else 0}) VAL {VAL} teacher sets {len(TP)}", flush=True)
 
     def prep(x):   # ST-ED preprocessing: equalise luma, RGB in [-1, 1] (same as inner_twoeye.py)
         y = cv2.cvtColor(x, cv2.COLOR_RGB2YCrCb); y[:, :, 0] = cv2.equalizeHist(y[:, :, 0]); return (cv2.cvtColor(y, cv2.COLOR_YCrCb2RGB).astype(np.float32) / 127.5 - 1).transpose(2, 0, 1)
@@ -401,8 +402,9 @@ def main():
                 q = random.choice(TP); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
             else:
                 if ME and aug and random.random() < ME_P: p = random.choice(ME)
+                elif aug and SJ and random.random() < SJ_P: p = random.choice(SJ)
                 elif aug and OTH and random.random() > MPII_P: p = random.choice(OTH)
-                else: p = random.choice(pids)
+                else: p = random.choice(NSJ if (aug and SJ and pids is TRAIN) else pids)
                 X, Y = DATA[p]; i = np.random.randint(len(Y)); j = i if random.random() < ID_P else partner(p, i, Y)
                 a, b, ya, yb, lab = X[i], X[j], Y[i], Y[j], 0. if p.startswith(LOOKS) else 1.
             if aug and random.random() < .5:   # colour/brightness jitter, identical for the pair
@@ -678,9 +680,20 @@ def main():
     def seeded(f):   # fixed torch RNG for eval (fresh noise / prior sampling) -> comparable across checkpoints
         with torch.random.fork_rng(devices=[torch.cuda.current_device()] if DEV == "cuda" else []): torch.manual_seed(123); return f()
     if it == 0 and VB: v0 = seeded(evaluate); v0.update(seeded(adv_eval) if ADV else {}); log.append(dict(it=0, val=v0)); print("it 0 VAL", {k: round(x, 4) for k, x in v0.items()}, flush=True)
+    PF = int(os.environ.get("PREFETCH", "0"))   # speed: N train batches built ahead by PF_THREADS threads (cv2/numpy release the GIL) so the GPU never waits on CPU aug; 0 = old path
+    if PF:
+        import queue, threading; _pq = queue.Queue(PF)
+        def _pf():
+            while True: _pq.put(batch(TRAIN, BS))
+        for _ in range(int(os.environ.get("PF_THREADS", "3"))): threading.Thread(target=_pf, daemon=True).start()
+    _tw = [0.0, 0]
+    def next_batch():
+        t_ = time.time(); r = _pq.get() if PF else batch(TRAIN, BS); _tw[0] += time.time() - t_; _tw[1] += 1
+        if _tw[1] % 500 == 0: print(f"[speed] it {it} data_wait {_tw[0] / 500 * 1000:.1f} ms/it PREFETCH {PF}", flush=True); _tw[0] = 0.0
+        return r
     while time.time() - t0 < HOURS * 3600 and (not MAX_IT or it < MAX_IT):
         if not LOCAL and time.time() - chunk_start > CHUNK_MIN * 60: save_state(); print(f"chunk end at it {it}, rss {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1e6:.1f} GB", flush=True); sys.exit(3)
-        net.train(); a, b, la, lb, lab = batch(TRAIN, BS)
+        net.train(); a, b, la, lb, lab = next_batch()
         if FREEZE_FLOW_IT:   # synthesis-only warm-up on a pretrained mover (re-applied every it: survives chunk resume)
             for q in FLOW_P: q.requires_grad_(it >= FREEZE_FLOW_IT)
         frac = (it / MAX_IT) if MAX_IT else min(1, (time.time() - t0) / (HOURS * 3600))
