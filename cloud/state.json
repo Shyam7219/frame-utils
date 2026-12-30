@@ -5,9 +5,10 @@
   "KUSER4/eyelock-resynth-v12b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 06:44 UTC",
+ "handled_wake": "2026-12-30 07:04 UTC 2/eyelock-detect: ERROR -> QUEUED; 3/eyelock-resynth-v12a: QUEUED -> RUNNING; 4/eyelock-resynth-v12b: QUEUED -> RUNNING; IDLE HEARTBEAT: 5/8 GPU slots free for 204 min (per-acc active {1: 0, 2: 1, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 07:20 brain: detect SIGFPE at fresh_noise line 120 -> numpy-only combine, rerun #5 job 20261230-0720-v10detect4; v12a/b queued",
  "next_actions": [
+  "30 Dec 08:10 brain: queued q13a/b/c (acc2/3/4, 1h ablations) in cloud/queue; autopilot launches when idle>=60 min. acc1 out of quota.",
   "30 Dec 08:05: detect rerun #5 (MKL env fix) on acc2 in watch. If SIGFPE again -> CPU-only kernel threads=1. Refill cloud/queue/ (empty) with 1 job per acc.",
   "30 Dec 07:20: on COMPLETE of KUSER2/eyelock-detect fetch detect.json -> v10_scored.md (raw/meet AUC). If crashes again at same line, refuted torch-CPU-arith hypothesis: run detect on GPU kernel. v12a/b in watch.",
   "30 Dec 07:25: v12a (acc3 5h continue v10a0) and v12b (acc4 1h replicate seed31) launched, in watch. acc1 out of quota (skip it). On COMPLETE fetch cfg*/score.json -> logs/research_r11/v12_scored.md. TODO when a slot is free: scorer cross-check; v10 detect rerun #4 on acc2 (watch). acc2 (idle after detect) can take replicate seed 32 if quota remains.",

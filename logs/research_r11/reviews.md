@@ -176,3 +176,4 @@
 - scientist: no undetectability claim until detect.json has v10 rows.
 - 30 Dec 08:05 detect SIGFPE x4 (after temporal eval, no py frame): MKL AVX env workaround, rerun #5 pushed (kernel v22). Improvement: if 5th crash, run detect on CPU-only kernel (threads=1) and cut stage time <20 min. Queue still empty: add 1 job per acc.
 - 30 Dec 07:20 detect crash #4 (mathematician/architect/trainer/scientist/data/AI eng/ML eng/researcher/researcher): SIGFPE persisted at fresh_noise line 120 CPU torch mul after temporal eval; fix = numpy-only combine; next: if it repeats, run detect on GPU kernel (saves ~20 min/retry); 4 crashes cost ~80 min, so add a 2-min CPU smoke on the same code path before kernel push.
+- 30 Dec 08:10 heartbeat: queue was empty with 5/8 slots free (acc1 quota); improvement: 3 queued 1h ablations (W_GRAIN 1.0, seed 52 replicate, W_ADV 0.02/0.1) so no slot idles >60 min; gaze needs <=0.3 deg spread.
