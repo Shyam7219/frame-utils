@@ -31,9 +31,6 @@ jobs:
           git config user.name kaggle-watch; git config user.email actions@users.noreply.github.com
           git add cloud/last_status.json cloud/WAKE 2>/dev/null || true
           git diff --cached --quiet || (git commit -qm "watch: kaggle status change" && (git push -q origin HEAD:brain-state || (git pull -q --rebase origin brain-state && git push -q origin HEAD:brain-state)))
-      - name: chain while kernels active (GitHub cron is delayed 3-5 h)
+      - name: always chain every ~20 min (GitHub cron is delayed 3-5 h; idle slots must still wake the brain)
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          if grep -qE '"(QUEUED|RUNNING)"' cloud/last_status.json; then
-            sleep 1200; gh workflow run kaggle-watch.yml -R "$GITHUB_REPOSITORY" --ref main
-          fi
+        run: sleep 1200; gh workflow run kaggle-watch.yml -R "$GITHUB_REPOSITORY" --ref main
