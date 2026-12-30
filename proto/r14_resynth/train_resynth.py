@@ -7,6 +7,10 @@ checkpoint names and chunk/resume protocol (proto/r14_resynth/make_driver2.py wr
   W_APER (image-space eye opening vs target / source: the flow-only lid metrics cannot see redrawn lids)  GAZE_AUG=0.5 (gaze/cam losses on a
   meet-codec copy half the time: painted patterns that only fool the estimator at full res do not survive)  SEL=v7
   new val metrics: alpha, syn_px, grain, img_open_pct / img_open_abs_pct, cam_img_open_pct, cam_deg_meet (estimator-gaming check)
+  P1 detector-in-loop (off by default): D_MATCH=1 -> the adversarial D (W_ADV/ADV_START/ADV_RAMP/D_START/D_LR/R1_GAMMA/MEET_P) sees the
+  eye patch exactly as bench/unified/detect.py does (u8 -> JPEG q90 -> meet codec w.p. MEET_P -> 128x512 ImageNet + jitter), same-person
+  REAL camera-look vs OURS. D_ARCH=resnet34 (default) | resnet50 | patch | resnet18; D_PRETRAIN=1 (ImageNet; LOCAL default 0).
+  The EVAL detector is detect.py's ImageNet ResNet18 and is never trained against (default D_ARCH differs) -> no judge hacking.
 ckpt: {"flownet": state_dict, "cfg": {..., "arch": "resynth", "syn_ch", "max_syn"}} -> bench/unified/adapters.py must build ResynthNet when arch == resynth.
 
 --- original R13 notes ---
@@ -256,6 +260,36 @@ def codec(x, meet):
     y = F.avg_pool2d(x.float(), 2) if meet else x.float()
     y = y + (jpeg_t(y, 60 if meet else 90) - y).detach()
     return F.interpolate(y, size=(H, WD), mode="bicubic", align_corners=False).clamp(-1, 1) if meet else y
+
+
+_IMN = None
+def dview(x, meet, jit=None):
+    """D_MATCH=1 (P1 detector-in-loop): the eye patch exactly as bench/unified/detect.py's detector sees it, straight-through:
+    uint8 rounding -> per-patch JPEG q90 (detect.py jpg) -> optional meet codec (128x32 area + q60 + bicubic up = detect.py meet)
+    -> bilinear 128x512 -> ImageNet mean/std, + the detector's brightness/contrast jitter (same draw for the whole batch)."""
+    global _IMN
+    y = (x.float().clamp(-1, 1) + 1) / 2; y = y + (torch.round(y * 255) / 255 - y).detach(); y = y * 2 - 1
+    y = y + (jpeg_t(y, 90) - y).detach()
+    if meet: y = codec(y, True)
+    y = F.interpolate((y + 1) / 2, size=(128, 512), mode="bilinear", align_corners=False)
+    if _IMN is None or _IMN[0].device != y.device:
+        _IMN = (torch.tensor([.485, .456, .406], device=y.device).view(1, 3, 1, 1), torch.tensor([.229, .224, .225], device=y.device).view(1, 3, 1, 1))
+    y = (y - _IMN[0]) / _IMN[1]
+    if jit is not None: y = y * float(1 + jit[0]) + float(jit[1])
+    return y
+
+
+class DMatch(nn.Module):
+    """D_MATCH=1 discriminator on dview() input -> (N,) logit. D_ARCH: resnet34 (default) | resnet50 | patch (v3 Disc) | resnet18.
+    The EVAL detector (bench/unified/detect.py) is an ImageNet ResNet18: never train against it (resnet18 here = judge hacking risk,
+    only for ablation); default resnet34 keeps the final metric a held-out detector."""
+    def __init__(s, arch="resnet34", pretrained=True, ch=48):
+        super().__init__(); s.arch = arch
+        if arch == "patch": s.f = Disc(ch=(ch, 2 * ch, 4 * ch, 4 * ch), sn=False); return
+        import torchvision
+        w = {"resnet18": "IMAGENET1K_V1", "resnet34": "IMAGENET1K_V1", "resnet50": "IMAGENET1K_V2"}[arch] if pretrained else None
+        s.f = getattr(torchvision.models, arch)(weights=w); s.f.fc = nn.Linear(s.f.fc.in_features, 1)
+    def forward(s, x): return s.f(x.float()) if s.arch == "patch" else s.f(x.float())[:, 0]
 
 
 def lid_ratio(flow, img, wins):
@@ -567,7 +601,11 @@ def main():
     assert not (set(D_TR) & set(D_SEL)) and not ((set(D_TR) | set(D_SEL)) & HELD), "person leak"
     if ADV: print("ADV pools: D_TR", len(D_TR), "people", sum(len(DP[p]) for p in D_TR), "pairs | D_SEL", len(D_SEL), "people", sum(len(DP[p]) for p in D_SEL), "pairs", D_SEL, flush=True)
     _dc = int(os.environ.get("D_CH", "32"))   # smoke: SN + 32 ch was too weak (online AUC 0.65 vs fresh probe 0.82) -> D_SN=0, D_CH=48 (R1 keeps it stable)
-    Dn = Disc(ch=(_dc, 2 * _dc, 4 * _dc, 4 * _dc), sn=os.environ.get("D_SN", "1") == "1").to(DEV) if ADV else None
+    D_MATCH = os.environ.get("D_MATCH", "0") == "1"; D_ARCH = os.environ.get("D_ARCH", "resnet34")
+    if D_MATCH and D_ARCH == "resnet18": print("WARNING D_ARCH=resnet18 = same family as the eval detector (judge-hacking risk); ablation only", flush=True)
+    Dn = (DMatch(D_ARCH, pretrained=os.environ.get("D_PRETRAIN", "0" if LOCAL else "1") == "1", ch=_dc) if D_MATCH else
+          Disc(ch=(_dc, 2 * _dc, 4 * _dc, 4 * _dc), sn=os.environ.get("D_SN", "1") == "1")).to(DEV) if ADV else None
+    if ADV and D_MATCH: print(f"D_MATCH on: D_ARCH {D_ARCH}, {sum(q.numel() for q in Dn.parameters())/1e6:.1f}M params, input = detect.py view (u8 -> q90 -> meet p={MEET_P} -> 128x512 ImageNet)", flush=True)
     optD = torch.optim.Adam(Dn.parameters(), lr=float(os.environ.get("D_LR", "2e-4")), betas=(0.5, 0.99)) if ADV else None
     CM = EYE   # canonical soft eye mask: the edit is blended into the patch (live path / detector compositing)
     def dbatch(pool, n):
@@ -702,15 +740,15 @@ def main():
         dstep = ADV and it >= D_START; wadv = W_ADV * min(1., max(0., (it - ADV_START) / max(1, ADV_RAMP))) if ADV else 0.
         if dstep:   # same person REAL camera-look vs OURS (off-camera -> camera); same codec mode + augmentation for both classes
             ra, sa, lsa = dbatch(D_TR, DBS); mt = random.random() < MEET_P; rs_ = np.random.RandomState(it); fl_, rr_, rc_ = rs_.rand() < .5, int(rs_.randint(-3, 4)), int(rs_.randint(-6, 7))
-            aug = lambda x: torch.roll(x.flip(3) if fl_ else x, (rr_, rc_), (2, 3))
+            aug = lambda x: torch.roll(x.flip(3) if fl_ else x, (rr_, rc_), (2, 3)); jit_ = (rs_.uniform(-.1, .1), rs_.uniform(-.1, .1)) if D_MATCH else None
             with torch.set_grad_enabled(wadv > 0), torch.autocast("cuda", dtype=torch.float16, enabled=AMP): fk = gen_cam(sa, lsa)
             if wadv > 0:   # non-saturating G loss, D frozen
                 for q in Dn.parameters(): q.requires_grad_(False)
-                ga = F.softplus(-Dn(codec(aug(fk), mt))).mean(); loss = loss + wadv * ga; m["g_adv"] = ga.item()
+                ga = F.softplus(-Dn(dview(aug(fk), mt, jit_) if D_MATCH else codec(aug(fk), mt))).mean(); loss = loss + wadv * ga; m["g_adv"] = ga.item()
                 for q in Dn.parameters(): q.requires_grad_(True)
         opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.unscale_(opt); nn.utils.clip_grad_norm_(net.parameters(), 2.0); scaler.step(opt); scaler.update(); it += 1
         if dstep:   # D step (fp32, no scaler) + lazy R1 on reals every 4 its
-            x_ = codec(aug(torch.cat([ra, fk.detach()])), mt); n_ = ra.shape[0]; lo = Dn(x_)
+            x_ = dview(aug(torch.cat([ra, fk.detach()])), mt, jit_) if D_MATCH else codec(aug(torch.cat([ra, fk.detach()])), mt); n_ = ra.shape[0]; lo = Dn(x_)
             ld = F.softplus(-lo[:n_]).mean() + F.softplus(lo[n_:]).mean()
             if R1_G > 0 and it % 4 == 0:
                 xr = x_[:n_].detach().requires_grad_(True); gr_, = torch.autograd.grad(Dn(xr).sum(), xr, create_graph=True)

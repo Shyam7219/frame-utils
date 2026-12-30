@@ -119,8 +119,13 @@ def main():
         r = subprocess.run([sys.executable, f"{root}/bench/unified/detect.py"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                            env=dict(env, EYELOCK_OUT=do, DET_ROOT=root, DET_FAST="1", DET_CANDS=";".join(cands), DET_C1=os.environ.get("SCORE_IDENT", "0")),
                            timeout=int(os.environ.get("SCORE_DET_MIN", "25")) * 60)
-        open(os.path.join(do, "run.log"), "w").write(r.stdout[-30000:])
-        R = json.load(open(os.path.join(do, "detect.json"))); c = R.get(name, {})
+        open(os.path.join(do, "run.log"), "w").write(r.stdout[-30000:]); S["detect_rc"] = r.returncode
+        dj = os.path.join(do, "detect.json")
+        if not os.path.exists(dj):   # detect.py died before writing (e.g. native crash): keep the cause IN score.json (fetch jobs copy json only)
+            alt = sorted(glob.glob(os.path.join(d, "**", "detect.json"), recursive=True))
+            if not alt: raise RuntimeError(f"detect.py rc={r.returncode}, no detect.json; log tail: " + r.stdout[-1500:])
+            dj = alt[0]
+        R = json.load(open(dj)); c = R.get(name, {})
         S["detect"] = dict(raw=c.get("all"), meet=c.get("meet"), per_src=c.get("per_src"), error=c.get("error"),
                            ident=(R.get("ident") or {}).get("meet"), C1=(R.get("C1_real_vs_identity_pipeline") or {}).get("meet"))
         H = {}
@@ -129,7 +134,7 @@ def main():
             if k.sum() and len(set(z["y"][k])) == 2: H[tag] = _boot(z["y"][k], z["p"][k], z["pid"][k])
         S["detect_heldout"] = H; S["detect_sec"] = round(time.time() - t1)
     except Exception as e:
-        S["error_detect"] = str(e)[-800:]
+        S["error_detect"] = str(e)[-2000:]
     S["sec"] = round(time.time() - t0); dump(); print("[score]", json.dumps(S)[:1500], flush=True)
 
 
