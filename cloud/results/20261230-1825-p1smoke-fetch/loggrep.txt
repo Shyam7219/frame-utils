@@ -1,0 +1,8 @@
+,{"stream_name":"stdout","time":1591.76231409,"data":"it 800 loss 0.8561 l1 0.1361 id_l1 0.1534 lpips 0.0753 tv 0.0062 res 0.0007 mask 0.0014 flow_px 0.4739 dflow_px 0.5003 gain_dev 0.0231 aux_deg 2.6099 open_pct -0.1808 open_abs_pct 0.7898 lid_pct -0.0002 alpha 0.0104 syn_px 0.0009 img_open_pct 0.4194 img_open_abs_pct 4.3877 grain 0.2789 gaze_deg 1.3586 follow 0.6789 move_err_deg 2.3413 cyc 0.0482 cam_deg 1.0545 cam_img_open_pct -0.3657 cam_grain 0.0822 cam_lid_pct -0.0582 g_adv 0.6545 d_loss 1.4118 d_real 0.5617 d_fake 0.5247 wadv 0.0143\n"}
+,{"stream_name":"stdout","time":1659.621926178,"data":"it 900 loss 0.8386 l1 0.1211 id_l1 0.1413 lpips 0.0673 tv 0.0065 res 0.0005 mask 0.0010 flow_px 0.4860 dflow_px 0.5142 gain_dev 0.0233 aux_deg 2.1715 open_pct -0.1718 open_abs_pct 0.7327 lid_pct -0.0010 alpha 0.0107 syn_px 0.0010 img_open_pct 0.2321 img_open_abs_pct 3.2164 grain 0.2627 gaze_deg 1.6629 follow 0.7033 move_err_deg 1.9087 cyc 0.0473 cam_deg 1.1426 cam_img_open_pct 0.1751 cam_grain 0.0728 cam_lid_pct 0.0526 g_adv 0.9348 d_loss 1.4255 d_real 0.4409 d_fake 0.4041 wadv 0.0428\n"}
+,{"stream_name":"stdout","time":1679.556007598,"data":"[score] pip onnxruntime-gpu 0\n"}
+,{"stream_name":"stdout","time":1681.120441369,"data":"[score] pip h5py 0\n"}
+,{"stream_name":"stdout","time":1682.700781655,"data":"[score] pip scikit-image 0\n"}
+,{"stream_name":"stdout","time":1685.697190293,"data":"[score] pip mediapipe\u003e=0.10.30,\u003c1 0\n"}
+,{"stream_name":"stdout","time":1685.698912582,"data":"[score] finished\n"}
+,{"stream_name":"stderr","time":1687.972466715,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}

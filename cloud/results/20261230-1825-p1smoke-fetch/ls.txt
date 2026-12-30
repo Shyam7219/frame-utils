@@ -1,0 +1,16 @@
+/tmp/p1s_out:
+cfg0
+cfg1
+eyelock-resynth-p1smoke.log
+
+/tmp/p1s_out/cfg0:
+flow_seed61_it500.pt
+flow_seed61_last.pt
+flow_seed61_log.json
+score.json
+
+/tmp/p1s_out/cfg1:
+flow_seed61_it500.pt
+flow_seed61_last.pt
+flow_seed61_log.json
+score.json
