@@ -153,3 +153,13 @@
 - researcher: hypothesis for rerun: v10 meet AUC < v9 (.84-.96) because W_ADV; refuted if >= .84.
 - scientist: only gaze is proven; AUC for v10 is NOT measured.
 - 30 Dec 06:00 detect rerun failed again (No module named train_resynth). mathematician: CI ok, n=1218. architect: eval-only. trainer: n/a. AI scientist: wait for AUC before long run. data scientist: same split. AI engineer: import missing, fix = copy 1 file, should have grepped log after first rerun. ML engineer: a 2-min import test of all adapters would have saved ~80 min. researcher: gaze-only claim. scientist: not proven.
+## 30 Dec 06:45 (detect SIGFPE, v11 scored)
+- mathematician: v11 gaze CIs ~+-0.8 deg; gap to v10 (~2.3 deg) is real. Improve: person-level CI on v10 rows.
+- architect: CPU randn crash risk in live path too; use numpy/seeded generator, check <=33 ms.
+- AI trainer/tuner: 1h too short, v11 5.9-7.0 deg vs v10 3.6; improve: 3 h min or warm-start from v10 best.
+- AI scientist: no v10 AUC yet after 3 failed detect runs; need meet AUC <=.84 before 5h run.
+- data scientist: unchanged 80-person split; ok.
+- AI engineer: read stack via faulthandler (SIGFPE at randn); in-kernel score_detect had same hidden failure; improve: fail loud.
+- ML engineer: no 15-min smoke on detect path with v10 rows cost 3 reruns (~2.5 h); add 1-cand smoke next time.
+- researcher: v11 refutes its ablation idea at 1h; keep v10 as base.
+- scientist: no claim of undetectability; v10 gaze only.

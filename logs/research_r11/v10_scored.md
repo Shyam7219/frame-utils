@@ -4,3 +4,4 @@ Gaze abs deg mean (sted, mpii n=400 / sj40 n=152 frames). Best-ckpt picks, optim
 - v9 best was 4.86 / 4.95; flow3gn 5.61 / 6.47. v10 is ~1.2-1.4 deg better; floor is ~3.
 Detector: v10 rows FAILED (detect kernel ran with old adapters: FlowNet state_dict unexpected syn.* keys). Not scored. Controls fine: C0 real-vs-real 0.487, identity pipeline 0.502 [.478,.526] (n=1218), ident 0.81, flowcx3gn 0.993.
 Not proven: any undetectability for v10. Re-run detect with fixed eval-code (job 20261230-0555-v10detect).
+- 30 Dec 06:45 detect rerun #3 crashed: SIGFPE in torch.randn (train_resynth.py:117, CPU) after ident+flowcx3gn rows; no v10 AUC yet. Fix: numpy RNG on CPU, rerun #4.
