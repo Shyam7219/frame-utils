@@ -1,0 +1,8 @@
+Starting upload for file flow_v12b0_best.pt
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 1.12MB/s]
+Upload successful: flow_v12b0_best.pt (731KB)
+Starting upload for file flow_v12b1_best.pt
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 1.19MB/s]
+Upload successful: flow_v12b1_best.pt (731KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/KUSER2/eyelock-eval-cx12
+ready
