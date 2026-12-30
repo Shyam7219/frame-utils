@@ -1,0 +1,185 @@
+Downloading mpii_.pkl to /tmp/o2eyelock-detect/detect/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:01, 2.97MB/s] 71%|███████   | 3.00M/4.22M [00:00<00:00, 7.24MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 8.13MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cache/mpii_.pkl
+Downloading shyam_.pkl to /tmp/o2eyelock-detect/detect/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s] 74%|███████▍  | 1.00M/1.36M [00:00<00:00, 2.92MB/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 3.60MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cache/shyam_.pkl
+Downloading stress_.pkl to /tmp/o2eyelock-detect/detect/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s] 59%|█████▊    | 1.00M/1.70M [00:00<00:00, 3.10MB/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 4.42MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cache/stress_.pkl
+Downloading video_.pkl to /tmp/o2eyelock-detect/detect/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 1.77MB/s]100%|██████████| 469k/469k [00:00<00:00, 1.77MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cache/video_.pkl
+Downloading cam_C0.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.06MB/s]100%|██████████| 128k/128k [00:00<00:00, 1.05MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_C0.npy
+Downloading cam_C1.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 4.64MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_C1.npy
+Downloading cam_flowcx3gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 5.55MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_flowcx3gn.npy
+Downloading cam_ident.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 4.83MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_ident.npy
+Downloading cam_v9a0gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.00MB/s]100%|██████████| 128k/128k [00:00<00:00, 1.00MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_v9a0gn.npy
+Downloading cam_v9a1gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.03MB/s]100%|██████████| 128k/128k [00:00<00:00, 1.03MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_v9a1gn.npy
+Downloading cam_v9b0gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 4.92MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_v9b0gn.npy
+Downloading cam_v9b1gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.03MB/s]100%|██████████| 128k/128k [00:00<00:00, 1.03MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_v9b1gn.npy
+Downloading cam_v9c0gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.31MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_v9c0gn.npy
+Downloading cam_v9c1gn.npy to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 1.10MB/s]100%|██████████| 128k/128k [00:00<00:00, 1.10MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/cam_v9c1gn.npy
+Downloading detect.json to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 3.44MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/detect.json
+Downloading detect.log to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 2.69MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/detect.log
+Downloading oof_C0.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 39.6MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_C0.npz
+Downloading oof_C1.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 34.1MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_C1.npz
+Downloading oof_C2.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/3.43k [00:00<?, ?B/s]100%|██████████| 3.43k/3.43k [00:00<00:00, 22.8MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_C2.npz
+Downloading oof_flowcx3gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 57.2MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_flowcx3gn.npz
+Downloading oof_ident.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/12.4k [00:00<?, ?B/s]100%|██████████| 12.4k/12.4k [00:00<00:00, 7.32MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_ident.npz
+Downloading oof_v9a0gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 3.97MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_v9a0gn.npz
+Downloading oof_v9a1gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.8k [00:00<?, ?B/s]100%|██████████| 11.8k/11.8k [00:00<00:00, 3.52MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_v9a1gn.npz
+Downloading oof_v9b0gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.8k [00:00<?, ?B/s]100%|██████████| 11.8k/11.8k [00:00<00:00, 56.0MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_v9b0gn.npz
+Downloading oof_v9b1gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.8k [00:00<?, ?B/s]100%|██████████| 11.8k/11.8k [00:00<00:00, 6.03MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_v9b1gn.npz
+Downloading oof_v9c0gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.7k [00:00<?, ?B/s]100%|██████████| 11.7k/11.7k [00:00<00:00, 58.0MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_v9c0gn.npz
+Downloading oof_v9c1gn.npz to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/11.6k [00:00<?, ?B/s]100%|██████████| 11.6k/11.6k [00:00<00:00, 1.12MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/oof_v9c1gn.npz
+Downloading sheet_flowcx3gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/82.6k [00:00<?, ?B/s]100%|██████████| 82.6k/82.6k [00:00<00:00, 3.98MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_flowcx3gn.jpg
+Downloading sheet_ident.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/84.2k [00:00<?, ?B/s]100%|██████████| 84.2k/84.2k [00:00<00:00, 3.91MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_ident.jpg
+Downloading sheet_v9a0gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/82.8k [00:00<?, ?B/s]100%|██████████| 82.8k/82.8k [00:00<00:00, 911kB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_v9a0gn.jpg
+Downloading sheet_v9a1gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/82.6k [00:00<?, ?B/s]100%|██████████| 82.6k/82.6k [00:00<00:00, 4.24MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_v9a1gn.jpg
+Downloading sheet_v9b0gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/82.9k [00:00<?, ?B/s]100%|██████████| 82.9k/82.9k [00:00<00:00, 3.98MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_v9b0gn.jpg
+Downloading sheet_v9b1gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/82.7k [00:00<?, ?B/s]100%|██████████| 82.7k/82.7k [00:00<00:00, 982kB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_v9b1gn.jpg
+Downloading sheet_v9c0gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/83.0k [00:00<?, ?B/s]100%|██████████| 83.0k/83.0k [00:00<00:00, 1.29MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_v9c0gn.jpg
+Downloading sheet_v9c1gn.jpg to /tmp/o2eyelock-detect/detect
+  0%|          | 0.00/82.6k [00:00<?, ?B/s]100%|██████████| 82.6k/82.6k [00:00<00:00, 941kB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/detect/sheet_v9c1gn.jpg
+Downloading adapters.cpython-313.pyc to /tmp/o2eyelock-detect/root/bench/unified/__pycache__
+  0%|          | 0.00/38.5k [00:00<?, ?B/s]100%|██████████| 38.5k/38.5k [00:00<00:00, 3.29MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to /tmp/o2eyelock-detect/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 1.24MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to /tmp/o2eyelock-detect/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 1.36MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to /tmp/o2eyelock-detect/root/bench/unified
+  0%|          | 0.00/18.0k [00:00<?, ?B/s]100%|██████████| 18.0k/18.0k [00:00<00:00, 1.80MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/adapters.py
+Downloading core.py to /tmp/o2eyelock-detect/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 8.03MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/core.py
+Downloading datasets.py to /tmp/o2eyelock-detect/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 14.8MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/o2eyelock-detect/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 2.50MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/o2eyelock-detect/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 1.63MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to /tmp/o2eyelock-detect/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 1.04MB/s]100%|██████████| 118k/118k [00:00<00:00, 1.04MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to /tmp/o2eyelock-detect/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 991kB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/proto/r13_flow/train_flow.py
+Downloading export_onnx.py to /tmp/o2eyelock-detect/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 20.6MB/s]
+
+Output file downloaded to /tmp/o2eyelock-detect/root/train/export_onnx.py
+Kernel log downloaded to /tmp/o2eyelock-detect/eyelock-detect.log 

@@ -1,0 +1,73 @@
+Downloading flow_seed11_best.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_best.pt
+Downloading flow_seed11_it1000.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.49MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.49MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_it1000.pt
+Downloading flow_seed11_it1500.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.62MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.62MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_it1500.pt
+Downloading flow_seed11_it2000.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.83MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.83MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_it2000.pt
+Downloading flow_seed11_it2500.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.42MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.42MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_it2500.pt
+Downloading flow_seed11_it3000.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.68MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.67MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_it3000.pt
+Downloading flow_seed11_it500.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 16.1MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_it500.pt
+Downloading flow_seed11_last.pt to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.38MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.38MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_last.pt
+Downloading flow_seed11_log.json to /tmp/o1eyelock-resynth-v10c/cfg0
+  0%|          | 0.00/35.2k [00:00<?, ?B/s]100%|██████████| 35.2k/35.2k [00:00<00:00, 1.12MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg0/flow_seed11_log.json
+Downloading flow_seed11_best.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.50MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.50MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_best.pt
+Downloading flow_seed11_it1000.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.35MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.35MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_it1000.pt
+Downloading flow_seed11_it1500.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.55MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.55MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_it1500.pt
+Downloading flow_seed11_it2000.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_it2000.pt
+Downloading flow_seed11_it2500.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.38MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.38MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_it2500.pt
+Downloading flow_seed11_it3000.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.82MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.82MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_it3000.pt
+Downloading flow_seed11_it500.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.46MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.45MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_it500.pt
+Downloading flow_seed11_last.pt to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.45MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.45MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_last.pt
+Downloading flow_seed11_log.json to /tmp/o1eyelock-resynth-v10c/cfg1
+  0%|          | 0.00/35.2k [00:00<?, ?B/s]100%|██████████| 35.2k/35.2k [00:00<00:00, 1.11MB/s]
+
+Output file downloaded to /tmp/o1eyelock-resynth-v10c/cfg1/flow_seed11_log.json
+Kernel log downloaded to /tmp/o1eyelock-resynth-v10c/eyelock-resynth-v10c.log 
