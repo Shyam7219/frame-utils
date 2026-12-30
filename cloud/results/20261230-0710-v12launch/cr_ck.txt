@@ -1,0 +1,4 @@
+Starting upload for file v10a0_best.pt
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 2.42MB/s]
+Upload successful: v10a0_best.pt (730KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/KUSER3/eyelock-v10ckpt

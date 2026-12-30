@@ -1,0 +1,4 @@
+total 740
+drwxr-xr-x  2 runner runner   4096 Dec 30 06:29 .
+drwxrwxrwt 15 root   root     4096 Dec 30 06:29 ..
+-rw-r--r--  1 runner runner 748021 Dec 30 06:29 v10a0_best.pt

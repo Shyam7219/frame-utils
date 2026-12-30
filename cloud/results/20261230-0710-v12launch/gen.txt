@@ -1,0 +1,6 @@
+wrote /home/runner/work/frame-utils/frame-utils/proto/r14_resynth/kaggle_acc3 datasets ['KUSER3/eyelock-gazenet', 'KUSER3/eyelock-eott', 'KUSER3/eyelock-lppairs', 'KUSER3/eyelock-cgpairs', 'KUSER3/eyelock-columbia', 'KUSER3/eyelock-saccadejs', 'KUSER3/eyelock-eval-cx8', 'KUSER3/eyelock-eval-bundle', 'KUSER3/eyelock-v10ckpt']
+ 
+wrote /home/runner/work/frame-utils/frame-utils/proto/r14_resynth/kaggle_acc4 datasets ['KUSER4/eyelock-gazenet', 'KUSER4/eyelock-eott', 'KUSER4/eyelock-lppairs', 'KUSER4/eyelock-cgpairs', 'KUSER4/eyelock-columbia', 'KUSER4/eyelock-saccadejs', 'KUSER4/eyelock-eval-cx8', 'KUSER4/eyelock-eval-bundle']
+ 
+wrote /home/runner/work/frame-utils/frame-utils/proto/r14_resynth/kaggle_acc1 datasets ['KUSER1/eyelock-gazenet', 'KUSER1/eyelock-eott', 'KUSER1/eyelock-lppairs', 'KUSER1/eyelock-cgpairs', 'KUSER1/eyelock-columbia', 'KUSER1/eyelock-saccadejs', 'KUSER1/eyelock-eval-cx8', 'KUSER1/eyelock-eval-bundle']
+ 
