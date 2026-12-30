@@ -3,7 +3,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 22:44 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1143 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30 23:24 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1184 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
   "31 Dec 22:50 brain: v25 detect CRASHED (SIGFPE torch.randn CPU in fresh_noise) after controls; fixed w/ numpy noise; relaunched job 20261230-2245-p1detect2 on acc2 (eyelock-detect). On COMPLETE fetch detect.json -> logs/research_r11/p1_detect.md, compare meet AUC vs .84.",
