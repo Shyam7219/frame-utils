@@ -1,0 +1,12 @@
+pip onnxruntime-gpu 0
+pip h5py 0
+pip scikit-image 0
+pip mediapipe>=0.10.30,<1 0
+Traceback (most recent call last):
+  File "/kaggle/temp/sroot0/bench/unified/detect.py", line 36, in <module>
+    os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); shutil.copy(_code("train_flow.py"), f"{ROOT}/proto/r13_flow/train_flow.py")
+                                                                      ~~~~~^^^^^^^^^^^^^^^^^
+  File "/kaggle/temp/sroot0/bench/unified/detect.py", line 34, in <lambda>
+    _code = lambda f: (_g("eyelock-eval-code/" + f) or _g(f))[0]
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,15 @@
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.784,
+      "r": 0.86
+     },
+     "yaw": {
+      "slope": 0.736,
+      "r": 0.88
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.114,
+     

@@ -1,0 +1,2 @@
+/kaggle/temp/sroot0/bench/unified/scorecard.py:147: RuntimeWarning: invalid value encountered in divide
+  look = {n: dict(out_over_in=round(float(np.nanmedian(L_out[:, k] / L_in[:, k])), 3)) for k, n in enumerate(LOOK_NAMES)}
