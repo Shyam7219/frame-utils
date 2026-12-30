@@ -1,6 +1,6 @@
 """Two configs in ONE Kaggle T4x2 session: config k runs on GPU k (CUDA_VISIBLE_DEVICES=k), own TMP/OUT dirs, own crash-proof
 chunk loop (40-min chunks, resume, DONE file). Writes proto/r13_flow/kaggle_acc{ACC}/{train_flow_driver.py, kernel-metadata.json}. Does NOT push.
-usage: ENV0='{...}' ENV1='{...}' KUSER=user KSLUG=slug EXTRA_DS=a,b .venv/bin/python proto/r13_flow/make_driver2.py ACC SEED HOURS"""
+usage: ENV0='{...}' ENV1='{...}' KUSER=user KSLUG=slug EXTRA_DS=a,b [SCORE_AFTER=1] .venv/bin/python proto/r13_flow/make_driver2.py ACC SEED HOURS"""
 import sys, os, json, ast
 acc, seed, hours = sys.argv[1], sys.argv[2], sys.argv[3]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,9 @@ def run(k):
 T = [threading.Thread(target=run, args=(k,)) for k in (0, 1)]; [t.start() for t in T]; [t.join() for t in T]
 print("[driver] finished", flush=True)
 '''
+if os.environ.get("SCORE_AFTER", "0") == "1":   # opt-in in-kernel scoring (proto/score_after.py); needs eyelock-eval-bundle in EXTRA_DS
+    sys.path.insert(0, os.path.dirname(HERE)); import score_after as _SA
+    drv += _SA.driver_block(os.path.dirname(os.path.dirname(HERE)), [json.loads(os.environ[f"ENV{k}"]) for k in (0, 1)])
 ast.parse(drv)
 u = os.environ["KUSER"]; SL = os.environ["KSLUG"]; d = f"{HERE}/kaggle_acc{acc}"; os.makedirs(d, exist_ok=True)
 open(f"{d}/train_flow_driver.py", "w").write(drv)

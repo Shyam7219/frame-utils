@@ -18,26 +18,33 @@ Controls: C0 real-vs-real split (must be ~0.5), C1 real vs identity-through-the-
           C2 col-real vs eott-real (positive control: different sources MUST be detectable -> why matching matters).
 Cues: region occlusion (iris / sclera / lid-skin / seam / outside, mean fill, test time), Grad-CAM (layer3) enrichment,
       univariate seam/colour/sharpness/noise feature AUCs, temporal stats on the user's clips vs a real camera-look clip.
+DET_FAST=1 (proto/score_after.py in-kernel scoring): candidates only, no C0/C2/cues/native/temporal, no shyam/stress pools; DET_C1=1 keeps C1;
+DET_ROOT=<prebuilt root> skips the bundle mirror. Out-of-fold predictions saved for raw (oof_<tag>.npz) and meet (oof_<tag>_meet.npz).
 CIs: bootstrap over people (1000). Output: $EYELOCK_OUT/detect.json + sheets.  Never uses judge2 (l2cs) for anything.
 """
 import os, sys, json, time, glob, math, shutil, subprocess, hashlib
+import faulthandler; faulthandler.enable()   # native crashes (SIGFPE) print a Python stack
 
 KAG = os.path.exists("/kaggle/input")
 if KAG:
     for _pk in ("onnxruntime-gpu", "h5py", "scikit-image", "mediapipe>=0.10.30,<1"):
         _r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", _pk], capture_output=True, text=True); print("pip", _pk, _r.returncode, flush=True)
     _g = lambda pat: sorted(glob.glob("/kaggle/input/**/" + pat, recursive=True))
-    IN = _g("bench/unified/scorecard.py")[0].rsplit("/bench/", 1)[0]; W = "/kaggle/working"; ROOT = f"{W}/root"; os.makedirs(ROOT, exist_ok=True)
-    for top in os.listdir(IN):
-        if not os.path.exists(f"{ROOT}/{top}"):
-            (shutil.copytree if top in ("bench", "proto", "train") else os.symlink)(f"{IN}/{top}", f"{ROOT}/{top}")
-    _code = lambda f: (_g("eyelock-eval-code/" + f) or _g(f))[0]
-    shutil.copy(_code("adapters.py"), f"{ROOT}/bench/unified/adapters.py")
-    os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); shutil.copy(_code("train_flow.py"), f"{ROOT}/proto/r13_flow/train_flow.py")
-    XD = _g("flow_seed1_best.pt")[0].rsplit("/", 1)[0]
-    if _g("gaze_best.pt"): os.environ["UNI_FLOW_GN"] = _g("gaze_best.pt")[0]
+    W = "/kaggle/working"
+    if os.environ.get("DET_ROOT"):   # caller (proto/score_after.py) already built a writable root with the current code: use it as is
+        ROOT = os.environ["DET_ROOT"]
+    else:
+        IN = _g("bench/unified/scorecard.py")[0].rsplit("/bench/", 1)[0]; ROOT = f"{W}/root"; os.makedirs(ROOT, exist_ok=True)
+        for top in os.listdir(IN):
+            if not os.path.exists(f"{ROOT}/{top}"):
+                (shutil.copytree if top in ("bench", "proto", "train") else os.symlink)(f"{IN}/{top}", f"{ROOT}/{top}")
+        _code = lambda f: (_g("eyelock-eval-code/" + f) or _g(f))[0]
+        shutil.copy(_code("adapters.py"), f"{ROOT}/bench/unified/adapters.py")
+        os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); shutil.copy(_code("train_flow.py"), f"{ROOT}/proto/r13_flow/train_flow.py")
+    XD = (_g("flow_seed1_best.pt") or ["/kaggle/none/x"])[0].rsplit("/", 1)[0]
+    if _g("gaze_best.pt") and not os.environ.get("UNI_FLOW_GN"): os.environ["UNI_FLOW_GN"] = _g("gaze_best.pt")[0]
     COLD, EOTTD = _g("columbia_0001.npz")[0].rsplit("/", 1)[0], _g("eott_P_01.npz")[0].rsplit("/", 1)[0]
-    os.environ.update(EYELOCK_ROOT=ROOT, EYELOCK_OUT=f"{W}/detect", UNI_THREADS="4", UNI_GPU="1")
+    os.environ.update(EYELOCK_ROOT=ROOT, UNI_THREADS="4", UNI_GPU="1"); os.environ.setdefault("EYELOCK_OUT", f"{W}/detect")
 else:
     ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     XD, COLD, EOTTD = f"{ROOT}/train/outputs/flow_acc4", f"{ROOT}/data_raw/columbia", f"{ROOT}/data_raw/eott"
@@ -49,9 +56,19 @@ import datasets as DS
 OUT = os.environ["EYELOCK_OUT"] if KAG else os.path.join(ROOT, "logs", "detect"); os.makedirs(OUT, exist_ok=True)
 SMOKE = os.environ.get("DET_SMOKE", "0") == "1"; LOCAL = os.environ.get("DET_LOCAL", "0") == "1"
 NF, EP, NB = (2, 1, 50) if SMOKE else (5, 6, 1000)
+FAST = os.environ.get("DET_FAST", "0") == "1"   # in-kernel scoring: candidates only (+ C1 if DET_C1=1), no C0/C2, no cues/native/temporal, no shyam/stress pools
 CANDS = os.environ.get("DET_CANDS", ";".join([
     "ident=identity", "mf5_acc1=onnx:models_ours/mf5_acc1.onnx", "mf11d_acc4m=onnx:models_ours/mf11d_acc4m.onnx",
     f"flow4gn=flow:{XD}/flow_seed1_best.pt:gn", f"flow3gn=flow:{XD}/flow_seed2_best.pt:gn", "geowarp=geowarp"])).split(";")
+_CXG = lambda f: sorted(glob.glob("/kaggle/input/**/" + f, recursive=True)) if KAG else []   # columbia exact-pair runs: ident control + flow3gn + newest ckpt only
+_CX3 = _CXG("flow_cx3_best.pt")   # v3 (fresh matched noise + adversarial D): ident + flow3gn + flowcxgn (v1) + flowcx3gn
+_CXP = [f"flowcx3gn=flow:{q}:gn" for q in _CX3] or [f"flowcx2gn=flow:{q}:gn" for q in _CXG("flow_cx2_best.pt")] or [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")]
+if _CXP and "DET_CANDS" not in os.environ:
+    CANDS = (["ident=identity"] + [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3]) if (_CX3 and os.environ.get("DET_V3_ONLY", "1") == "1") else ["ident=identity", f"flow3gn=flow:{XD}/flow_seed2_best.pt:gn"] + [f"flowcxgn=flow:{q}:gn" for q in _CXG("flow_cx_best.pt")] + ([f"flowcx3gn=flow:{q}:gn" for q in _CX3] if _CX3 else [f"flowcx2gn=flow:{q}:gn" for q in _CXG("flow_cx2_best.pt")])
+_V4 = _CXG("flow_v9*_best.pt")   # v4 candidates (dataset eyelock-eval-cx6, v6 ckpts): ident + v3 ref + all v4 best ckpts
+if _V4 and "DET_CANDS" not in os.environ: CANDS = ["ident=identity"] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3[:1]] + [f"{os.path.basename(q)[5:-8]}gn=flow:{q}:gn" for q in _V4]
+if KAG and _CX3 and not _V4 and "DET_CANDS" not in os.environ:   # r11 full-res check: v3 patch-scale vs v3 full-res single remap (twin shares the ckpt)
+    CANDS = ["ident=identity", f"flowcx3gn=flow:{_CX3[0]}:gn", f"flowcx3gn_fr=frflow:{_CX3[0]}:gn"]
 LOG = open(os.path.join(OUT, "detect.log"), "a")
 
 
@@ -62,6 +79,7 @@ def say(*a):
 def h8(s): return int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
 def rgb(b): return cv2.cvtColor(cv2.imdecode(np.frombuffer(b, np.uint8), 1), cv2.COLOR_BGR2RGB)
 def jpg(x, q=90): return rgb(cv2.imencode(".jpg", cv2.cvtColor(x, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, q])[1].tobytes())
+S2 = np.diag([2.0, 2.0, 1.0])
 def warp_e(full, We): return cv2.warpPerspective(full, We, (256, 64))
 
 
@@ -116,7 +134,7 @@ def pools():
         R, O = match(r, o, 20); P["real"] += R; P["ours_in"] += O
     for it in P["real"] + P["ours_in"]:
         if "jb" in it: it["img"] = rgb(it.pop("jb")); it["mask"] = CMASK
-    if LOCAL: return P
+    if LOCAL or FAST: return P
     # the user: lp_truth crops (shyam) + stress test; one person group "shyam"
     for set_name in ("shyam", "stress"):
         C = DS.build_cache(set_name); r, o = [], []; cam = [s for s in C["samples"] if s["kind"] == "ref"]; odd = {s["id"] for s in cam[1::2]}
@@ -145,19 +163,22 @@ def calibrate(A, P):
         A.calibrate(set_name, cal)
 
 
-def gen(A, it, keep=False):
+def gen(A, it, keep=False, native=False):
     meta = dict(id=it["id"], set=it["set"], pid=it.get("s_pid", it["pid"]), gt=None, seq=None, t=0.0, lmk=None); A.reset()
     if "s" not in it:   # patch-space source
+        if native: return None
         if A.space != "eye256": return None
         eo = A.edit(it["img"], dict(meta, target=np.zeros(2))); m = CMASK[..., None]
         return np.clip(it["img"] * (1 - m) + eo * m + 0.5, 0, 255).astype(np.uint8)
     d = DS.load(it["s"], it["e"]); We, mask, tgt_e, _ = DS.eye_geom(d); meta["lmk"] = it["e"]["lmk512"]
-    if A.space == "eye256":
+    if hasattr(A, "edit_full"): full_out = A.edit_full(d["full"], We, dict(meta, target=tgt_e), mask)   # full-res single remap
+    elif A.space == "eye256":
         full_out = paste_back(d["full"], A.edit(warp_e(d["full"], We), dict(meta, target=tgt_e)), We, mask)
     else:
         crop = DS.crop_of(d)
         if crop is None: return None
         co = A.edit(crop, dict(meta, target=np.zeros(2))); full_out = co if it["set"] == "shyam" else paste_changed(d["full"], crop, co, d["Wc"])
+    if native: return cv2.warpPerspective(full_out, S2 @ We, (512, 128))   # native-res (2x patch) crop straight from the frame: paste blur / full-res artifacts stay visible
     return warp_e(full_out, We)
 
 
@@ -214,6 +235,9 @@ def folds_of(pid, src):
     for s_ in sorted(set(src)):
         for u in sorted({p for p, q in zip(pid, src) if q == s_}, key=h8): f[u] = k % NF; k += 1
     return np.array([f[p] for p in pid])
+
+
+def meet_n(x): return cv2.resize(jpg(cv2.resize(x, (128, 32), interpolation=cv2.INTER_AREA), 60), (512, 128), interpolation=cv2.INTER_CUBIC)   # native-res meet: same 128x32 / q60 bottleneck
 
 
 def meet(x): return cv2.resize(jpg(cv2.resize(x, (128, 32), interpolation=cv2.INTER_AREA), 60), (256, 64), interpolation=cv2.INTER_CUBIC)
@@ -280,7 +304,8 @@ def detector_cv(X, y, pid, src, M, tag, cues=True, EP=EP):
 def run_detect(X, y, pid, src, M, tag, cues=True):
     X, y, pid, src = np.stack(X), np.asarray(y), np.asarray(pid), np.asarray(src)
     r, P = detector_cv(X, y, pid, src, M, tag, cues)
-    r["meet"] = detector_cv(np.stack([meet(x) for x in X]), y, pid, src, M, tag + "_meet", cues=False, EP=max(1, EP * 2 // 3))[0]["all"]
+    rm, Pm = detector_cv(np.stack([meet(x) for x in X]), y, pid, src, M, tag + "_meet", cues=False, EP=max(1, EP * 2 // 3)); r["meet"] = rm["all"]
+    np.savez_compressed(os.path.join(OUT, f"oof_{tag}_meet.npz"), p=Pm, y=y, pid=pid, src=src)
     if cues:
         Fm = np.array([cue_feats(x, m) for x, m in zip(X, M)])
         r["cue_auc_ci"] = {n: boot(y, Fm[:, j], pid, 300) for j, n in enumerate(CUE_NAMES)}
@@ -358,7 +383,7 @@ def main():
     from collections import Counter
     cr, co = Counter(r["pid"] for r in real), Counter(o["pid"] for o in oin); assert cr == co, "per-person class counts differ"
     assert not ({r["id"] for r in real} & {o["id"] for o in oin}), "a frame is in both classes"
-    Xr = [jpg(r["img"]) for r in real]; Mr = [r["mask"] for r in real]; res = dict(meta=dict(smoke=SMOKE, folds=NF, epochs=EP, boot=NB))
+    Xr = [jpg(r["img"]) for r in real]; Mr = [r["mask"] for r in real]; res = dict(meta=dict(smoke=SMOKE, fast=FAST, folds=NF, epochs=EP, boot=NB))
     if LOCAL:
         sheet(Xr[::max(1, len(Xr) // 8)], [jpg(o["img"]) for o in oin][::max(1, len(oin) // 8)], "local_inputs"); say("local ok"); return
     # controls
@@ -368,13 +393,14 @@ def main():
     for pid, L in half.items():
         L = sorted(L, key=lambda r: h8("c" + r["id"])); A_ += L[0::2][:len(L) // 2]; B_ += L[1::2][:len(L) // 2]
     J = lambda L: [jpg(r["img"]) for r in L]
-    res["C0_real_vs_real"] = run_detect(J(A_) + J(B_), [0] * len(A_) + [1] * len(B_), [r["pid"] for r in A_ + B_], [r["src"] for r in A_ + B_], [r["mask"] for r in A_ + B_], "C0")
-    idA = AD.make("ident=identity"); B1 = [jpg(gen(idA, r)) for r in B_]
-    res["C1_real_vs_identity_pipeline"] = run_detect(J(A_) + B1, [0] * len(A_) + [1] * len(B_), [r["pid"] for r in A_ + B_], [r["src"] for r in A_ + B_], [r["mask"] for r in A_ + B_], "C1")
+    if not FAST: res["C0_real_vs_real"] = run_detect(J(A_) + J(B_), [0] * len(A_) + [1] * len(B_), [r["pid"] for r in A_ + B_], [r["src"] for r in A_ + B_], [r["mask"] for r in A_ + B_], "C0")
+    idA = AD.make("ident=identity"); B1 = [jpg(gen(idA, r)) for r in B_] if (not FAST or os.environ.get("DET_C1", "0") == "1") else []
+    if not FAST or os.environ.get("DET_C1", "0") == "1": res["C1_real_vs_identity_pipeline"] = run_detect(J(A_) + B1, [0] * len(A_) + [1] * len(B_), [r["pid"] for r in A_ + B_], [r["src"] for r in A_ + B_], [r["mask"] for r in A_ + B_], "C1")
     cc = [r for r in real if r["src"] == "col"]; ee = [r for r in real if r["src"] == "eott"]; n = min(len(cc), len(ee)); cc, ee = cc[:n], ee[:n]
-    res["C2_col_real_vs_eott_real"] = run_detect(J(cc) + J(ee), [0] * n + [1] * n, [r["pid"] for r in cc + ee], ["mixed"] * (2 * n), [r["mask"] for r in cc + ee], "C2", cues=False)
+    if not FAST: res["C2_col_real_vs_eott_real"] = run_detect(J(cc) + J(ee), [0] * n + [1] * n, [r["pid"] for r in cc + ee], ["mixed"] * (2 * n), [r["mask"] for r in cc + ee], "C2", cues=False)
     json.dump(res, open(os.path.join(OUT, "detect.json"), "w"), indent=1, default=str)
-    S = clips(); res["temporal_real_reference"] = temporal(idA, {k: v for k, v in S.items() if k[1] == "camera_real"})
+    S = {} if FAST else clips()
+    if not FAST: res["temporal_real_reference"] = temporal(idA, {k: v for k, v in S.items() if k[1] == "camera_real"})
     for spec in CANDS:
         name = spec.split("=", 1)[0]; t1 = time.time()
         try:
@@ -387,10 +413,26 @@ def main():
             R_ = [r for j, r in enumerate(real) if j in ks]; Xr_ = [x for j, x in enumerate(Xr) if j in ks]
             sheet(Xr_, Xo, name)
             r = run_detect(Xr_ + Xo, [0] * len(R_) + [1] * len(Xo), [x["pid"] for x in R_] + [oin[i]["pid"] for i in keep],
-                           [x["src"] for x in R_] + [oin[i]["src"] for i in keep], [x["mask"] for x in R_] + [oin[i]["mask"] for i in keep], name)
+                           [x["src"] for x in R_] + [oin[i]["src"] for i in keep], [x["mask"] for x in R_] + [oin[i]["mask"] for i in keep], name, cues=not FAST)
             if A.space == "crop512":   # video clip: calibrate on the shyam camera frames, like the scorecard
                 A.calibrate("video", [(DS.crop_of(DS.load(it["s"], it["e"])), dict(id=it["id"], set="video", pid="shyam", lmk=it["e"]["lmk512"])) for it in P["calib"] if it["set"] == "shyam"])
-            r["temporal"] = temporal(A, S); r["sec"] = round(time.time() - t1); res[name] = r
+            if not FAST and os.environ.get("DET_NATIVE", "1") == "1" and any("s" in x for x in oin):   # C: native-res detector on frame-sourced items (mpii/shyam/stress), no cues
+                try:
+                    ids = [i for i in keep if "s" in oin[i]]; Xn, Rn = [], []
+                    for i in ids:
+                        o_ = gen(A, oin[i], native=True)
+                        if o_ is None: continue
+                        d_ = DS.load(real[i]["s"], real[i]["e"]); We_ = DS.eye_geom(d_)[0]; Xn.append((cv2.warpPerspective(d_["full"], S2 @ We_, (512, 128)), o_, i))
+                    if len(Xn) >= 20:
+                        Xa = [jpg(a) for a, _, _ in Xn]; Xb = [jpg(b) for _, b, _ in Xn]; ii = [i for _, _, i in Xn]
+                        Xnat = np.stack(Xa + Xb); yn = np.array([0] * len(Xn) + [1] * len(Xn)); pn = np.array([real[i]["pid"] for i in ii] + [oin[i]["pid"] for i in ii]); sn = np.array([real[i]["src"] for i in ii] + [oin[i]["src"] for i in ii])
+                        Mn = [real[i]["mask"] for i in ii] + [oin[i]["mask"] for i in ii]
+                        rn = detector_cv(Xnat, yn, pn, sn, Mn, name + "_native", cues=False)[0]
+                        rn["meet"] = detector_cv(np.stack([meet_n(x) for x in Xnat]), yn, pn, sn, Mn, name + "_native_meet", cues=False, EP=max(1, EP * 2 // 3))[0]["all"]
+                        r["native"] = rn
+                except Exception as ex:
+                    import traceback; say(f"!! native {name}: {ex}\n{traceback.format_exc()[-800:]}"); r["native"] = dict(error=str(ex))
+            r["temporal"] = temporal(A, S) if S else None; r["sec"] = round(time.time() - t1); res[name] = r
         except Exception as ex:
             import traceback; say(f"!! {name} failed: {ex}\n{traceback.format_exc()[-1500:]}"); res[name] = dict(error=str(ex))
         json.dump(res, open(os.path.join(OUT, "detect.json"), "w"), indent=1, default=str)
