@@ -209,3 +209,13 @@
 - ML engineer: standalone detect still SIGFPE at fresh_noise; run on cuda.
 - researcher: seed replicate consistent; control real-vs-real missing.
 - scientist: only gaze claimed; AUC not proven.
+## 30 Dec 12:35 (detect + v12a/q13 results)
+- mathematician: detect CIs fine (n=1218, 80 people); gaze CI +-0.8 means q13/v12 differences (5.7-6.3) are noise.
+- architect: no change; but detectability 0.98 means pipeline needs a detector-in-loop term, not more gaze steps.
+- AI trainer/tuner: 5h continue (v12a) gave no gain over 1h runs (6.0 vs 5.9): stop longer gaze-only training.
+- AI scientist: all ckpts AUC>=0.97; target cue is the pipeline itself (identity alone 0.81): fix identity/resynth artifacts first, goal AUC<0.6.
+- data scientist: C2 col-vs-eott AUC 1.0 = dataset shortcut; keep detect real/edited matched per source.
+- AI engineer: score_detect path bug in drivers (cfgN/score_detect missing); fix before P1.
+- ML engineer: smoke n=20 before each detect run; detect now stable (SIGFPE gone with fresh_noise bypass).
+- researcher: v10a0 3.55 vs 5.9 scorer gap blocks all comparisons: run scorer cross-check on one kernel (P0a).
+- scientist: proven: detector valid, edits detectable. Not proven: meet-codec AUC of edits, any gaze gain.
