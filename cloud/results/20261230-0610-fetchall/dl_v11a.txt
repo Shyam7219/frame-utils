@@ -1,0 +1,161 @@
+Downloading flow_seed21_best.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 21.8MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_best.pt
+Downloading flow_seed21_it1000.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 24.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_it1000.pt
+Downloading flow_seed21_it1500.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 11.7MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_it1500.pt
+Downloading flow_seed21_it2000.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 12.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_it2000.pt
+Downloading flow_seed21_it2500.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 14.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_it2500.pt
+Downloading flow_seed21_it3000.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 10.9MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_it3000.pt
+Downloading flow_seed21_it500.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 22.4MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_it500.pt
+Downloading flow_seed21_last.pt to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 17.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_last.pt
+Downloading flow_seed21_log.json to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/35.2k [00:00<?, ?B/s]100%|██████████| 35.2k/35.2k [00:00<00:00, 5.61MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/flow_seed21_log.json
+Downloading score.json to cloud/results/20261230-0610-fetchall/v11a/cfg0
+  0%|          | 0.00/425 [00:00<?, ?B/s]100%|██████████| 425/425 [00:00<00:00, 4.08MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score.json
+Downloading run.log to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_detect
+  0%|          | 0.00/658 [00:00<?, ?B/s]100%|██████████| 658/658 [00:00<00:00, 6.29MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_detect/run.log
+Downloading mpii_per60_pidsp11-p12-p13-p14.pkl to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cache
+  0%|          | 0.00/2.97M [00:00<?, ?B/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 65.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cache/mpii_per60_pidsp11-p12-p13-p14.pkl
+Downloading sj40_.pkl to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 22.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cache/sj40_.pkl
+Downloading cand.card.json to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified
+  0%|          | 0.00/8.19k [00:00<?, ?B/s]100%|██████████| 8.19k/8.19k [00:00<00:00, 44.9MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cand.card.json
+Downloading cand__mpii.json to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified
+  0%|          | 0.00/150k [00:00<?, ?B/s]100%|██████████| 150k/150k [00:00<00:00, 8.51MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cand__mpii.json
+Downloading cand__sj40.json to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified
+  0%|          | 0.00/91.2k [00:00<?, ?B/s]100%|██████████| 91.2k/91.2k [00:00<00:00, 7.07MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/cand__sj40.json
+Downloading run.log to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified
+  0%|          | 0.00/7.22k [00:00<?, ?B/s]100%|██████████| 7.22k/7.22k [00:00<00:00, 41.4MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg0/score_unified/run.log
+Downloading flow_seed21_best.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 25.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_best.pt
+Downloading flow_seed21_it1000.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 11.2MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_it1000.pt
+Downloading flow_seed21_it1500.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 24.1MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_it1500.pt
+Downloading flow_seed21_it2000.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 22.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_it2000.pt
+Downloading flow_seed21_it2500.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 23.7MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_it2500.pt
+Downloading flow_seed21_it3000.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 11.3MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_it3000.pt
+Downloading flow_seed21_it500.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 24.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_it500.pt
+Downloading flow_seed21_last.pt to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 22.5MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_last.pt
+Downloading flow_seed21_log.json to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/35.3k [00:00<?, ?B/s]100%|██████████| 35.3k/35.3k [00:00<00:00, 5.55MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/flow_seed21_log.json
+Downloading score.json to cloud/results/20261230-0610-fetchall/v11a/cfg1
+  0%|          | 0.00/424 [00:00<?, ?B/s]100%|██████████| 424/424 [00:00<00:00, 4.11MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score.json
+Downloading run.log to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_detect
+  0%|          | 0.00/658 [00:00<?, ?B/s]100%|██████████| 658/658 [00:00<00:00, 6.22MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_detect/run.log
+Downloading mpii_per60_pidsp11-p12-p13-p14.pkl to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cache
+  0%|          | 0.00/2.97M [00:00<?, ?B/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 67.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cache/mpii_per60_pidsp11-p12-p13-p14.pkl
+Downloading sj40_.pkl to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 15.4MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cache/sj40_.pkl
+Downloading cand.card.json to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified
+  0%|          | 0.00/8.19k [00:00<?, ?B/s]100%|██████████| 8.19k/8.19k [00:00<00:00, 39.1MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cand.card.json
+Downloading cand__mpii.json to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified
+  0%|          | 0.00/150k [00:00<?, ?B/s]100%|██████████| 150k/150k [00:00<00:00, 9.38MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cand__mpii.json
+Downloading cand__sj40.json to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 6.15MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/cand__sj40.json
+Downloading run.log to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified
+  0%|          | 0.00/7.22k [00:00<?, ?B/s]100%|██████████| 7.22k/7.22k [00:00<00:00, 46.6MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/cfg1/score_unified/run.log
+Downloading adapters.py to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified
+  0%|          | 0.00/7.43k [00:00<?, ?B/s]100%|██████████| 7.43k/7.43k [00:00<00:00, 49.9MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified/adapters.py
+Downloading core.py to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 63.7MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified/core.py
+Downloading datasets.py to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 63.0MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified/datasets.py
+Downloading scorecard.py to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 71.9MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/root/bench/unified/scorecard.py
+Downloading common.py to cloud/results/20261230-0610-fetchall/v11a/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 3.93MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/root/proto/geowarp/common.py
+Downloading export_onnx.py to cloud/results/20261230-0610-fetchall/v11a/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 24.8MB/s]
+
+Output file downloaded to cloud/results/20261230-0610-fetchall/v11a/root/train/export_onnx.py
+Kernel log downloaded to cloud/results/20261230-0610-fetchall/v11a/eyelock-resynth-v11a.log 
