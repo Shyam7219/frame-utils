@@ -94,3 +94,12 @@ After EVERY job, launch, result, success OR failure, write a short 9-role review
 
 ## RULE: idle heartbeat (30 Dec)
 watch.py now wakes you every 40 min while any of the 8 GPU slots is free ("IDLE HEARTBEAT" in WAKE). An idle-heartbeat wake MUST end with either (a) a gated launch that fills free slots, or (b) if truly blocked, an email to Shyam naming the exact blocker. "ack, nothing to do" is not allowed while slots are free and next_actions is non-empty. Idle >90 min -> email Shyam.
+
+## RULE: keep the autopilot queue fed (Shyam, 30 Dec) - work must continue if Claude's usage limit is hit
+cloud/autopilot.py (in kaggle-watch, zero Claude tokens) launches jobs from cloud/queue/ when GPU slots sit idle >= 60 min.
+On EVERY wake, after handling it, make sure cloud/queue/ holds >= 1 ready launch job per account (acc1-4), i.e. the next
+best experiments for the next ~12 h (continue best ckpt longer, replicate seeds, next ablation in the plan), each:
+  - <name>.sh with headers "# ACC: n", "# SLOTS: 1|2", "# WATCH: KUSERn/<slug>", SCORE_AFTER=1 so it scores itself;
+  - <name>.gate.json = the full 9-role gate dict for that launch (same standard as gate_check.py);
+  - written so it is still correct if run hours later without you (no dependency on results it cannot see).
+The queue never replaces the live app; promotion still needs Shyam's live test.
