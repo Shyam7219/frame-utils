@@ -240,3 +240,14 @@
 - ML engineer: P1 needs a 15-min smoke on W_ADV code.
 - researcher: hypothesis "scorers disagree" refuted; "v10 gain is real" refuted.
 - scientist: nothing about AUC proven.
+
+## 30 Dec 17:45 P1 smoke launch (acc2)
+- mathematician: only 2 W_ADV points (.02/.05); add .1 in ablation to bracket.
+- architect: resnet34 D is train-only; no live cost.
+- trainer: D_START 0 with INIT from v9b0 may let D win early; watch d_real/d_fake, fall back D_START 300.
+- AI scientist: refuted if meet AUC stays >=0.70 after 1h.
+- data scientist: cx9 is KUSER2-only; copy to acc3/acc4 before their ablations.
+- AI engineer: earlier detect.json-missing came from stale driver; fresh driver now, verify score.json detect_rc.
+- ML engineer: smoke 15 min; 1h runs only if d_loss finite.
+- researcher: compare to v9b0 meet AUC and ident floor.
+- scientist: no claim yet.
