@@ -1,4 +1,7 @@
 {
+ "2/eyelock-detect": "RUNNING",
+ "2/eyelock-unified-eval": "COMPLETE",
+ "3/eyelock-pipeline-trace": "COMPLETE",
  "_idle_since": 1798602008.632965,
  "_idle_wake": 1798602008.632965
 }
