@@ -3,7 +3,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 06:03 UTC 2/eyelock-detect: RUNNING -> ERROR; 1/eyelock-resynth-v11a: RUNNING -> COMPLETE; 4/eyelock-resynth-v11b: RUNNING -> COMPLETE",
+ "handled_wake": "2026-12-30 06:23 UTC 2/eyelock-detect: ERROR -> RUNNING; IDLE HEARTBEAT: 7/8 GPU slots free for 163 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 06:45 brain: detect SIGFPE fixed (numpy CPU RNG) rerun #4 job 20261230-0645-v10detect3; v11a/b scored gaze 5.9-7.0 (worse than v10 3.6) detect-in-kernel missing",
  "next_actions": [
   "30 Dec 06:45: job 20261230-0645-v10detect3 pushed (eval-code dataset fix + detect push on acc2). On COMPLETE fetch KUSER2/eyelock-detect detect.json, v10 raw/meet AUC into v10_scored.md. If meet<=.84 launch v10a0 5h (SCORE_AFTER=1) on acc3 else research detector cue. v11 is not promising (gaze ~6 deg vs v10 3.6): v11_scored.md written; fix score_detect missing detect.json in score_after.",
