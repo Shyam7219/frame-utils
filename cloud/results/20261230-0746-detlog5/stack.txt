@@ -1,0 +1,10 @@
+Current thread 0x00007eee2b0c9300 (most recent call first):\n"}
+,{"stream_name":"stderr","time":1258.435676333,"data":"  File \"/kaggle/working/root/proto/r14_resynth/train_resynth.py\", line 119 in \u003clambda\u003e\n"}
+,{"stream_name":"stderr","time":1258.435681941,"data":"  File \"/kaggle/working/root/proto/r14_resynth/train_resynth.py\", line 123 in fresh_noise\n"}
+,{"stream_name":"stderr","time":1258.435689342,"data":"  File \"/kaggle/working/root/proto/r14_resynth/train_resynth.py\", line 167 in warp\n"}
+,{"stream_name":"stderr","time":1258.4356948,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 115 in edit\n"}
+,{"stream_name":"stderr","time":1258.435699769,"data":"  File \"/kaggle/src/script.py\", line 171 in gen\n"}
+,{"stream_name":"stderr","time":1258.435721854,"data":"  File \"/kaggle/src/script.py\", line 402 in main\n"}
+,{"stream_name":"stderr","time":1258.435788248,"data":"  File \"/kaggle/src/script.py\", line 436 in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1258.436131521,"data":"\n"}
+,{"stream_name":"stderr","time":1258.44120289,"data":"

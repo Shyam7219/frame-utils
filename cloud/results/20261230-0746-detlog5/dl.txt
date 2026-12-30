@@ -1,0 +1,121 @@
+Downloading mpii_.pkl to /tmp/odet/detect/cache
+  0%|          | 0.00/4.22M [00:00<?, ?B/s] 24%|██▎       | 1.00M/4.22M [00:00<00:00, 3.41MB/s] 71%|███████   | 3.00M/4.22M [00:00<00:00, 7.80MB/s]100%|██████████| 4.22M/4.22M [00:00<00:00, 8.67MB/s]
+
+Output file downloaded to /tmp/odet/detect/cache/mpii_.pkl
+Downloading shyam_.pkl to /tmp/odet/detect/cache
+  0%|          | 0.00/1.36M [00:00<?, ?B/s] 74%|███████▍  | 1.00M/1.36M [00:00<00:00, 3.47MB/s]100%|██████████| 1.36M/1.36M [00:00<00:00, 4.21MB/s]
+
+Output file downloaded to /tmp/odet/detect/cache/shyam_.pkl
+Downloading stress_.pkl to /tmp/odet/detect/cache
+  0%|          | 0.00/1.70M [00:00<?, ?B/s] 59%|█████▊    | 1.00M/1.70M [00:00<00:00, 2.83MB/s]100%|██████████| 1.70M/1.70M [00:00<00:00, 4.01MB/s]
+
+Output file downloaded to /tmp/odet/detect/cache/stress_.pkl
+Downloading video_.pkl to /tmp/odet/detect/cache
+  0%|          | 0.00/469k [00:00<?, ?B/s]100%|██████████| 469k/469k [00:00<00:00, 12.9MB/s]
+
+Output file downloaded to /tmp/odet/detect/cache/video_.pkl
+Downloading cam_C0.npy to /tmp/odet/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 5.45MB/s]
+
+Output file downloaded to /tmp/odet/detect/cam_C0.npy
+Downloading cam_C1.npy to /tmp/odet/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 3.83MB/s]
+
+Output file downloaded to /tmp/odet/detect/cam_C1.npy
+Downloading cam_flowcx3gn.npy to /tmp/odet/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 4.69MB/s]
+
+Output file downloaded to /tmp/odet/detect/cam_flowcx3gn.npy
+Downloading cam_ident.npy to /tmp/odet/detect
+  0%|          | 0.00/128k [00:00<?, ?B/s]100%|██████████| 128k/128k [00:00<00:00, 5.28MB/s]
+
+Output file downloaded to /tmp/odet/detect/cam_ident.npy
+Downloading detect.json to /tmp/odet/detect
+  0%|          | 0.00/11.0k [00:00<?, ?B/s]100%|██████████| 11.0k/11.0k [00:00<00:00, 6.87MB/s]
+
+Output file downloaded to /tmp/odet/detect/detect.json
+Downloading detect.log to /tmp/odet/detect
+  0%|          | 0.00/5.37k [00:00<?, ?B/s]100%|██████████| 5.37k/5.37k [00:00<00:00, 29.8MB/s]
+
+Output file downloaded to /tmp/odet/detect/detect.log
+Downloading oof_C0.npz to /tmp/odet/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 32.9MB/s]
+
+Output file downloaded to /tmp/odet/detect/oof_C0.npz
+Downloading oof_C1.npz to /tmp/odet/detect
+  0%|          | 0.00/6.47k [00:00<?, ?B/s]100%|██████████| 6.47k/6.47k [00:00<00:00, 35.0MB/s]
+
+Output file downloaded to /tmp/odet/detect/oof_C1.npz
+Downloading oof_C2.npz to /tmp/odet/detect
+  0%|          | 0.00/3.43k [00:00<?, ?B/s]100%|██████████| 3.43k/3.43k [00:00<00:00, 22.9MB/s]
+
+Output file downloaded to /tmp/odet/detect/oof_C2.npz
+Downloading oof_flowcx3gn.npz to /tmp/odet/detect
+  0%|          | 0.00/11.9k [00:00<?, ?B/s]100%|██████████| 11.9k/11.9k [00:00<00:00, 3.45MB/s]
+
+Output file downloaded to /tmp/odet/detect/oof_flowcx3gn.npz
+Downloading oof_ident.npz to /tmp/odet/detect
+  0%|          | 0.00/12.4k [00:00<?, ?B/s]100%|██████████| 12.4k/12.4k [00:00<00:00, 55.5MB/s]
+
+Output file downloaded to /tmp/odet/detect/oof_ident.npz
+Downloading sheet_flowcx3gn.jpg to /tmp/odet/detect
+  0%|          | 0.00/82.6k [00:00<?, ?B/s]100%|██████████| 82.6k/82.6k [00:00<00:00, 1.00MB/s]
+
+Output file downloaded to /tmp/odet/detect/sheet_flowcx3gn.jpg
+Downloading sheet_ident.jpg to /tmp/odet/detect
+  0%|          | 0.00/84.2k [00:00<?, ?B/s]100%|██████████| 84.2k/84.2k [00:00<00:00, 4.23MB/s]
+
+Output file downloaded to /tmp/odet/detect/sheet_ident.jpg
+Downloading adapters.cpython-313.pyc to /tmp/odet/root/bench/unified/__pycache__
+  0%|          | 0.00/40.6k [00:00<?, ?B/s]100%|██████████| 40.6k/40.6k [00:00<00:00, 3.08MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/__pycache__/adapters.cpython-313.pyc
+Downloading core.cpython-313.pyc to /tmp/odet/root/bench/unified/__pycache__
+  0%|          | 0.00/28.4k [00:00<?, ?B/s]100%|██████████| 28.4k/28.4k [00:00<00:00, 1.26MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/__pycache__/core.cpython-313.pyc
+Downloading datasets.cpython-313.pyc to /tmp/odet/root/bench/unified/__pycache__
+  0%|          | 0.00/21.2k [00:00<?, ?B/s]100%|██████████| 21.2k/21.2k [00:00<00:00, 2.67MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/__pycache__/datasets.cpython-313.pyc
+Downloading adapters.py to /tmp/odet/root/bench/unified
+  0%|          | 0.00/18.9k [00:00<?, ?B/s]100%|██████████| 18.9k/18.9k [00:00<00:00, 1.66MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/adapters.py
+Downloading core.py to /tmp/odet/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 54.4MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/core.py
+Downloading datasets.py to /tmp/odet/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 6.03MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/odet/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 24.3MB/s]
+
+Output file downloaded to /tmp/odet/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/odet/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 1.90MB/s]
+
+Output file downloaded to /tmp/odet/root/proto/geowarp/common.py
+Downloading train_flow.cpython-313.pyc to /tmp/odet/root/proto/r13_flow/__pycache__
+  0%|          | 0.00/118k [00:00<?, ?B/s]100%|██████████| 118k/118k [00:00<00:00, 1.29MB/s]
+
+Output file downloaded to /tmp/odet/root/proto/r13_flow/__pycache__/train_flow.cpython-313.pyc
+Downloading train_flow.py to /tmp/odet/root/proto/r13_flow
+  0%|          | 0.00/54.5k [00:00<?, ?B/s]100%|██████████| 54.5k/54.5k [00:00<00:00, 965kB/s]
+
+Output file downloaded to /tmp/odet/root/proto/r13_flow/train_flow.py
+Downloading train_resynth.cpython-313.pyc to /tmp/odet/root/proto/r14_resynth/__pycache__
+  0%|          | 0.00/143k [00:00<?, ?B/s]100%|██████████| 143k/143k [00:00<00:00, 5.11MB/s]
+
+Output file downloaded to /tmp/odet/root/proto/r14_resynth/__pycache__/train_resynth.cpython-313.pyc
+Downloading train_resynth.py to /tmp/odet/root/proto/r14_resynth
+  0%|          | 0.00/67.1k [00:00<?, ?B/s]100%|██████████| 67.1k/67.1k [00:00<00:00, 948kB/s]
+
+Output file downloaded to /tmp/odet/root/proto/r14_resynth/train_resynth.py
+Downloading export_onnx.py to /tmp/odet/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 20.5MB/s]
+
+Output file downloaded to /tmp/odet/root/train/export_onnx.py
+Kernel log downloaded to /tmp/odet/eyelock-detect.log 
