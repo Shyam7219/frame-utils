@@ -1,15 +1,14 @@
 {
  "watch": [
-  "KUSER1/eyelock-resynth-v12c",
   "KUSER2/eyelock-detect",
   "KUSER3/eyelock-resynth-v12a",
   "KUSER4/eyelock-resynth-v12b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 06:23 UTC 2/eyelock-detect: ERROR -> RUNNING; IDLE HEARTBEAT: 7/8 GPU slots free for 163 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30T06:26:06Z",
  "phase": "30 Dec 06:45 brain: detect SIGFPE fixed (numpy CPU RNG) rerun #4 job 20261230-0645-v10detect3; v11a/b scored gaze 5.9-7.0 (worse than v10 3.6) detect-in-kernel missing",
  "next_actions": [
-  "30 Dec 07:10: job 20261230-0710-v12launch pushed (v12a acc3 5h continue v10a0; v12b acc4 + v12c acc1 1h replicates seeds 31/32). On COMPLETE fetch cfg*/score.json -> logs/research_r11/v12_scored.md. Still TODO: scorer cross-check kernel (unified-eval vs in-kernel score_after on same ckpt, v10a0 vs v11b0) when a slot is free; v10 detect rerun #4 on acc2 (watch).",
+  "30 Dec 07:25: v12a (acc3 5h continue v10a0) and v12b (acc4 1h replicate seed31) launched, in watch. acc1 out of quota (skip it). On COMPLETE fetch cfg*/score.json -> logs/research_r11/v12_scored.md. TODO when a slot is free: scorer cross-check; v10 detect rerun #4 on acc2 (watch). acc2 (idle after detect) can take replicate seed 32 if quota remains.",
   "PARALLEL NOW 30 Dec 06:30 UTC (session Claude): do NOT serialise on the v10 detect result - 7/8 slots idle 163 min. Launch all three now, gate 9/9 each: (1) acc3: v10a0 recipe continued 5 h from v10a0 best (SCORE_AFTER=1) - cheap to kill if detect is bad. (2) acc1: VERIFY v10 - the 3.55 deg (unified-eval) vs v11 ~6 deg (in-kernel score_after) gap is suspicious: score v10a0 + v11b0 with BOTH scorers in one kernel and report sted, eth and l2cs judges side by side; if the scorers disagree on the same ckpt, the scorer is wrong; if v10 wins only on sted, it may be judge-hacking. (3) acc4: v10a recipe replicate, new seed, 1 h (is v10 reproducible?). Also diff v10 vs v11 env/recipe in the review.",
   "30 Dec 06:45: job 20261230-0645-v10detect3 pushed (eval-code dataset fix + detect push on acc2). On COMPLETE fetch KUSER2/eyelock-detect detect.json, v10 raw/meet AUC into v10_scored.md. If meet<=.84 launch v10a0 5h (SCORE_AFTER=1) on acc3 else research detector cue. v11 is not promising (gaze ~6 deg vs v10 3.6): v11_scored.md written; fix score_detect missing detect.json in score_after.",
   "30 Dec 06:00: v10 detect rerun #3 pushed (job 20261230-0600-v10detect2; failure was missing train_resynth module, now copied). On COMPLETE fetch KUSER2/eyelock-detect, append v10 raw/meet AUC to v10_scored.md. v11a/b still RUNNING (acc1/acc4).",
@@ -48,7 +47,8 @@
   "28 Dec v6 unified-eval fetched: no v6 ckpt beats v3 on gaze (see logs/research_r11/v6_unified_eval.md). Waiting on v6d/e/f + v7a/b/c.",
   "29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched.",
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake.",
-  "30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE."
+  "30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE.",
+  "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok)."
  ],
  "gate": {
   "mathematician": "PASS: continuation uses same loss weights as v10a0 (W_ADV .05, W_GRAIN .5, W_GAZE 5); only LR halved in cfg1 (5e-4->2.5e-4); v10a0 gap to 3.0 deg floor is 0.55 deg, replicate CIs from 2 new seeds (31,32) vs seed 9",
