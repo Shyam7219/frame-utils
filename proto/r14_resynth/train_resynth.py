@@ -61,6 +61,10 @@ def proxy_prior(tgt, cur, has, k=18.0):
     blob = sum(torch.exp(-((xx - cx) / 24) ** 2 - ((yy - EYE_CY) / 11) ** 2) for cx in EYE_CX).clamp(0, 1)
     return torch.stack([d[:, 1].view(-1, 1, 1) * blob, d[:, 0].view(-1, 1, 1) * blob], 1)
 
+def width_ch(ch, w):   # WIDTH multiplier: scale channels, round to a multiple of 4 (>= 8); w == 1 returns ch unchanged
+    return tuple(ch) if w == 1 else tuple(max(8, int(round(c * w / 4)) * 4) for c in ch)
+
+
 class FlowNet(nn.Module):
     def __init__(s, ch=(16, 24, 40, 64, 96), max_flow=8.0, max_gain=0.35, max_res=0.5, div_k=1.5, emb=64, prior_scale=8.0, warp_mode="bilinear", hp_sigma=0.0, noise=0.0, noise_edge=0.15, sharp=0.0):
         super().__init__(); c0, c1, c2, c3, c4 = ch
@@ -453,10 +457,14 @@ def main():
     WARP = os.environ.get("WARP", "bilinear"); HP_SIGMA = float(os.environ.get("HP_SIGMA", "0"))
     NOISE = float(os.environ.get("NOISE", "0")); NOISE_EDGE = float(os.environ.get("NOISE_EDGE", "0.15")); SHARP = float(os.environ.get("SHARP", "0"))   # v3 fresh matched noise (1 = skin level)
     SYN_CH = tuple(int(c) for c in os.environ.get("SYN_CH", "12,24,48").split(",")); MAX_SYN = float(os.environ.get("MAX_SYN", "1.25")); ALPHA_BIAS = float(os.environ.get("ALPHA_BIAS", "-3"))
-    net = ResynthNet(syn_ch=SYN_CH, max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS, max_flow=MAXF, warp_mode=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP).to(DEV)
+    WIDTH = float(os.environ.get("WIDTH", "1"))   # #2 capacity: channel multiplier on FlowNet + SynthHead (params ~ WIDTH^2; 2.8 ~ 1M). 1 = unchanged
+    FLOW_CH = width_ch((16, 24, 40, 64, 96), WIDTH)
+    if WIDTH != 1 and "SYN_CH" not in os.environ: SYN_CH = width_ch(SYN_CH, WIDTH)
+    net = ResynthNet(ch=FLOW_CH, syn_ch=SYN_CH, max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS, max_flow=MAXF, warp_mode=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP).to(DEV)
     print("ResynthNet params", sum(p.numel() for p in net.parameters()), "of which synth", sum(p.numel() for p in net.syn.parameters()), flush=True)
     _ic = os.environ.get("INIT_CKPT", "")
     if _ic and not LOCAL and not os.path.exists(_ic): _ic = next(iter(_g.glob(f"/kaggle/input/**/{os.path.basename(_ic)}", recursive=True)), "")
+    if _ic and WIDTH != 1: print(f"INIT_CKPT ignored: WIDTH={WIDTH} changes every layer shape -> training from scratch", flush=True); _ic = ""
     if _ic:   # start from a trained R13 mover (v3 run A / v6): only the synthesis head is new
         _sd = torch.load(_ic, map_location="cpu", weights_only=False); _sd = _sd.get("flownet", _sd)
         mi, ux = net.load_state_dict(_sd, strict=False); assert not ux and all(k.startswith("syn.") for k in mi), (mi[:5], ux[:5])
@@ -500,6 +508,25 @@ def main():
         for q in GN.parameters(): q.requires_grad = False
         _gm = torch.tensor([.485, .456, .406], device=DEV).view(1, 3, 1, 1); _gs = torch.tensor([.229, .224, .225], device=DEV).view(1, 3, 1, 1)
     gaze_of = lambda x: GN(((x.float().clamp(-1, 1) + 1) / 2 - _gm) / _gs)
+    # #3 LABEL_AGREE=deg (default 0 = off): the LOOKS_ONLY sources (sj, sx, gi, tg: geometry/screen-target labels, not measured gaze) have
+    # two independent gaze readings per frame - the stored label and our training estimator GN (gaze_best.pt; never a held-out judge).
+    # Frames where they disagree by > deg are dropped from TRAINING (val/lab/held-out people and MPII/Columbia/EOTT ground truth untouched).
+    LABEL_AGREE = float(os.environ.get("LABEL_AGREE", "0"))
+    if LABEL_AGREE > 0 and GN is None: print("LABEL_AGREE skipped: no training estimator (gaze_best.pt) loaded", flush=True)
+    elif LABEL_AGREE > 0:
+        _thr = math.radians(LABEL_AGREE); _kept = _tot = 0; _gone = []; _t0 = time.time()
+        for p in [q for q in TRAIN if q.startswith(LOOKS)]:
+            X, Y = DATA[p]; dv = []
+            with torch.no_grad():
+                for s0 in range(0, len(Y), 256):
+                    xb = torch.from_numpy(np.stack([prep(X[i]) for i in range(s0, min(len(Y), s0 + 256))])).to(DEV)
+                    dv.append(gaze_of(xb).float().cpu().numpy() - Y[s0:s0 + 256, :2])
+            keep = np.nonzero(np.linalg.norm(np.concatenate(dv), axis=1) <= _thr)[0]; _tot += len(Y); _kept += len(keep)
+            if len(keep) < 2: _gone.append(p); continue
+            DATA[p] = (Jpg([X.b[i] for i in keep]) if isinstance(X, Jpg) else X[keep], Y[keep])
+        for p in _gone: del DATA[p]
+        TRAIN, SJ, OTH, NSJ = ([q for q in L_ if q in DATA] for L_ in (TRAIN, SJ, OTH, NSJ))
+        print(f"LABEL_AGREE {LABEL_AGREE} deg on {LOOKS}: kept {_kept}/{_tot} frames, dropped {len(_gone)} people, {time.time() - _t0:.0f}s", flush=True)
     yy, xx = torch.meshgrid(torch.arange(64.), torch.arange(256.), indexing="ij")
     EYE = sum(torch.exp(-((xx - cx) / 30) ** 2 - ((yy - 32) / 15) ** 2) for cx in EYE_CX).clamp(0, 1).view(1, 1, 64, 256).to(DEV)
     EWM = 0.15 + EYE   # loss weight: around the eyes (rest of the face cannot be predicted from another frame)
@@ -694,7 +721,7 @@ def main():
         if ADV and st.get("D") is not None: Dn.load_state_dict(st["D"]); optD.load_state_dict(st["optD"])
         it, best, log, done_h = st["it"], st["best"], st["log"], st["done_h"]; print(f"resumed at it {it}, {done_h:.2f} h done", flush=True)
     t0 = time.time() - done_h * 3600; chunk_start = time.time()
-    CFG = dict(max_flow=MAXF, prior_k=PRIOR_K, warp=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP, arch="resynth", syn_ch=list(SYN_CH), max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS)
+    CFG = dict(max_flow=MAXF, prior_k=PRIOR_K, warp=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP, arch="resynth", syn_ch=list(SYN_CH), max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS, ch=list(FLOW_CH), width=WIDTH)
     def save_state():
         torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), scaler=scaler.state_dict(), it=it, best=best, log=log, done_h=(time.time() - t0) / 3600, D=Dn.state_dict() if ADV else None, optD=optD.state_dict() if ADV else None), STATE + ".tmp"); os.replace(STATE + ".tmp", STATE)
     def save(tag): torch.save({"flownet": net.state_dict(), "cfg": CFG, "it": it, "seed": SEED}, f"{W}/{RUN}_{tag}.pt")

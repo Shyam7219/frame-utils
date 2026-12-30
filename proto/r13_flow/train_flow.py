@@ -45,6 +45,10 @@ def proxy_prior(tgt, cur, has, k=18.0):
     blob = sum(torch.exp(-((xx - cx) / 24) ** 2 - ((yy - EYE_CY) / 11) ** 2) for cx in EYE_CX).clamp(0, 1)
     return torch.stack([d[:, 1].view(-1, 1, 1) * blob, d[:, 0].view(-1, 1, 1) * blob], 1)
 
+def width_ch(ch, w):   # WIDTH multiplier: scale channels, round to a multiple of 4 (>= 8); w == 1 returns ch unchanged
+    return tuple(ch) if w == 1 else tuple(max(8, int(round(c * w / 4)) * 4) for c in ch)
+
+
 class FlowNet(nn.Module):
     def __init__(s, ch=(16, 24, 40, 64, 96), max_flow=8.0, max_gain=0.35, max_res=0.5, div_k=1.5, emb=64, prior_scale=8.0, warp_mode="bilinear", hp_sigma=0.0, noise=0.0, noise_edge=0.15, sharp=0.0):
         super().__init__(); c0, c1, c2, c3, c4 = ch
@@ -339,7 +343,8 @@ def main():
     NONE_P = float(os.environ.get("NONE_P", "0.3"))   # share of samples trained WITHOUT a current-gaze estimate (has = 0)
     WARP = os.environ.get("WARP", "bilinear"); HP_SIGMA = float(os.environ.get("HP_SIGMA", "0"))
     NOISE = float(os.environ.get("NOISE", "0")); NOISE_EDGE = float(os.environ.get("NOISE_EDGE", "0.15")); SHARP = float(os.environ.get("SHARP", "0"))   # v3 fresh matched noise (1 = skin level)
-    net = FlowNet(max_flow=MAXF, warp_mode=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP).to(DEV)
+    WIDTH = float(os.environ.get("WIDTH", "1")); FLOW_CH = width_ch((16, 24, 40, 64, 96), WIDTH)   # #2 capacity multiplier (1 = unchanged)
+    net = FlowNet(ch=FLOW_CH, max_flow=MAXF, warp_mode=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP).to(DEV)
     print("FlowNet params", sum(p.numel() for p in net.parameters()), flush=True)
     if os.environ.get("SELFTEST", "0") == "1":   # v3 unit checks (run on Kaggle; the Mac does no compute)
         with torch.no_grad():
@@ -548,7 +553,7 @@ def main():
         if ADV and st.get("D") is not None: Dn.load_state_dict(st["D"]); optD.load_state_dict(st["optD"])
         it, best, log, done_h = st["it"], st["best"], st["log"], st["done_h"]; print(f"resumed at it {it}, {done_h:.2f} h done", flush=True)
     t0 = time.time() - done_h * 3600; chunk_start = time.time()
-    CFG = dict(max_flow=MAXF, prior_k=PRIOR_K, warp=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP)
+    CFG = dict(max_flow=MAXF, prior_k=PRIOR_K, warp=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP, ch=list(FLOW_CH), width=WIDTH)
     def save_state():
         torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), scaler=scaler.state_dict(), it=it, best=best, log=log, done_h=(time.time() - t0) / 3600, D=Dn.state_dict() if ADV else None, optD=optD.state_dict() if ADV else None), STATE + ".tmp"); os.replace(STATE + ".tmp", STATE)
     def save(tag): torch.save({"flownet": net.state_dict(), "cfg": CFG, "it": it, "seed": SEED}, f"{W}/{RUN}_{tag}.pt")
