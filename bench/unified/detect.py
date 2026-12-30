@@ -33,7 +33,10 @@ if KAG:
             (shutil.copytree if top in ("bench", "proto", "train") else os.symlink)(f"{IN}/{top}", f"{ROOT}/{top}")
     _code = lambda f: (_g("eyelock-eval-code/" + f) or _g(f))[0]
     shutil.copy(_code("adapters.py"), f"{ROOT}/bench/unified/adapters.py")
-    os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); shutil.copy(_code("train_flow.py"), f"{ROOT}/proto/r13_flow/train_flow.py")
+    os.makedirs(f"{ROOT}/proto/r13_flow", exist_ok=True); os.makedirs(f"{ROOT}/proto/r14_resynth", exist_ok=True)
+    for _f, _d in (("train_flow.py", "r13_flow"), ("train_resynth.py", "r14_resynth")):
+        try: shutil.copy(_code(_f), f"{ROOT}/proto/{_d}/{_f}")
+        except IndexError: print("detect: no", _f, "in inputs (ok if repo copy exists)", flush=True)
     XD = _g("flow_seed1_best.pt")[0].rsplit("/", 1)[0]
     if _g("gaze_best.pt"): os.environ["UNI_FLOW_GN"] = _g("gaze_best.pt")[0]
     COLD, EOTTD = _g("columbia_0001.npz")[0].rsplit("/", 1)[0], _g("eott_P_01.npz")[0].rsplit("/", 1)[0]
