@@ -1,0 +1,30 @@
+Output file downloaded to /tmp/s3/unified/v9c0gn__stress.json
+Downloading v9c0gn__video.json to /tmp/s3/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 4.76MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c0gn__video.json
+Downloading v9c1gn.card.json to /tmp/s3/unified
+  0%|          | 0.00/17.2k [00:00<?, ?B/s]100%|██████████| 17.2k/17.2k [00:00<00:00, 4.44MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c1gn.card.json
+Downloading v9c1gn__mpii.json to /tmp/s3/unified
+  0%|          | 0.00/250k [00:00<?, ?B/s]100%|██████████| 250k/250k [00:00<00:00, 10.4MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c1gn__mpii.json
+Downloading v9c1gn__shyam.json to /tmp/s3/unified
+  0%|          | 0.00/19.5k [00:00<?, ?B/s]100%|██████████| 19.5k/19.5k [00:00<00:00, 5.17MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c1gn__shyam.json
+Downloading v9c1gn__sj40.json to /tmp/s3/unified
+  0%|          | 0.00/91.0k [00:00<?, ?B/s]100%|██████████| 91.0k/91.0k [00:00<00:00, 7.63MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c1gn__sj40.json
+Downloading v9c1gn__stress.json to /tmp/s3/unified
+  0%|          | 0.00/101k [00:00<?, ?B/s]100%|██████████| 101k/101k [00:00<00:00, 7.51MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c1gn__stress.json
+Downloading v9c1gn__video.json to /tmp/s3/unified
+  0%|          | 0.00/33.2k [00:00<?, ?B/s]100%|██████████| 33.2k/33.2k [00:00<00:00, 5.29MB/s]
+
+Output file downloaded to /tmp/s3/unified/v9c1gn__video.json
+Kernel log downloaded to /tmp/s3/eyelock-unified-eval3.log 
