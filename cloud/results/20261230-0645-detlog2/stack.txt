@@ -1,0 +1,2 @@
+Fatal Python error
+Current thread 0x00007ce184582300 (most recent call first):\n

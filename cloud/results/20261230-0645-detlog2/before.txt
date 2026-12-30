@@ -1,0 +1,25 @@
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"\n
+"data":"Thread 0x00007ce0bd5d16c0 (most recent call first):\n
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"\n
+"data":"Current thread 0x00007ce184582300 (most recent call first):\n
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"  File \
+"data":"\n
+"data":"Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h
+"data":"Floating point exception (core dumped)\n
+"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n
+"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n
+"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n
+"data":"[NbConvertApp] Writing 497707 bytes to __results__.html\n
