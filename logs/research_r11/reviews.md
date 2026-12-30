@@ -130,3 +130,14 @@
 - ML engineer: smoke the adapter on a random-init ckpt before a push (no torch on runner/brain; add CPU torch).
 - researcher: C0 control .594 shows meet AUC floor of this detector at small n is ~0.6.
 - scientist: claim only: identity pipeline indistinguishable from control at n=122.
+
+## 30 Dec 05:00 launch v11a/v11b (1h ablations, SCORE_AFTER=1, acc1/acc4)
+- mathematician: 4 cfgs only differ in W_ADV/W_GRAIN; person-level CIs on mpii p11-p14 are wide (4 people). Improve: SCORE_PER 60->100.
+- architect: no live-path change; ok.
+- AI trainer: 1h ~2k steps barely past ADV_START 500; improve: judge trend not endpoint.
+- AI scientist: identity trace meet .574 vs real .594 says paste is not the main cue; adv/grain is the remaining lever.
+- data scientist: eval people few; add Columbia id%5==0 held-out (already in detect_heldout).
+- AI engineer: score_after untested on Kaggle; this run is its smoke. Improve: check score.json exists for both cfgs.
+- ML engineer: acc3 idle; improve: fill it with n>=600 trace.
+- researcher: compare to v10c cx_gaze 1.51, meet .78-.96; no identity control run.
+- scientist: nothing claimed yet.
