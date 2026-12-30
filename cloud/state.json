@@ -1,9 +1,10 @@
 {
  "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-29 22:03 UTC 4/eyelock-resynth-v10b: RUNNING -> COMPLETE; 1/eyelock-resynth-v10c: RUNNING -> COMPLETE",
- "phase": "v10 a/b/c trained (1h); training logs fetched, NO in-kernel AUC/score.json exists; scoring pending",
+ "handled_wake": "2026-12-30T03:36:59Z",
+ "phase": "v9 scored (logs/research_r11/v9_scored.md); v10 a/b/c trained, NOT yet scored",
  "next_actions": [
+  "30 Dec 04:10 brain: v9 scored: gaze mpii 4.9-5.4 / sj40 5.0-5.5, meet AUC .84-.96 (worse than flowcx3gn .78). TOP: score v10 a/b/c ckpts (copy ckpts from kernel outputs into eval dataset on acc3 inside one job, then unified-eval3 + detect). Needs gate 9/9 + job gate_job. Slots all idle.",
   "NOW 30 Dec 03:45 UTC (session Claude): all 8 slots idle ~5 h. On this wake, in ONE job: (1) fetch outputs of KUSER3/eyelock-unified-eval3 and KUSER2/eyelock-detect (v9 scores, COMPLETE since ~22:00) and write logs/research_r11/v9_scored.md (mpii/sj40/sj89 + meet AUC); (2) put v10a/b/c best ckpts into an eval dataset and launch detect (acc2) + unified-eval (acc3) on them. In-kernel scoring + PIPELINE TRACE code is being written now by a session agent on main; don't wait for it.",
   "30 Dec 03:40 brain: v10a/b/c all COMPLETE, logs in cloud/results/20261230-0333-v10out (only flow_seed*_log.json, no score.json: in-kernel scoring (SPEED rule 1) NOT implemented in r14 driver). Val gaze_deg ~1.5-2.3 (v10c cfg1 best cx_gaze 1.51, cam_deg_meet 3.3 on c0). ALL 4 ACC GPU slots idle. Next: (1) fetch ckpts of v10a/b/c cfgs into a dataset on acc3 and run unified-eval + detect kernels (acc3 eval kernel exists); (2) add in-kernel scoring to r14 driver; (3) implement PASTE_FEATHER env. Gate each.",
   "29 Dec 23:30 brain: v10b (acc4) + v10c (acc1) launching via job 20261229-2330-v10bc (in watch). STILL TODO: PIPELINE TRACE diag code (per-substep identity AUC) not written; feathered paste-back is NOT implemented in train code (needs code change). On v10b/c COMPLETE fetch to $OUT/<slug>/cfg$k and compare cue_sharp/meet AUC vs v10a.",

@@ -86,3 +86,14 @@
 - ML engineer: all 4 GPUs idle after finish; improve: queue scoring kernel in same launch job.
 - researcher: compare vs v10a cue_sharp/meet AUC once scored.
 - scientist: nothing proven about undetectability; gaze val only.
+
+## 30 Dec 04:10 v9 scoring
+- mathematician: gaze CIs ±0.3 frames; ranking among v9 cfgs within noise; need people-level CI.
+- architect: unchanged, within 33 ms.
+- AI trainer: gaze gains cost meet AUC (.78→.84-.96); add detector-aware loss weight.
+- AI scientist: raw AUC .99 untouched; target the measured cue, not gaze only.
+- data scientist: sj89 missing from eval output; fix to get held-out stranger set.
+- AI engineer: v10 drivers lack in-kernel scoring; implement before next train (saves ~1 round).
+- ML engineer: do 15-min smoke on any new driver.
+- researcher: compare v10 vs flowcx3gn (.78 meet) and identity (.72) floors.
+- scientist: no claim of undetectability; best-ckpt optimistic.
