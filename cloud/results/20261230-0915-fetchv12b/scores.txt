@@ -1,0 +1,53 @@
+== cloud/results/20261230-0915-fetchv12b/v12b/cfg0/score.json
+{
+ "ckpt": "flow_seed31_best.pt",
+ "gpu": "0",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 5.79,
+   "ci": [
+    4.88,
+    6.56
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.88,
+   "ci": [
+    5.09,
+    6.66
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 220,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg0/score_detect/detect.json'",
+ "sec": 236
+}== cloud/results/20261230-0915-fetchv12b/v12b/cfg1/score.json
+{
+ "ckpt": "flow_seed31_best.pt",
+ "gpu": "1",
+ "heldout_def": "mpii p11-p14 + columbia id%5==0",
+ "gaze": {
+  "mpii": {
+   "mean": 5.93,
+   "ci": [
+    5.03,
+    6.71
+   ],
+   "before": 12.12
+  },
+  "sj40": {
+   "mean": 5.87,
+   "ci": [
+    5.09,
+    6.63
+   ],
+   "before": 12.46
+  }
+ },
+ "gaze_sec": 220,
+ "error_detect": "[Errno 2] No such file or directory: '/kaggle/working/cfg1/score_detect/detect.json'",
+ "sec": 236
+}
