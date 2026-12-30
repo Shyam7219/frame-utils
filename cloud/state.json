@@ -3,9 +3,10 @@
   "KUSER2/eyelock-unified-eval"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 13:13 UTC IDLE HEARTBEAT: 6/8 GPU slots free for 573 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30 13:34 UTC 2/eyelock-unified-eval: None -> QUEUED",
  "phase": "30 Dec 12:35: P0b DONE (detector valid; all edits AUC~0.98). P0a scorer cross-check next, then P1 detector-in-loop",
  "next_actions": [
+  "30 Dec 13:40 brain: P0a QUEUED on acc2 (in watch). Free slots acc3/acc4 blocked: P1 (W_ADV with detect-matched discriminator, codec-sim patch input) is NOT implemented in proto/r14_resynth train code and score_detect path bug unfixed; needs an interactive code session + smoke. cloud/queue still only gaze-only q13b/c (deprioritised).",
   "30 Dec 13:30 brain: P0a launched (job 20261230-1330-p0a, unified-eval v10a+v12b on acc2, in watch). On COMPLETE fetch cards -> logs/research_r11/scorer_check.md: if v12b ~5.9 under unified-eval = scorers agree, v10 3.55 does not replicate (seed luck/best-ckpt optimism); if ~3.6 = score_after wrong. Then P1 W_ADV ablations on acc3/acc4 (free slots). Queue (cloud/queue) still has only gaze-only q13 jobs; replace with P1 jobs.",
   "30 Dec 12:35 brain: P0b done (logs/research_r11/detect_fixed.md): edits AUC ~0.98 raw. TOP: P0a scorer cross-check on one free slot (acc2/3/4; acc1 quota out), then P1 detector-in-loop W_ADV ablations init v9b0. Fix score_detect path bug in driver first. No more gaze-only runs.",
   "PLAN 30 Dec (Shyam approved 'do whatever best'): STOP new gaze-only/realism ablations (v1x/q1x style). Let running kernels finish; do not queue more of them. Work in 3 phases, each gated 9/9:",
