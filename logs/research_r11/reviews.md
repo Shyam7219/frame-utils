@@ -273,3 +273,14 @@
 - ML engineer: training code unchanged vs smoke; only eval path broken, rerun detect CPU/GPU-light on saved ckpt.
 - researcher: compare to v9 meet .84 impossible until detect runs; ident floor .67.
 - scientist: claim only gaze 5.5-6.0 deg best-ckpt optimistic; no AUC claim.
+
+## 31 Dec 22:10 UTC p1 detect rerun launched (acc2, eyelock-detect v25)
+- mathematician: only 2 ckpts x 1 seed; need >=3 seeds for CI on AUC (+2 cfgs).
+- architect: unchanged; keep resynth head <=33 ms check when a candidate wins.
+- trainer: gaze 5.5-6.0 deg vs 3 floor; continue best ckpt 3 h.
+- AI scientist: no meet AUC for P1 yet; this run decides whether D_MATCH helps.
+- data scientist: same eval splits; add shyam personal split once uploaded.
+- AI engineer: detect IndexError cost ~1.5 h; add eval-code smoke check to drivers.
+- ML engineer: acc1/3/4 quota out; only acc2 usable until weekly reset.
+- researcher: compare to v9 0.84 meet and identity ~0.5.
+- scientist: no promotion claim; live test by Shyam required.
