@@ -230,3 +230,13 @@
 - ML engineer: no smoke needed (code identical, glob+dataset only).
 - researcher: v12b unified-eval refutes/confirms scorer bug; refute rule written in state.
 - scientist: nothing about AUC proven by this step.
+## 30 Dec P0a result review
+- mathematician: CIs over 4 mpii people overlap for all 6 ckpts; need >=10 people to resolve 0.3 deg.
+- architect: no change; live path untouched.
+- AI trainer/tuner: 3.55 was best-ckpt optimism; select on held-out people only.
+- AI scientist: gaze-only tweaks plateau ~5.7; target must be detector cue (P1).
+- data scientist: add stranger people to mpii eval (4 -> 10+).
+- AI engineer: score_detect path bug still open; fix before P1 launch.
+- ML engineer: P1 needs a 15-min smoke on W_ADV code.
+- researcher: hypothesis "scorers disagree" refuted; "v10 gain is real" refuted.
+- scientist: nothing about AUC proven.
