@@ -3,9 +3,10 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30 22:03 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1102 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-30 22:23 UTC 2/eyelock-detect: None -> ERROR",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
+  "31 Dec 22:50 brain: v25 detect CRASHED (SIGFPE torch.randn CPU in fresh_noise) after controls; fixed w/ numpy noise; relaunched job 20261230-2245-p1detect2 on acc2 (eyelock-detect). On COMPLETE fetch detect.json -> logs/research_r11/p1_detect.md, compare meet AUC vs .84.",
   "31 Dec 22:10 brain: eyelock-detect v25 (acc2) scoring p1abl1h ckpts p1a0/p1a1. On COMPLETE fetch detect output into logs/research_r11/p1_detect.md, compare meet AUC vs .84; if lower, relaunch acc3/4 ablations when weekly quota resets. Queue refill still TODO (cloud/queue empty).",
   "30 Dec 20:10 brain: p1abl1h scored (logs/research_r11/p1_scored.md): gaze 5.5-6.0 deg, DETECT BROKEN (eval-code lacks train_flow.py for r14). FIX FIRST: make bench/unified/detect.py fall back to train_resynth.py, update eval-code dataset, rerun detect on p1abl1h ckpts (acc2 kernel output). Then acc3/4 ablations when weekly quota resets. Queue refill still TODO.",
   "30 Dec 19:00 brain: acc3+acc4 weekly GPU quota (30h) REACHED (push refused); datasets cx9/bundle/columbia/eott now ready on acc3/4. Only acc2 (p1abl1h running) usable. Wake on p1abl1h COMPLETE: fetch score.json, write p1_scored.md; relaunch acc3/4 ablations (job 20261230-1850 gen script) when quota resets.",
@@ -70,13 +71,13 @@
   "trainer": "PASS: no training in this job; reuses flow_seed61_best.pt (val-selected after it1000) from p1abl1h cfg0/cfg1, no ckpt picked on test",
   "ai scientist": "PASS: tests hypothesis D_MATCH (W_ADV .02/.05) lowers meet-codec AUC below v9 0.84; refuted if p1a0/p1a1 meet AUC >=0.84 or raw AUC >0.9",
   "data scientist": "PASS: detect.py uses person-disjoint eval splits (md5(pid)%5==0 eval-only) and matched real/edited from columbia+eott datasets, unchanged code",
-  "ai engineer": "PASS: log of p1abl1h showed IndexError line 36 (train_flow.py missing); job adds both train_flow.py+train_resynth.py to eval-code; p1abl1h attached via kernel_sources",
-  "ml engineer": "PASS: smoke skipped: detect pipeline byte-identical except 2 appended candidate lines; same pipeline ran v9 detect 28 Dec; failed p1abl1h run proved start-up reached line 36",
-  "researcher": "PASS: controls inside detect run = ident (real-vs-real ~0.5) and geowarp; compares against v9 0.84 meet, flow4gn; ckpt is best-ckpt on val, optimistic",
-  "scientist": "PASS: claim limited to 2 ckpts x 1 seed 1h ablation; gaze 5.5-6.0 deg already known above 3 deg floor; no promotion claim without live test"
+  "ai engineer": "PASS: v25 log read: SIGFPE in train_flow.fresh_noise line 105 (CPU torch.randn) after controls C0/C1/ident finished (~976 s); fix = numpy noise on CPU, py_compile OK; proof it ran = detect.json gains p1a entries",
+  "ml engineer": "PASS: only RNG source changed on CPU path (5 lines), eval kernel, controls already ran 16 min in v25; smoke skipped since no training code path touched",
+  "researcher": "PASS: tests hypothesis 'p1 D_MATCH ablations lower meet AUC vs .84 v9'; refuted if p1a meet AUC >= .84; controls this run: C0 meet .506, C1 meet .496, ident meet .717 (v25 log)",
+  "scientist": "PASS: claims limited: p1abl1h gaze 5.5-6.0 deg known; detect AUC for p1a NOT yet measured; v25 controls C0 .487 [.467,.507] n=1218 ok"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261231-2210-p1detect",
+ "gate_job": "20261230-2245-p1detect2",
  "quota_out": [
   1,
   3,

@@ -284,3 +284,14 @@
 - ML engineer: acc1/3/4 quota out; only acc2 usable until weekly reset.
 - researcher: compare to v9 0.84 meet and identity ~0.5.
 - scientist: no promotion claim; live test by Shyam required.
+
+## 30 Dec 22:50 detect v25 crash (9-role)
+- mathematician: controls fine (C0 .487, C1 .502, ident .81 raw/.717 meet); no p1a numbers yet.
+- architect: CPU randn SIGFPE blocks eval; use numpy noise on CPU path (0 live impact).
+- trainer: p1abl1h gaze 5.5-6.0 deg still above 3 deg; need score on ckpt.
+- AI scientist: detect p1a meet AUC vs .84 decides D_MATCH.
+- data scientist: pools 1281 real / 80 people; mpii only 4 people (CI wide, .57-.74).
+- AI engineer: stack shows fresh_noise line 105; the earlier 'fresh tensor' fix did not help; numpy fix applied.
+- ML engineer: add try/except around gen per ckpt so one crash doesn't lose controls (TODO).
+- researcher: ident floor .81 raw is high; compare p1a vs ident not only vs .5.
+- scientist: nothing about p1a detect proven yet.
