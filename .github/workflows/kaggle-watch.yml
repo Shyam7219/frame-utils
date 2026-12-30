@@ -26,11 +26,21 @@ jobs:
           KAGGLE_4_KEY: ${{ secrets.KAGGLE_4_KEY }}
           KAGGLE_4_USER: ${{ secrets.KAGGLE_4_USER }}
         run: python cloud/watch.py
+      - name: autopilot (no Claude) - launch a brain-queued job if slots idle >= 60 min
+        id: ap
+        run: |
+          [ -f cloud/autopilot.py ] || exit 0
+          python cloud/autopilot.py | tee /tmp/ap.txt
+          grep -q '^LAUNCHED' /tmp/ap.txt && echo "launched=1" >> "$GITHUB_OUTPUT" || true
       - name: commit if changed
         run: |
           git config user.name kaggle-watch; git config user.email actions@users.noreply.github.com
-          git add cloud/last_status.json cloud/WAKE 2>/dev/null || true
+          git add -A cloud/last_status.json cloud/WAKE cloud/state.json cloud/jobs cloud/queue 2>/dev/null || true
           git diff --cached --quiet || (git commit -qm "watch: kaggle status change" && (git push -q origin HEAD:brain-state || (git pull -q --rebase origin brain-state && git push -q origin HEAD:brain-state)))
+      - name: dispatch kaggle-run for autopilot launch (GITHUB_TOKEN pushes do not trigger on:push)
+        if: steps.ap.outputs.launched == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run kaggle-run.yml -R "$GITHUB_REPOSITORY" --ref brain-state
       - name: always chain every ~20 min (GitHub cron is delayed 3-5 h; idle slots must still wake the brain)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: sleep 1200; gh workflow run kaggle-watch.yml -R "$GITHUB_REPOSITORY" --ref main
