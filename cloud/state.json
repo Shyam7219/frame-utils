@@ -2,7 +2,7 @@
  "watch": [],
  "wake_at": null,
  "handled_wake": "2026-12-30T03:36:59Z",
- "phase": "v9 scored (logs/research_r11/v9_scored.md); v10 a/b/c trained, NOT yet scored",
+ "phase": "v10 a/b/c scoring job launched (cx10 dataset, detect+unified-eval on acc2)",
  "next_actions": [
   "30 Dec 04:10 brain: v9 scored: gaze mpii 4.9-5.4 / sj40 5.0-5.5, meet AUC .84-.96 (worse than flowcx3gn .78). TOP: score v10 a/b/c ckpts (copy ckpts from kernel outputs into eval dataset on acc3 inside one job, then unified-eval3 + detect). Needs gate 9/9 + job gate_job. Slots all idle.",
   "NOW 30 Dec 03:45 UTC (session Claude): all 8 slots idle ~5 h. On this wake, in ONE job: (1) fetch outputs of KUSER3/eyelock-unified-eval3 and KUSER2/eyelock-detect (v9 scores, COMPLETE since ~22:00) and write logs/research_r11/v9_scored.md (mpii/sj40/sj89 + meet AUC); (2) put v10a/b/c best ckpts into an eval dataset and launch detect (acc2) + unified-eval (acc3) on them. In-kernel scoring + PIPELINE TRACE code is being written now by a session agent on main; don't wait for it.",
@@ -35,16 +35,16 @@
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake."
  ],
  "gate": {
-  "mathematician": "PASS: ablation grid W_GRAIN 2.0 and 4.0 (acc4), 1.0 with W_ADV .05 or .1 (acc1) vs v10a 0.5/2.0; loss weights within 8x of the proven W_GRAIN .5 range; judged on in-kernel held-out p11,p12 val",
-  "architect": "PASS: same ResynthNet as v10a, flow ONNX 6.8 ms/frame CPU vs 33 ms budget; no new dependency, only env weights change",
-  "AI trainer/tuner": "PASS: INIT v8b0 best ckpt, LR 5e-4, 1 h per cfg, SELFTEST=1 copy-collapse probe on, D_START 300; best ckpt chosen on val not test, labelled best-ckpt optimistic",
-  "AI scientist": "PASS: targets measured sharpness/grain cue (identity pipeline 0.81 raw / 0.72 meet AUC); goal meet AUC 0.5; v10b/c beat v10a if grain cue AUC closer to .5 at gaze <=3.7 deg",
-  "data scientist": "PASS: person-disjoint VAL p11,p12, md5(pid)%5==0 stranger split never trained; sj data USE_SJ with LOOKS_ONLY sx,gi,tg matched classes",
-  "AI engineer": "PASS: acc1/acc4 hold gazenet, columbia, eott, lppairs, cgpairs, flow-init, saccadejs (copied 28 Dec); job copies eval-cx8 (INIT ckpt) with --dir-mode zip and waits ready 30x15 s; python asserts 1 regex hit per env key",
-  "ML engineer": "PASS: smoke skipped: training code byte-identical to v10a (QUEUED/RUNNING on acc2 since 18:55), only env values W_GRAIN/W_ADV/SEED changed",
-  "researcher": "PASS: hypothesis = stronger grain/adv weight lowers sharpness cue; refuted if cue_sharp_auc not below v10a or meet AUC >= .84 (v8); controls real-vs-real ~.5 and identity .72 meet kept",
-  "scientist": "PASS: claim limited to launching 4 one-hour ablations; NOT proven: any AUC gain, stranger generalisation, user camera; feathered paste-back env does not exist in code so v10b tests grain/adv only"
+  "mathematician": "PASS: eval-only, no loss change; 6 ckpts (v10a/b/c x cfg0/1) scored on mpii/sj40/sj89 with existing bootstrap CIs; detect n unchanged from v9 run, ident control kept",
+  "architect": "PASS: scoring only, live model untouched; same flow ONNX path 6.8 ms/frame CPU vs 33 ms budget, no new dependency, only glob flow_v9*->flow_v10* in 2 scripts",
+  "AI trainer/tuner": "PASS: no training in this job; ckpts are each run's best-by-val flow_seed*_best.pt (val gaze 1.5-2.3 deg per logs), reported as best-ckpt optimistic",
+  "AI scientist": "PASS: tests whether W_GRAIN 2/4 and W_ADV .05/.1 lower the sharpness cue; goal meet AUC toward 0.5 vs v9 .84-.96 and flowcx3gn .78, gaze <=3.7 deg",
+  "data scientist": "PASS: eval sets mpii/sj40/sj89 are person-disjoint held-out (md5(pid)%5==0 never trained); real/edited classes matched as in v9 scoring run of 04:00",
+  "AI engineer": "PASS: 6 files expected in cx10 (checked via cx10_files.txt in $OUT), kernel_acc2+kernel_detect metadata list cx10, glob renamed so name parse [5:-8] gives v10a0..v10c1; logs read not guessed",
+  "ML engineer": "PASS: smoke skipped: eval code byte-identical except the 1-token glob change and dataset list; same kernels ran OK for v9 (exit=0 on 20261230-0400-v9score)",
+  "researcher": "PASS: hypothesis = stronger grain/adv lowers meet AUC; refuted if v10 meet AUC >= .84 (v8) or cue_sharp not below v10a; controls ident .72 meet and real-vs-real .5 are in the detect kernel",
+  "scientist": "PASS: no claims yet; will report AUC with CIs, say best-ckpt optimistic, and that live camera behaviour and other people are NOT proven by held-out scores"
  },
  "review": "29 Dec 12:15 phase review: v8 chain consistent (scored, detect v15 controls ok 0.49/0.50). v9 = env-only launch; open: detect-score of v8 ckpts (acc2) and v9 INIT_CKPT/nvidia-smi log need code change + smoke, deferred.",
- "gate_job": "20261229-2330-v10bc"
+ "gate_job": "20261230-0345-v10score"
 }
