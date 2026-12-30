@@ -1,0 +1,81 @@
+Downloading flow_seed9_best.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 7.97MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_best.pt
+Downloading flow_seed9_it1000.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.92MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.91MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_it1000.pt
+Downloading flow_seed9_it1500.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.21MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.20MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_it1500.pt
+Downloading flow_seed9_it2000.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.48MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.47MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_it2000.pt
+Downloading flow_seed9_it2500.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.26MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.25MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_it2500.pt
+Downloading flow_seed9_it3000.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 9.04MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_it3000.pt
+Downloading flow_seed9_it500.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.32MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.31MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_it500.pt
+Downloading flow_seed9_last.pt to /tmp/o2v10a/cfg0
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 5.50MB/s]100%|██████████| 730k/730k [00:00<00:00, 5.50MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_last.pt
+Downloading flow_seed9_log.json to /tmp/o2v10a/cfg0
+  0%|          | 0.00/21.9k [00:00<?, ?B/s]100%|██████████| 21.9k/21.9k [00:00<00:00, 856kB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg0/flow_seed9_log.json
+Downloading flow_seed9_best.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 4.40MB/s]100%|██████████| 730k/730k [00:00<00:00, 4.40MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_best.pt
+Downloading flow_seed9_it1000.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 1.63MB/s]100%|██████████| 731k/731k [00:00<00:00, 1.63MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it1000.pt
+Downloading flow_seed9_it1500.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.13MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.13MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it1500.pt
+Downloading flow_seed9_it2000.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.26MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.26MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it2000.pt
+Downloading flow_seed9_it2500.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.45MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it2500.pt
+Downloading flow_seed9_it3000.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.54MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.53MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it3000.pt
+Downloading flow_seed9_it3500.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 7.76MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it3500.pt
+Downloading flow_seed9_it4000.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.43MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it4000.pt
+Downloading flow_seed9_it500.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 5.27MB/s]100%|██████████| 731k/731k [00:00<00:00, 5.27MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_it500.pt
+Downloading flow_seed9_last.pt to /tmp/o2v10a/cfg1
+  0%|          | 0.00/730k [00:00<?, ?B/s]100%|██████████| 730k/730k [00:00<00:00, 9.10MB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_last.pt
+Downloading flow_seed9_log.json to /tmp/o2v10a/cfg1
+  0%|          | 0.00/23.3k [00:00<?, ?B/s]100%|██████████| 23.3k/23.3k [00:00<00:00, 849kB/s]
+
+Output file downloaded to /tmp/o2v10a/cfg1/flow_seed9_log.json
+Kernel log downloaded to /tmp/o2v10a/eyelock-resynth-v10a.log 
