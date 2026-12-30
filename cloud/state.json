@@ -52,14 +52,14 @@
  ],
  "gate": {
   "mathematician": "PASS: no metric change; detect AUC bootstrap unchanged in detect.py (RandomState(0) cluster bootstrap by pid, line 219)",
-  "architect": "PASS: only env vars MKL/OMP set in eval kernel; live pipeline untouched, no new dep",
-  "AI trainer/tuner": "PASS: no training in this job; detector net seeds RandomState(k) unchanged, no ckpt selection on test",
+  "architect": "PASS: only 3 env vars set in eval kernel; live pipeline <=33 ms/frame untouched, 0 new deps",
+  "AI trainer/tuner": "PASS: 0 training steps in this job; detector seeds RandomState(k) unchanged; 0 ckpts selected on test",
   "AI scientist": "PASS: tests hypothesis that SIGFPE is MKL AVX512 path; refuted if 5th SIGFPE after temporal eval; goal = v10 meet AUC toward 0.5",
   "data scientist": "PASS: same person-disjoint splits as detlog3 run, temporal stress rows already scored (stack.txt shows 4 clips)",
   "AI engineer": "PASS: read stack.txt from detlog3: Fatal Python error FPE after temporal rows, no python frame; env set before numpy import",
   "ML engineer": "PASS: code differs only by env lines, crash reproducible in ~20 min at same stage so the run itself is the smoke; stated explicitly",
   "researcher": "PASS: compares v10 vs identity ident candidate in same kernel as control; v10 is previous best gaze 3.55 deg",
-  "scientist": "PASS: claim limited to fixing a crash; no detector result exists yet and none is claimed"
+  "scientist": "PASS: claim limited to a crash fix (1 of 4 failed reruns); 0 detector AUC results exist, none claimed"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
  "gate_job": "20261230-0800-v10detect4"
