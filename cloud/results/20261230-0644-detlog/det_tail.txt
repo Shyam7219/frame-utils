@@ -1,0 +1,157 @@
+== /tmp/odet/detect/detect.log
+: 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 15.3}
+    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+  [flowcx3gn] AUC {'auc': 0.989, 'lo': 0.981, 'hi': 0.997, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.966, mpii: 0.9, shyam: 0.993  (161s)
+  [flowcx3gn_meet] AUC {'auc': 0.788, 'lo': 0.754, 'hi': 0.823, 'n': 2562, 'people': 81}  per_src col: 0.821, eott: 0.79, mpii: 0.664, shyam: 0.841  (83s)
+  [flowcx3gn_native] AUC {'auc': 0.808, 'lo': 0.771, 'hi': 0.919, 'n': 246, 'people': 5}  per_src mpii: 0.817, shyam: 0.928  (12s)
+  [flowcx3gn_native_meet] AUC {'auc': 0.55, 'lo': 0.5, 'hi': 0.692, 'n': 246, 'people': 5}  per_src mpii: 0.598, shyam: 0.536  (9s)
+    temporal flowcx3gn stress/read_still: {'n': 45, 'jit_med_out': 1.98, 'jit_med_in': 1.51, 'jit_p95_out': 6.82, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.047, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.5}
+    temporal flowcx3gn stress/read_turns: {'n': 45, 'jit_med_out': 2.3, 'jit_med_in': 2.63, 'jit_p95_out': 5.88, 'jit_p95_in': 9.24, 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.049, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.7}
+    temporal flowcx3gn stress/read_nods: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 2.51, 'jit_p95_out': 4.45, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.078, 'ear_corr': 0.77, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.3}
+    temporal flowcx3gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.37, 'jit_med_in': 2.51, 'jit_p95_out': 7.65, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.039, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.3}
+    temporal flowcx3gn video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 4.65, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.064, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}
+    temporal flowcx3gn stress/camera_real: {'n': 45, 'jit_med_out': 2.01, 'jit_med_in': 2.51, 'jit_p95_out': 6.88, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.81, 'ear_ratio': 1.048, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}
+== /tmp/odet/detect/detect.json
+    "lo": 0.433,
+    "hi": 0.466,
+    "n": 2562,
+    "people": 81
+   },
+   "seam_gradient": {
+    "auc": 0.48,
+    "lo": 0.468,
+    "hi": 0.492,
+    "n": 2562,
+    "people": 81
+   }
+  },
+  "native": {
+   "all": {
+    "auc": 0.808,
+    "lo": 0.771,
+    "hi": 0.919,
+    "n": 246,
+    "people": 5
+   },
+   "per_src": {
+    "mpii": {
+     "auc": 0.817,
+     "lo": 0.776,
+     "hi": 0.941,
+     "n": 138,
+     "people": 4
+    },
+    "shyam": {
+     "auc": 0.928,
+     "lo": 0.928,
+     "hi": 0.928,
+     "n": 108,
+     "people": 1
+    }
+   },
+   "meet": {
+    "auc": 0.55,
+    "lo": 0.5,
+    "hi": 0.692,
+    "n": 246,
+    "people": 5
+   }
+  },
+  "temporal": {
+   "stress/read_still": {
+    "n": 45,
+    "jit_med_out": 1.98,
+    "jit_med_in": 1.51,
+    "jit_p95_out": 6.82,
+    "jit_p95_in": 9.85,
+    "flicker_ratio": 1.01,
+    "flicker_out": 3.05,
+    "ear_ratio": 1.047,
+    "ear_corr": 0.98,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 3.5
+   },
+   "stress/read_turns": {
+    "n": 45,
+    "jit_med_out": 2.3,
+    "jit_med_in": 2.63,
+    "jit_p95_out": 5.88,
+    "jit_p95_in": 9.24,
+    "flicker_ratio": 1.0,
+    "flicker_out": 4.78,
+    "ear_ratio": 1.049,
+    "ear_corr": 0.97,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 3.7
+   },
+   "stress/read_nods": {
+    "n": 45,
+    "jit_med_out": 2.06,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 4.45,
+    "jit_p95_in": 4.9,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.25,
+    "ear_ratio": 1.078,
+    "ear_corr": 0.77,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 7.3
+   },
+   "stress/fast_shake": {
+    "n": 45,
+    "jit_med_out": 2.37,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 7.65,
+    "jit_p95_in": 6.84,
+    "flicker_ratio": 1.01,
+    "flicker_out": 4.3,
+    "ear_ratio": 1.039,
+    "ear_corr": 0.87,
+    "blinks_out": 0,
+    "blinks_in": 0,
+    "aim_out_deg": 6.3
+   },
+   "video/reading": {
+    "n": 60,
+    "jit_med_out": 0.82,
+    "jit_med_in": 0.76,
+    "jit_p95_out": 4.65,
+    "jit_p95_in": 5.14,
+    "flicker_ratio": 1.02,
+    "flicker_out": 1.37,
+    "ear_ratio": 1.064,
+    "ear_corr": 0.97,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 6.7
+   },
+   "stress/camera_real": {
+    "n": 45,
+    "jit_med_out": 2.01,
+    "jit_med_in": 2.51,
+    "jit_p95_out": 6.88,
+    "jit_p95_in": 5.41,
+    "flicker_ratio": 1.01,
+    "flicker_out": 3.81,
+    "ear_ratio": 1.048,
+    "ear_corr": 0.94,
+    "blinks_out": 1,
+    "blinks_in": 1,
+    "aim_out_deg": 4.1
+   }
+  },
+  "sec": 338
+ }
+}== /tmp/odet/eyelock-detect.log
+ipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy._lib._uarray._uarray, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.integrate._lsoda, scipy.interpolate._fitpack, scipy.interpolate._dfitpack, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._stats_pythran, scipy.stats._levy_stable.levyst, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, sklearn.utils._isfinite, sklearn.utils.sparsefuncs_fast, sklearn.utils.murmurhash, sklearn.utils._openmp_helpers, wcwidth._wcwidth_c, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, PIL._imagingft (total: 201)\n"}
+,{"stream_name":"stderr","time":1217.120905738,"data":"Floating point exception (core dumped)\n"}
+,{"stream_name":"stderr","time":1219.14434013,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1219.144376227,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1219.380704949,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1219.380737141,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1220.21165497,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1220.91074177,"data":"[NbConvertApp] Writing 497707 bytes to __results__.html\n"}
+]
