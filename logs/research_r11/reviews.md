@@ -199,3 +199,13 @@
 - ML engineer: add a 5-min smoke for scoring kernels (saves ~3 h per crash).
 - researcher: hypothesis "torch CPU arithmetic" refuted twice; now "noise path itself".
 - scientist: no claim about v10 meet AUC until detect.json exists.
+## 30 Dec 09:20 v12b result
+- mathematician: CIs ~±0.8 deg, seeds differ 0.14 -> n adequate for 1-deg effects only.
+- architect: unchanged, no new deps.
+- AI trainer: 1h gets 5.8 deg vs floor 3; try 5h continue (v12a path).
+- AI scientist: gaze fine but AUC unmeasured; detect score is the gap.
+- data scientist: heldout mpii p11-14 + columbia id%5==0, person-disjoint.
+- AI engineer: in-kernel detect failed (missing detect.json) -> fix score_detect path/SIGFPE.
+- ML engineer: standalone detect still SIGFPE at fresh_noise; run on cuda.
+- researcher: seed replicate consistent; control real-vs-real missing.
+- scientist: only gaze claimed; AUC not proven.
