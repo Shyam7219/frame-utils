@@ -20,7 +20,9 @@ usage (driver): python score_after.py CKPT CFG_DIR GPU      env: SCORE_CODE=<dir
 import os, sys, json, glob, shutil, subprocess, time, traceback, hashlib
 
 OVERLAY = ["proto/score_after.py", "bench/unified/adapters.py", "bench/unified/scorecard.py", "bench/unified/detect.py",
+           "bench/unified/core.py", "bench/unified/pastefix.py",
            "proto/r13_flow/train_flow.py", "proto/r14_resynth/train_resynth.py"]
+PF_KEYS = ("PIPE_FIX", "PASTE_MODE", "PASTE_FEATHER", "PASTE_DILATE", "PASTE_DIFF")   # bench/unified/pastefix.py flags
 PIPS = ("onnxruntime-gpu", "h5py", "scikit-image", "mediapipe>=0.10.30,<1")
 
 
@@ -28,11 +30,12 @@ def driver_block(repo, envs):
     """Python source appended to a generated driver when SCORE_AFTER=1: write the code overlay, pip once, score cfg0/cfg1 in parallel."""
     code = {r: open(os.path.join(repo, r)).read() for r in OVERLAY}
     cxp = [str(e.get("CX_P", "")) for e in envs]
+    pfx = [{k: str(e[k]) for k in PF_KEYS if k in e} for e in envs]   # pipeline-fix flags (#7/#8) of each cfg -> its scoring env
     return f'''
 # ---- in-kernel scoring (proto/score_after.py, SCORE_AFTER=1) ----
 try:
     import glob as _gl, json as _js
-    _CODE = {code!r}; _CXP = {cxp!r}; _B = "/kaggle/temp/score_code"
+    _CODE = {code!r}; _CXP = {cxp!r}; _PFX = {pfx!r}; _B = "/kaggle/temp/score_code"
     for _r, _t in _CODE.items():
         _p = os.path.join(_B, _r); os.makedirs(os.path.dirname(_p), exist_ok=True); open(_p, "w").write(_t)
     for _pk in {PIPS!r}:
@@ -40,7 +43,7 @@ try:
     def _score(k):
         d = f"/kaggle/working/cfg{{k}}"; b = sorted(_gl.glob(d + "/*_best.pt"))
         if not b: _js.dump(dict(error="no *_best.pt in " + d), open(d + "/score.json", "w")); return
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(k), SCORE_CODE=_B, SCORE_CX_P=_CXP[k])
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(k), SCORE_CODE=_B, SCORE_CX_P=_CXP[k], **_PFX[k])
         try: subprocess.run([sys.executable, _B + "/proto/score_after.py", b[0], d, str(k)], env=env, timeout=int(os.environ.get("SCORE_MAX_MIN", "45")) * 60)
         except Exception as e: print(f"[score] cfg{{k}} stopped: {{e}}", flush=True)
     _T = [threading.Thread(target=_score, args=(k,)) for k in (0, 1)]; [t.start() for t in _T]; [t.join() for t in _T]

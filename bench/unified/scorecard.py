@@ -10,6 +10,17 @@ import os, sys, json, time, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2
 from core import *
+
+try:   # opt-in pipeline fixes #7/#8 (bench/unified/pastefix.py)
+    import pastefix as _PFX
+except Exception:
+    _PFX = None
+if "warp_in" not in globals():   # older core.py (e.g. an eval bundle): legacy behaviour unless a pastefix flag is set
+    _pb_legacy = paste_back
+    def warp_in(full, W, size=(256, 64)):
+        return _PFX.warp_in(full, W, size) if (_PFX is not None and _PFX.flags()["fix"]) else cv2.warpPerspective(full, W, size)
+    def paste_back(img, patch, W, mask, src=None):
+        return _PFX.paste(img, patch, W, mask, src) if (_PFX is not None and _PFX.active()) else _pb_legacy(img, patch, W, mask)
 import datasets as DS, adapters as AD
 
 EYEWIN = (slice(150, 300), slice(100, 412))   # eye window of the 512 crop (proto/geowarp/step2_eval flicker metric)
@@ -42,8 +53,8 @@ def run_set(A, set_name, kw, limit=0):
         meta = dict(id=s["id"], set=set_name, pid=s["pid"], gt=gt_e, seq=s.get("seq"), t=s.get("t", 0.0), lmk=e["lmk512"])
         tt = time.perf_counter()
         if A.space == "eye256":
-            eyes = cv2.warpPerspective(d["full"], We, (256, 64)); meta["target"] = tgt_e
-            eo = A.edit(eyes, meta); full_out = paste_back(d["full"], eo, We, mask)
+            eyes = warp_in(d["full"], We); meta["target"] = tgt_e
+            eo = A.edit(eyes, meta); full_out = paste_back(d["full"], eo, We, mask, eyes)
             crop_out = cv2.warpPerspective(full_out, d["Wc"], (512, 512)) if (set_name in DS.CROP_JUDGED) else None
         else:
             meta["target"] = np.zeros(2)

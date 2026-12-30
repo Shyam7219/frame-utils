@@ -118,7 +118,9 @@ class FlowTorch(Adapter):
                 base_x = ((s.m.warp(x, flow) + 1) * gain - 1) + mask * res
                 alpha, rsyn = s.m.syn(T.cat([base_x, x, flow / s.m.mf, sm, y0], 1), z); out = out + alpha * sm * rsyn
         s.last_est = np.degrees(ge[0].cpu().numpy().astype(float)); s.last_flow_px = float(flow.abs().mean())
-        return np.clip((out[0].clamp(-1, 1).cpu().numpy().transpose(1, 2, 0) + 1) * 127.5 + 0.5, 0, 255).astype(np.uint8)
+        o = (out[0].clamp(-1, 1).cpu().numpy().transpose(1, 2, 0) + 1) * 127.5
+        if os.environ.get("PIPE_FIX", "0") == "1": return np.clip(o, 0, 255).astype(np.float32)   # single quantisation: paste_back rounds once
+        return np.clip(o + 0.5, 0, 255).astype(np.uint8)
 
 
 class Precomputed(Adapter):

@@ -11,6 +11,9 @@ Variants (identity content, so every difference is a pipeline cue):
     rt_linear_hard_rint          bilinear, hard mask (a > 0.5), rint        -> resampling only, no feather
     rt_cubic_feather_rint        bicubic inverse warp, feather, rint
     rt_lanczos_feather_rint      Lanczos4 inverse warp, feather, rint
+    fix8_aa_cubic_rint           pastefix PIPE_FIX=1: anti-aliased cubic input warp, cubic inverse warp, single rint quantisation
+    fix8_feather2                same + PASTE_FEATHER=2 px
+    fix7_eyeonly_identity_control  PASTE_MODE=eyeonly on identity content = no pixel changes (must equal C0)
     trunc_bias_only              no resampling at all: subtract 1 grey level with p=0.5 where the pasted alpha > 0.01
                                  (the expected effect of truncating blended floats) -> is the rounding alone detectable?
 Only frame-sourced people (MPII p11-p14 + the user's shyam/stress set) are used: for patch-space sources (Columbia, EOTT) the identity
@@ -31,6 +34,8 @@ else:
     except Exception as e:
         b = sorted(glob.glob("/kaggle/input/**/bench/unified/detect.py", recursive=True)) or sorted(glob.glob("/kaggle/input/**/eyelock-eval-code/detect.py", recursive=True))
         assert b, f"no detect.py (GitHub failed: {e})"; open(f, "w").write(open(b[0]).read()); print("detect.py from", b[0], flush=True)
+    try: urllib.request.urlretrieve("https://raw.githubusercontent.com/Shyam7219/frame-utils/main/bench/unified/pastefix.py", os.path.join(cd, "pastefix.py"))
+    except Exception as e: print("pastefix.py not fetched (fix variants will error):", e, flush=True)
     sys.path.insert(0, cd)
 import detect as D   # builds the root, pools, detector; its main() does not run on import
 import numpy as np, cv2
@@ -61,7 +66,17 @@ VARIANTS = {
     "rt_cubic_feather_rint": lambda f, pt, W, m, rs: paste(f, pt, W, m, "cubic", False, True),
     "rt_lanczos_feather_rint": lambda f, pt, W, m, rs: paste(f, pt, W, m, "lanczos", False, True),
     "trunc_bias_only": lambda f, pt, W, m, rs: trunc_only(f, W, m, rs),
+    # fixes #8 / #7 as shipped in bench/unified/pastefix.py (PIPE_FIX=1 / PASTE_MODE=eyeonly), identity content
+    "fix8_aa_cubic_rint": lambda f, pt, W, m, rs: _pf().paste(f, _pf().warp_in(f, W, (256, 64), True), W, m, None, fix=True, mode="full", feather=0),
+    "fix8_feather2": lambda f, pt, W, m, rs: _pf().paste(f, _pf().warp_in(f, W, (256, 64), True), W, m, None, fix=True, mode="full", feather=2),
+    # eyeonly with identity content changes no pixel, so it must equal C0 exactly (control that out-of-mask pixels are untouched);
+    # its real test is detect.py with a model (PIPE_FIX=1 PASTE_MODE=eyeonly DET_CANDS=...)
+    "fix7_eyeonly_identity_control": lambda f, pt, W, m, rs: _pf().paste(f, (pti := _pf().warp_in(f, W, (256, 64), True)), W, m, pti, fix=True, mode="eyeonly"),
 }
+
+
+def _pf():
+    import pastefix; return pastefix
 
 
 def main():

@@ -73,7 +73,21 @@ def eye_mask(W, rvec, tvec, K, size):
     return cv2.GaussianBlur(m, (0, 0), max(1., size[0] / 128))
 
 
-def paste_back(img, patch, W, mask):
+try:   # opt-in pipeline fixes #7/#8 (PIPE_FIX=1, PASTE_MODE=eyeonly); absent module or no flag = legacy path below
+    import pastefix as _PF
+except Exception:
+    _PF = None
+
+
+def warp_in(full, W, size=(256, 64)):
+    """Model-input normalise warp. Legacy bilinear unless PIPE_FIX=1 (anti-aliased cubic, see pastefix.py)."""
+    if _PF is not None and _PF.flags()["fix"]: return _PF.warp_in(full, W, size, True)
+    return cv2.warpPerspective(full, W, size)
+
+
+def paste_back(img, patch, W, mask, src=None):
+    """src = the model-input patch (needed by PASTE_MODE=eyeonly to find the pixels the edit changed)."""
+    if _PF is not None and _PF.active(): return _PF.paste(img, patch, W, mask, src)
     H, Wd = img.shape[:2]; Winv = np.linalg.inv(W)
     p = cv2.warpPerspective(patch.astype(np.float32), Winv, (Wd, H), flags=cv2.INTER_LINEAR)
     a = cv2.warpPerspective(mask, Winv, (Wd, H), flags=cv2.INTER_LINEAR)[..., None]

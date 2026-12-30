@@ -13,6 +13,11 @@ import numpy as np, cv2, onnxruntime as ort
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.environ.get("EYELOCK_FLOW_MODELS", os.path.join(HERE, "benchdata"))
+# opt-in pipeline fixes (bench/unified/pastefix.py): PIPE_FIX=1 -> cubic resampling of the moved pixels + rint at the uint8 step;
+# PASTE_MODE=eyeonly -> only pixels inside the eyelid polygon (dilated PASTE_DILATE px, soft) change; all other pixels stay bit-identical
+PIPE_FIX = os.environ.get("PIPE_FIX", "0") == "1"
+EYEONLY = os.environ.get("PASTE_MODE", "full").strip().lower() == "eyeonly"
+PASTE_DILATE = int(os.environ.get("PASTE_DILATE", "3") or 3)
 PW, PH = 96, 64
 CORNER_SHARE, MASK_FULL, EYEBALL_OVER_IRIS = .55, .7, 12. / 11.7
 # image-left eye = subject's right eye (outer 33, inner 133, iris 468..472); image-right eye (inner 362, outer 263, iris 473..477)
@@ -189,12 +194,17 @@ class Pipeline:
                 wgt = np.exp(-(((gx - c[0] - sh[0]) ** 2 + (gy - c[1] - sh[1]) ** 2) / (2 * r * r))) * lidm
                 offx = offx - sh[0] * wgt; offy = offy - sh[1] * wgt
                 m = np.maximum(m, lidm * (np.abs(sh).max() > .3))
+            if EYEONLY:   # restrict the edit to the eye opening (iris + lids), soft edge
+                lp = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillPoly(lp, [np.rint(p[e["lid"]] - [x0, y0]).astype(np.int32)], 1)
+                lp = cv2.dilate(lp, np.ones((2 * PASTE_DILATE + 1,) * 2, np.uint8)).astype(np.float32)
+                lp = cv2.GaussianBlur(lp, (0, 0), max(1., PASTE_DILATE / 2.)); lp[lp < 1. / 512] = 0
+                m = m * lp
             srcx = (gx + offx - .5).astype(np.float32); srcy = (gy + offy - .5).astype(np.float32)
-            moved = cv2.remap(frame, srcx, srcy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+            moved = cv2.remap(frame, srcx, srcy, cv2.INTER_CUBIC if PIPE_FIX else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
             lift = (m * br * 255)[..., None]
             roi = out[y0:y1, x0:x1]; mm = (m > 0)[..., None]
             out[y0:y1, x0:x1] = np.where(mm, np.clip(moved + lift, 0, 255), roi)
-        return out.astype(np.uint8)
+        return np.clip(np.rint(out), 0, 255).astype(np.uint8) if PIPE_FIX else out.astype(np.uint8)
 
 
 def main():  # live: camera -> corrected -> OBS Virtual Camera (works on Mac and Windows)

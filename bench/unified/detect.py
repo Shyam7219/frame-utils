@@ -53,6 +53,17 @@ import numpy as np, cv2
 from core import *
 import datasets as DS
 
+try:   # opt-in pipeline fixes #7/#8 (bench/unified/pastefix.py)
+    import pastefix as _PFX
+except Exception:
+    _PFX = None
+if "warp_in" not in globals():   # older core.py (e.g. an eval bundle): legacy behaviour unless a pastefix flag is set
+    _pb_legacy = paste_back
+    def warp_in(full, W, size=(256, 64)):
+        return _PFX.warp_in(full, W, size) if (_PFX is not None and _PFX.flags()["fix"]) else cv2.warpPerspective(full, W, size)
+    def paste_back(img, patch, W, mask, src=None):
+        return _PFX.paste(img, patch, W, mask, src) if (_PFX is not None and _PFX.active()) else _pb_legacy(img, patch, W, mask)
+
 OUT = os.environ["EYELOCK_OUT"] if KAG else os.path.join(ROOT, "logs", "detect"); os.makedirs(OUT, exist_ok=True)
 SMOKE = os.environ.get("DET_SMOKE", "0") == "1"; LOCAL = os.environ.get("DET_LOCAL", "0") == "1"
 NF, EP, NB = (2, 1, 50) if SMOKE else (5, 6, 1000)
@@ -173,7 +184,7 @@ def gen(A, it, keep=False, native=False):
     d = DS.load(it["s"], it["e"]); We, mask, tgt_e, _ = DS.eye_geom(d); meta["lmk"] = it["e"]["lmk512"]
     if hasattr(A, "edit_full"): full_out = A.edit_full(d["full"], We, dict(meta, target=tgt_e), mask)   # full-res single remap
     elif A.space == "eye256":
-        full_out = paste_back(d["full"], A.edit(warp_e(d["full"], We), dict(meta, target=tgt_e)), We, mask)
+        x_in = warp_in(d["full"], We); full_out = paste_back(d["full"], A.edit(x_in, dict(meta, target=tgt_e)), We, mask, x_in)
     else:
         crop = DS.crop_of(d)
         if crop is None: return None
@@ -354,7 +365,7 @@ def temporal(A, S):
             d = DS.load(s, e); We, mask, tgt_e, _ = DS.eye_geom(d); crop = DS.crop_of(d)
             meta = dict(id=s["id"], set=set_name, pid=s["pid"], gt=None, seq=seq, t=s.get("t", 0.), lmk=e.get("lmk512"))
             if A.space == "eye256":
-                full_out = paste_back(d["full"], A.edit(warp_e(d["full"], We), dict(meta, target=tgt_e)), We, mask); co = cv2.warpPerspective(full_out, d["Wc"], (512, 512))
+                x_in = warp_in(d["full"], We); full_out = paste_back(d["full"], A.edit(x_in, dict(meta, target=tgt_e)), We, mask, x_in); co = cv2.warpPerspective(full_out, d["Wc"], (512, 512))
             else: co = A.edit(crop, dict(meta, target=np.zeros(2)))
             G.append(judge_eth_crop(co)); Gi.append(judge_eth_crop(crop)); E.append(ear(DS.lmk(co))); Ei.append(ear(e.get("lmk512")))
             ci, cc = crop[150:300, 100:412].astype(np.float32), co[150:300, 100:412].astype(np.float32)
