@@ -1,7 +1,8 @@
 {
- "2/eyelock-detect": "RUNNING",
+ "2/eyelock-detect": "ERROR",
  "3/eyelock-resynth-v12a": "RUNNING",
  "4/eyelock-resynth-v12b": "RUNNING",
+ "3/eyelock-resynth-q13b": "UNKNOWN",
  "_idle_since": 1798602008.632965,
- "_idle_wake": 1798614260.0257404
+ "_idle_wake": 1798616737.1055188
 }

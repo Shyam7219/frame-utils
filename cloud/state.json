@@ -3,7 +3,8 @@
   "KUSER2/eyelock-detect",
   "KUSER3/eyelock-resynth-v12a",
   "KUSER4/eyelock-resynth-v12b",
-  "KUSER3/eyelock-resynth-q13b"
+  "KUSER3/eyelock-resynth-q13b",
+  "KUSER4/eyelock-resynth-q13c"
  ],
  "wake_at": null,
  "handled_wake": "2026-12-30 07:24 UTC AUTOPILOT launched q13b-acc3",
@@ -53,19 +54,20 @@
   "29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake.",
   "30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE.",
   "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok).",
-  "30 Dec 07:24 UTC AUTOPILOT launched queued job q13b-acc3 on acc3 (brain silent, slots idle)"
+  "30 Dec 07:24 UTC AUTOPILOT launched queued job q13b-acc3 on acc3 (brain silent, slots idle)",
+  "30 Dec 07:45 UTC AUTOPILOT launched queued job q13c-acc4 on acc4 (brain silent, slots idle)"
  ],
  "gate": {
-  "mathematician": "PASS: 2 cfgs seed 52, 1 h, bootstrap CI on gaze rows n>=80 persons; loss weights W_ADV<=0.1, W_GRAIN<=1.0 within v10 range tested (0.05/0.5)",
+  "mathematician": "PASS: 2 cfgs seed 53, 1 h, bootstrap CI on gaze rows n>=80 persons; loss weights W_ADV<=0.1, W_GRAIN<=1.0 within v10 range tested (0.05/0.5)",
   "architect": "PASS: model class unchanged from v10a0 (6.8 ms/frame CPU, ONNX-exportable, <=33 ms budget), only loss weights/seed vary",
   "AI trainer/tuner": "PASS: SELFTEST copy-collapse probe runs in driver, LR default 5e-4 unchanged, best ckpt picked on val split not test, 1 h run so no overfit risk",
-  "AI scientist": "PASS: seed 52 replicate of v10a0 recipe: refuted if gaze differs >0.5 deg from 3.55; serves goal gaze 3 deg and AUC 0.5 via in-kernel detect",
+  "AI scientist": "PASS: W_ADV 0.02 vs 0.1 around v10 recipe 0.05: refuted if neither beats 3.55 deg; serves goal gaze 3 deg and AUC 0.5 via in-kernel detect",
   "data scientist": "PASS: same 80-person person-disjoint split, md5(pid)%5==0 eval persons never trained, matched real/edit classes as v8-v12",
-  "AI engineer": "PASS: make_driver2 same path as v12b (pushed OK on acc4), datasets eyelock-* attached via EXTRA_DS, score.json written to cfg dirs, KUSER3 placeholders filled by kg",
+  "AI engineer": "PASS: make_driver2 same path as v12b (pushed OK on acc4), datasets eyelock-* attached via EXTRA_DS, score.json written to cfg dirs, KUSER4 placeholders filled by kg",
   "ML engineer": "PASS: smoke exemption: code byte-identical to v12b run (running OK 07:04), only env values and seed changed",
   "researcher": "PASS: compares vs v10a0 3.55 deg unified gaze and v12b replicate; control = identity floor in score.json; best-ckpt flagged optimistic",
   "scientist": "PASS: claims limited to gaze deg on mpii/sj40/sj89 with CI; no undetectability claim until detect AUC for v10 exists"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "q13b-acc3"
+ "gate_job": "q13c-acc4"
 }
