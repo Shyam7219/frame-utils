@@ -1,10 +1,10 @@
 {
- "2/eyelock-detect": "RUNNING",
- "3/eyelock-resynth-v12a": "RUNNING",
+ "2/eyelock-detect": "COMPLETE",
+ "3/eyelock-resynth-v12a": "COMPLETE",
  "4/eyelock-resynth-v12b": "COMPLETE",
  "3/eyelock-resynth-q13b": "UNKNOWN",
- "4/eyelock-resynth-q13c": "RUNNING",
- "2/eyelock-resynth-q13a": "RUNNING",
+ "4/eyelock-resynth-q13c": "COMPLETE",
+ "2/eyelock-resynth-q13a": "COMPLETE",
  "_idle_since": 1798602008.632965,
- "_idle_wake": 1798621793.6583016
+ "_idle_wake": 1798633984.8877513
 }
