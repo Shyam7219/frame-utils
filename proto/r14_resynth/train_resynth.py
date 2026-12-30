@@ -117,7 +117,10 @@ class FlowNet(nn.Module):
         if w.device.type == "cpu":   # torch CPU randn SIGFPEd even on fresh contiguous tensors in the detect kernel: use numpy RNG there
             _rn = lambda shp: torch.from_numpy(np.random.standard_normal(shp).astype(np.float32))
         else: _rn = lambda shp: torch.randn(shp, **kw)
-        n = rho.sqrt() * _rn((sh_[0], 1) + sh_[2:]) + (1 - rho).sqrt() * _rn(sh_)   # channel correlation = rho, unit variance
+        if w.device.type == "cpu":   # SIGFPE persisted at the torch CPU multiply/add (detect run #4): do the whole combine in numpy
+            _r = rho.detach().cpu().numpy().astype(np.float32)
+            n = torch.from_numpy((np.sqrt(_r) * np.random.standard_normal((sh_[0], 1) + sh_[2:]).astype(np.float32) + np.sqrt(1 - _r) * np.random.standard_normal(sh_).astype(np.float32)).astype(np.float32))
+        else: n = rho.sqrt() * _rn((sh_[0], 1) + sh_[2:]) + (1 - rho).sqrt() * _rn(sh_)   # channel correlation = rho, unit variance
         return torch.nan_to_num(n * amp, nan=0.0, posinf=0.0, neginf=0.0).to(w.dtype)
 
     @staticmethod

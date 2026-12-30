@@ -5,9 +5,10 @@
   "KUSER4/eyelock-resynth-v12b"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-30T06:45:58Z",
- "phase": "30 Dec 06:45 brain: detect SIGFPE fixed (numpy CPU RNG) rerun #4 job 20261230-0645-v10detect3; v11a/b scored gaze 5.9-7.0 (worse than v10 3.6) detect-in-kernel missing",
+ "handled_wake": "2026-12-30 06:44 UTC",
+ "phase": "30 Dec 07:20 brain: detect SIGFPE at fresh_noise line 120 -> numpy-only combine, rerun #5 job 20261230-0720-v10detect4; v12a/b queued",
  "next_actions": [
+  "30 Dec 07:20: on COMPLETE of KUSER2/eyelock-detect fetch detect.json -> v10_scored.md (raw/meet AUC). If crashes again at same line, refuted torch-CPU-arith hypothesis: run detect on GPU kernel. v12a/b in watch.",
   "30 Dec 07:25: v12a (acc3 5h continue v10a0) and v12b (acc4 1h replicate seed31) launched, in watch. acc1 out of quota (skip it). On COMPLETE fetch cfg*/score.json -> logs/research_r11/v12_scored.md. TODO when a slot is free: scorer cross-check; v10 detect rerun #4 on acc2 (watch). acc2 (idle after detect) can take replicate seed 32 if quota remains.",
   "PARALLEL NOW 30 Dec 06:30 UTC (session Claude): do NOT serialise on the v10 detect result - 7/8 slots idle 163 min. Launch all three now, gate 9/9 each: (1) acc3: v10a0 recipe continued 5 h from v10a0 best (SCORE_AFTER=1) - cheap to kill if detect is bad. (2) acc1: VERIFY v10 - the 3.55 deg (unified-eval) vs v11 ~6 deg (in-kernel score_after) gap is suspicious: score v10a0 + v11b0 with BOTH scorers in one kernel and report sted, eth and l2cs judges side by side; if the scorers disagree on the same ckpt, the scorer is wrong; if v10 wins only on sted, it may be judge-hacking. (3) acc4: v10a recipe replicate, new seed, 1 h (is v10 reproducible?). Also diff v10 vs v11 env/recipe in the review.",
   "30 Dec 06:45: job 20261230-0645-v10detect3 pushed (eval-code dataset fix + detect push on acc2). On COMPLETE fetch KUSER2/eyelock-detect detect.json, v10 raw/meet AUC into v10_scored.md. If meet<=.84 launch v10a0 5h (SCORE_AFTER=1) on acc3 else research detector cue. v11 is not promising (gaze ~6 deg vs v10 3.6): v11_scored.md written; fix score_detect missing detect.json in score_after.",
@@ -51,16 +52,16 @@
   "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok)."
  ],
  "gate": {
-  "mathematician": "PASS: no metric change; detect AUC bootstrap unchanged in detect.py (RandomState(0) cluster bootstrap by pid, line 219)",
-  "architect": "PASS: only 3 env vars set in eval kernel; live pipeline <=33 ms/frame untouched, 0 new deps",
-  "AI trainer/tuner": "PASS: 0 training steps in this job; detector seeds RandomState(k) unchanged; 0 ckpts selected on test",
-  "AI scientist": "PASS: tests hypothesis that SIGFPE is MKL AVX512 path; refuted if 5th SIGFPE after temporal eval; goal = v10 meet AUC toward 0.5",
-  "data scientist": "PASS: same person-disjoint splits as detlog3 run, temporal stress rows already scored (stack.txt shows 4 clips)",
-  "AI engineer": "PASS: read stack.txt from detlog3: Fatal Python error FPE after temporal rows, no python frame; env set before numpy import",
-  "ML engineer": "PASS: code differs only by env lines, crash reproducible in ~20 min at same stage so the run itself is the smoke; stated explicitly",
-  "researcher": "PASS: compares v10 vs identity ident candidate in same kernel as control; v10 is previous best gaze 3.55 deg",
-  "scientist": "PASS: claim limited to a crash fix (1 of 4 failed reruns); 0 detector AUC results exist, none claimed"
+  "mathematician": "PASS: eval-only rerun; noise n=sqrt(rho)*z1+sqrt(1-rho)*z2 kept identical math, only moved to numpy float32 (unit variance, rho in [0,.95] clamped); no loss change",
+  "architect": "PASS: change is CPU-branch only in fresh_noise; GPU training path untouched, ONNX/live path not involved, 6.8 ms/frame budget unchanged, no new dep (numpy already imported)",
+  "AI trainer/tuner": "PASS: no training in this job; v10a0 best ckpt (gaze 3.55 deg unified) scored as-is, no ckpt re-selection, so no val/test leakage possible here",
+  "AI scientist": "PASS: targets the missing cue number: v10 raw/meet detector AUC (goal 0.5, gate .84 for launching 5 h run); stack trace in 4 failed runs points at train_resynth.py line 120",
+  "data scientist": "PASS: detect kernel uses same person-disjoint real/edit sets as v8-v10 scoring (eval persons md5%5==0); matched classes, no data change in this job",
+  "AI engineer": "PASS: read the real stack from kernel log (fresh_noise line 120 <- warp 164 <- adapters.edit 115 <- script.py gen 170); dataset eyelock-eval-code versioned with patched file before kernel push",
+  "ML engineer": "PASS: smoke exemption: only the CPU RNG combine changed (byte-identical elsewhere), run #4 already got through temporal eval at 1216 s before crashing, so path is verified up to the crash point",
+  "researcher": "PASS: tests hypothesis 'torch CPU mul/add SIGFPE'; refuted if the kernel crashes again at the same line 120 after numpy-only math; compared later against v8 AUC and real-vs-real ~0.5 control in detect.json",
+  "scientist": "PASS: claims limited: no v10 AUC exists yet (4 crashes), gaze 3.55 vs v11 ~6 deg gap is unverified; nothing reported as a result until detect.json has CIs"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-0800-v10detect4"
+ "gate_job": "20261230-0720-v10detect4"
 }
