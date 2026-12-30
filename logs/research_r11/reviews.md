@@ -97,3 +97,14 @@
 - ML engineer: do 15-min smoke on any new driver.
 - researcher: compare v10 vs flowcx3gn (.78 meet) and identity (.72) floors.
 - scientist: no claim of undetectability; best-ckpt optimistic.
+
+## 30 Dec 04:10 - v10 scoring launch
+- mathematician: only 6 ckpts scored; need bootstrap CIs on meet AUC (n>=200 pairs) to separate .84 vs .78.
+- architect: scoring path unchanged; fine, 6.8 ms/frame.
+- AI trainer: v10 ckpts best-by-val; add in-kernel scoring so no manual copy (saves ~15 min/round).
+- AI scientist: v9 meet AUC worse than cx3 (.78); v10 grain/adv is the first targeted cue test.
+- data scientist: keep md5(pid)%5==0 stranger split; add sj89 to eval sets.
+- AI engineer: first gate run failed on 'scientist' no-number line and cost ~8 min; run gate_check locally before push.
+- ML engineer: smoke skipped (eval code identical); PASTE_FEATHER still needs a 15 min smoke.
+- researcher: refute if meet AUC >= .84; ident control .72 kept.
+- scientist: idle ~5 h of GPU before this launch; nothing proven yet.
