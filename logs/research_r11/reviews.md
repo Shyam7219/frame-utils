@@ -320,3 +320,14 @@
 - ML engineer: only env/hours changed.
 - researcher: bar ident .717.
 - scientist: no claim until detect done.
+
+## 31 Dec 08:35 p1long3h (3h, W_ADV .02)
+- mathematician: gaze mpii 6.38/6.01, sj40 5.49/5.52 (CI ±0.8) far from 3 deg; need longer/gaze-weighted run.
+- architect: unchanged, live path fine.
+- AI trainer/tuner: in-kernel detect failed (score_detect/detect.json missing); fix path so scoring is one round.
+- AI scientist: meet AUC unknown; decision hinges on detect (refute if >=.80).
+- data scientist: add >=20 held-out people for native meet.
+- AI engineer: read error_detect from score.json; reran detect externally.
+- ML engineer: only a 1-line filter edit in detect.py.
+- researcher: bar ident .717, flowcx3gn .784.
+- scientist: no claim until detect done.
