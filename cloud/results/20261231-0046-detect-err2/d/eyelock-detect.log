@@ -1,0 +1,93 @@
+[{"stream_name":"stdout","time":14.399724497,"data":"pip onnxruntime-gpu 0\n"}
+,{"stream_name":"stdout","time":15.976656736,"data":"pip h5py 0\n"}
+,{"stream_name":"stdout","time":17.561163774,"data":"pip scikit-image 0\n"}
+,{"stream_name":"stdout","time":21.050329943,"data":"pip mediapipe\u003e=0.10.30,\u003c1 0\n"}
+,{"stream_name":"stdout","time":30.599379703,"data":"fresh_noise bypass True\n"}
+,{"stream_name":"stderr","time":75.308979375,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.309021458,"data":"W0000 00:00:1798669724.230084     113 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.\n"}
+,{"stream_name":"stderr","time":75.933309507,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":75.937599985,"data":"W0000 00:00:1798669724.858684     117 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stderr","time":75.968730815,"data":"W0000 00:00:1798669724.889792     118 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stdout","time":98.563166734,"data":"  cache mpii: 0/539\n"}
+,{"stream_name":"stdout","time":107.745007412,"data":"  cache mpii: 50/539\n"}
+,{"stream_name":"stdout","time":116.80276509,"data":"  cache mpii: 100/539\n"}
+,{"stream_name":"stdout","time":125.805963056,"data":"  cache mpii: 150/539\n"}
+,{"stream_name":"stdout","time":134.838872223,"data":"  cache mpii: 200/539\n"}
+,{"stream_name":"stdout","time":143.43451838,"data":"  cache mpii: 250/539\n"}
+,{"stream_name":"stdout","time":152.062163269,"data":"  cache mpii: 300/539\n"}
+,{"stream_name":"stdout","time":160.97133939,"data":"  cache mpii: 350/539\n"}
+,{"stream_name":"stdout","time":169.752239253,"data":"  cache mpii: 400/539\n"}
+,{"stream_name":"stdout","time":178.942187226,"data":"  cache mpii: 450/539\n"}
+,{"stream_name":"stdout","time":188.209577414,"data":"  cache mpii: 500/539\n"}
+,{"stream_name":"stdout","time":228.876535924,"data":"  cache shyam: 0/176\n"}
+,{"stream_name":"stdout","time":231.219174928,"data":"  cache shyam: 50/176\n"}
+,{"stream_name":"stdout","time":233.402279848,"data":"  cache shyam: 100/176\n"}
+,{"stream_name":"stdout","time":235.559501945,"data":"  cache shyam: 150/176\n"}
+,{"stream_name":"stdout","time":245.125039228,"data":"  cache stress: 0/221\n"}
+,{"stream_name":"stdout","time":249.355921647,"data":"  cache stress: 50/221\n"}
+,{"stream_name":"stdout","time":253.592014976,"data":"  cache stress: 100/221\n"}
+,{"stream_name":"stdout","time":257.796581318,"data":"  cache stress: 150/221\n"}
+,{"stream_name":"stdout","time":262.002772728,"data":"  cache stress: 200/221\n"}
+,{"stream_name":"stdout","time":266.223345932,"data":"pools: real 1281, ours_in 1281, calib 125; per src {'col': (840, 840), 'eott': (318, 318), 'mpii': (69, 69), 'shyam': (54, 54)} (221s)\n"}
+,{"stream_name":"stdout","time":267.035513719,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":267.415331768,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 32%|███▏      | 14.5M/44.7M [00:00\u003c00:00, 152MB/s]\r 77%|███████▋  | 34.5M/44.7M [00:00\u003c00:00, 185MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 189MB/s]\n"}
+,{"stream_name":"stderr","time":267.48498031,"data":"/kaggle/src/script.py:255: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":267.485044893,"data":"  sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=steps); scaler = torch.cuda.amp.GradScaler(enabled=dev == \"cuda\")\n"}
+,{"stream_name":"stdout","time":350.523401143,"data":"  [C0] AUC {'auc': 0.487, 'lo': 0.467, 'hi': 0.507, 'n': 1218, 'people': 80}  per_src col: 0.475, eott: 0.498, mpii: 0.568, shyam: 0.41  (84s)\n"}
+,{"stream_name":"stdout","time":395.574116436,"data":"  [C0_meet] AUC {'auc': 0.506, 'lo': 0.484, 'hi': 0.531, 'n': 1218, 'people': 80}  per_src col: 0.502, eott: 0.498, mpii: 0.616, shyam: 0.491  (45s)\n"}
+,{"stream_name":"stdout","time":488.599530737,"data":"  [C1] AUC {'auc': 0.502, 'lo': 0.478, 'hi': 0.526, 'n': 1218, 'people': 80}  per_src col: 0.481, eott: 0.502, mpii: 0.632, shyam: 0.626  (86s)\n"}
+,{"stream_name":"stdout","time":533.842188488,"data":"  [C1_meet] AUC {'auc': 0.496, 'lo': 0.473, 'hi': 0.519, 'n': 1218, 'people': 80}  per_src col: 0.495, eott: 0.486, mpii: 0.607, shyam: 0.519  (45s)\n"}
+,{"stream_name":"stdout","time":570.172275291,"data":"  [C2] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (34s)\n"}
+,{"stream_name":"stdout","time":594.036898681,"data":"  [C2_meet] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (24s)\n"}
+,{"stream_name":"stdout","time":595.009034171,"data":"  cache video: 0/60\n"}
+,{"stream_name":"stdout","time":604.208320041,"data":"  cache video: 50/60\n"}
+,{"stream_name":"stdout","time":611.896150391,"data":"    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":799.730454306,"data":"  [ident] AUC {'auc': 0.81, 'lo': 0.771, 'hi': 0.845, 'n': 2562, 'people': 81}  per_src col: 0.822, eott: 0.851, mpii: 0.775, shyam: 0.692  (180s)\n"}
+,{"stream_name":"stdout","time":893.407561601,"data":"  [ident_meet] AUC {'auc': 0.717, 'lo': 0.686, 'hi': 0.75, 'n': 2562, 'people': 81}  per_src col: 0.718, eott: 0.743, mpii: 0.714, shyam: 0.618  (93s)\n"}
+,{"stream_name":"stdout","time":920.658653081,"data":"  [ident_native] AUC {'auc': 0.631, 'lo': 0.574, 'hi': 0.722, 'n': 246, 'people': 5}  per_src mpii: 0.604, shyam: 0.78  (13s)\n"}
+,{"stream_name":"stdout","time":930.744935836,"data":"  [ident_native_meet] AUC {'auc': 0.559, 'lo': 0.448, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.502, shyam: 0.688  (10s)\n"}
+,{"stream_name":"stdout","time":934.604616713,"data":"    temporal ident stress/read_still: {'n': 45, 'jit_med_out': 1.43, 'jit_med_in': 1.51, 'jit_p95_out': 9.75, 'jit_p95_in': 9.85, 'flicker_ratio': 0.98, 'flicker_out': 2.97, 'ear_ratio': 1.01, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 7.7}\n"}
+,{"stream_name":"stdout","time":938.491322443,"data":"    temporal ident stress/read_turns: {'n': 45, 'jit_med_out': 2.68, 'jit_med_in': 2.63, 'jit_p95_out': 8.68, 'jit_p95_in': 9.24, 'flicker_ratio': 0.99, 'flicker_out': 4.69, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 9.1}\n"}
+,{"stream_name":"stdout","time":942.458772336,"data":"    temporal ident stress/read_nods: {'n': 45, 'jit_med_out': 2.67, 'jit_med_in': 2.51, 'jit_p95_out': 4.61, 'jit_p95_in': 4.9, 'flicker_ratio': 0.98, 'flicker_out': 4.15, 'ear_ratio': 1.007, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 13.3}\n"}
+,{"stream_name":"stdout","time":946.358465336,"data":"    temporal ident stress/fast_shake: {'n': 45, 'jit_med_out': 2.3, 'jit_med_in': 2.51, 'jit_p95_out': 6.83, 'jit_p95_in': 6.84, 'flicker_ratio': 0.99, 'flicker_out': 4.21, 'ear_ratio': 1.001, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 11.6}\n"}
+,{"stream_name":"stdout","time":958.491446997,"data":"    temporal ident video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 5.01, 'jit_p95_in': 5.14, 'flicker_ratio': 0.99, 'flicker_out': 1.33, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 15.3}\n"}
+,{"stream_name":"stdout","time":962.44828273,"data":"    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stderr","time":963.944287069,"data":"Fatal Python error: Floating-point exception\n"}
+,{"stream_name":"stderr","time":963.944330702,"data":"\n"}
+,{"stream_name":"stderr","time":963.944337819,"data":"Thread 0x00007ed7917fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":963.944343251,"data":"  \u003cno Python frame\u003e\n"}
+,{"stream_name":"stderr","time":963.944349641,"data":"\n"}
+,{"stream_name":"stderr","time":963.944355365,"data":"Thread 0x00007ed791fff6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":963.94436101,"data":"  \u003cno Python frame\u003e\n"}
+,{"stream_name":"stderr","time":963.944365485,"data":"\n"}
+,{"stream_name":"stderr","time":963.944370653,"data":"Thread 0x00007ed790ffd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":963.944376457,"data":"  File \"/usr/lib/python3.13/threading.py\", line 363 in wait\n"}
+,{"stream_name":"stderr","time":963.944382819,"data":"  File \"/usr/lib/python3.13/threading.py\", line 660 in wait\n"}
+,{"stream_name":"stderr","time":963.944387509,"data":"  File \"/usr/local/lib/python3.13/dist-packages/tqdm/_monitor.py\", line 60 in run\n"}
+,{"stream_name":"stderr","time":963.944392167,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":963.94439709,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":963.94440312,"data":"\n"}
+,{"stream_name":"stderr","time":963.944408029,"data":"Thread 0x00007ed94b3d16c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":963.944413085,"data":"  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 90 in _worker\n"}
+,{"stream_name":"stderr","time":963.944417639,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":963.944422112,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":963.944426469,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":963.944431095,"data":"\n"}
+,{"stream_name":"stderr","time":963.944435353,"data":"Current thread 0x00007ed9f62c9300 (most recent call first):\n"}
+,{"stream_name":"stderr","time":963.944444119,"data":"  File \"/kaggle/working/root/proto/r13_flow/train_flow.py\", line 106 in _rn\n"}
+,{"stream_name":"stderr","time":963.944448964,"data":"  File \"/kaggle/working/root/proto/r13_flow/train_flow.py\", line 108 in fresh_noise\n"}
+,{"stream_name":"stderr","time":963.944453774,"data":"  File \"/kaggle/working/root/proto/r13_flow/train_flow.py\", line 151 in warp\n"}
+,{"stream_name":"stderr","time":963.944458513,"data":"  File \"/kaggle/working/root/bench/unified/adapters.py\", line 115 in edit\n"}
+,{"stream_name":"stderr","time":963.944463284,"data":"  File \"/kaggle/src/script.py\", line 173 in gen\n"}
+,{"stream_name":"stderr","time":963.944478493,"data":"  File \"/kaggle/src/script.py\", line 404 in main\n"}
+,{"stream_name":"stderr","time":963.944483204,"data":"  File \"/kaggle/src/script.py\", line 438 in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":963.944898662,"data":"\n"}
+,{"stream_name":"stderr","time":963.950107685,"data":"Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h5py.h5ac, h5py.h5p, h5py.h5r, h5py._npystrings, h5py._proxy, h5py._conv, h5py.h5z, h5py.h5a, h5py.h5d, h5py.h5ds, h5py.h5g, h5py.h5i, h5py.h5o, h5py.h5f, h5py.h5fd, h5py.h5pl, h5py.h5l, h5py._selector, _cffi_backend, google._upb._message, _brotli, simplejson._speedups, charset_normalizer.md, charset_normalizer.cd, cython.cimports.libc.math, scipy._lib._ccallback_c, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, scipy.sparse._sparsetools, _csparsetools, _cyutility, scipy._cyutility, scipy.sparse._csparsetools, jaxlib.cpu_feature_guard, zstandard.backend_c, PIL._imaging, psutil._psutil_linux, psutil._psutil_posix, pyarrow.lib, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pyarrow._compute, pandas._libs.ops, numexpr.interpreter, bottleneck.move, bottleneck.nonreduce, bottleneck.nonreduce_axis, bottleneck.reduce, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, kiwisolver._cext, sklearn.__check_build._check_build, lz4._version, lz4.frame._frame, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg.cython_lapack, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._decomp_lu_cython, scipy.linalg._matfuncs_schur_sqrtm, scipy.linalg._matfuncs_expm, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg._decomp_update, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpack, scipy.sparse.linalg._propack._spropack, scipy.sparse.linalg._propack._dpropack, scipy.sparse.linalg._propack._cpropack, scipy.sparse.linalg._propack._zpropack, scipy.spatial._ckdtree, scipy._lib.messagestream, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy.spatial.transform._rotation, scipy.spatial.transform._rigid_transform, scipy.optimize._group_columns, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy._lib._uarray._uarray, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.integrate._lsoda, scipy.interpolate._fitpack, scipy.interpolate._dfitpack, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._stats_pythran, scipy.stats._levy_stable.levyst, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, sklearn.utils._isfinite, sklearn.utils.sparsefuncs_fast, sklearn.utils.murmurhash, sklearn.utils._openmp_helpers, wcwidth._wcwidth_c, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, PIL._imagingft (total: 201)\n"}
+,{"stream_name":"stderr","time":964.580962795,"data":"Floating point exception (core dumped)\n"}
+,{"stream_name":"stderr","time":966.711964026,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":966.711999363,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":966.977830191,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":966.977863008,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":967.843419512,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":968.544249826,"data":"[NbConvertApp] Writing 500721 bytes to __results__.html\n"}
+]
