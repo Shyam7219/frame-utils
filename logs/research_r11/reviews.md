@@ -295,3 +295,4 @@
 - ML engineer: add try/except around gen per ckpt so one crash doesn't lose controls (TODO).
 - researcher: ident floor .81 raw is high; compare p1a vs ident not only vs .5.
 - scientist: nothing about p1a detect proven yet.
+- 31 Dec v26 detect: ML engineer: SIGFPE persisted on cuda randn; swap to numpy noise, try/except per ckpt still TODO. AI engineer: read the exact traceback line before patching (v25 fix covered only CPU).

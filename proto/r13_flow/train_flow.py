@@ -103,8 +103,7 @@ class FlowNet(nn.Module):
             amp = s.nz * sig.view(N, C, 1, 1) * (1 - kept).clamp(min=0).sqrt() * gate * (1 - edge)
         sh_ = tuple(w.shape); kw = dict(device=w.device, dtype=torch.float32)   # contiguous fresh tensors: randn_like on a strided view SIGFPEd on CPU (detect kernel)
         def _rn(shape):   # CPU torch.randn SIGFPEs in the detect kernel: draw on CPU via numpy there, torch.randn on GPU
-            if w.device.type == "cuda": return torch.randn(shape, **kw)
-            return torch.from_numpy(np.random.standard_normal(shape).astype(np.float32))
+            return torch.from_numpy(np.random.standard_normal(shape).astype(np.float32)).to(w.device)   # numpy always: torch.randn SIGFPEd at this line on the detect kernel (v26 log)
         n = rho.sqrt() * _rn((sh_[0], 1) + sh_[2:]) + (1 - rho).sqrt() * _rn(sh_)   # channel correlation = rho, unit variance
         return torch.nan_to_num(n * amp, nan=0.0, posinf=0.0, neginf=0.0).to(w.dtype)
 

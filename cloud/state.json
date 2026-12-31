@@ -3,9 +3,10 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-31 00:46 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1265 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 01:26 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1306 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
+  "31 Dec 02:15 brain: v26 detect ERROR (SIGFPE cuda randn line 106); numpy noise everywhere; relaunched job 20261231-0215-p1detect3 (acc2). On COMPLETE fetch detect.json -> logs/research_r11/p1_detect.md vs .84.",
   "31 Dec 00:50 brain: detect kernel acc2 ERROR again: SIGFPE in train_flow.py fresh_noise/_rn line 106 (torch.randn CPU) via adapters.py:115 -> kernel's train_flow.py copy (eval-code dataset) is still the OLD one; numpy-noise fix not in the attached dataset. FIX: re-version eval-code dataset (acc2) with patched train_flow.py in same job, then relaunch eyelock-detect.",
   "31 Dec 22:50 brain: v25 detect CRASHED (SIGFPE torch.randn CPU in fresh_noise) after controls; fixed w/ numpy noise; relaunched job 20261230-2245-p1detect2 on acc2 (eyelock-detect). On COMPLETE fetch detect.json -> logs/research_r11/p1_detect.md, compare meet AUC vs .84.",
   "31 Dec 22:10 brain: eyelock-detect v25 (acc2) scoring p1abl1h ckpts p1a0/p1a1. On COMPLETE fetch detect output into logs/research_r11/p1_detect.md, compare meet AUC vs .84; if lower, relaunch acc3/4 ablations when weekly quota resets. Queue refill still TODO (cloud/queue empty).",
@@ -72,13 +73,13 @@
   "trainer": "PASS: no training in this job; reuses flow_seed61_best.pt (val-selected after it1000) from p1abl1h cfg0/cfg1, no ckpt picked on test",
   "ai scientist": "PASS: tests hypothesis D_MATCH (W_ADV .02/.05) lowers meet-codec AUC below v9 0.84; refuted if p1a0/p1a1 meet AUC >=0.84 or raw AUC >0.9",
   "data scientist": "PASS: detect.py uses person-disjoint eval splits (md5(pid)%5==0 eval-only) and matched real/edited from columbia+eott datasets, unchanged code",
-  "ai engineer": "PASS: v25 log read: SIGFPE in train_flow.fresh_noise line 105 (CPU torch.randn) after controls C0/C1/ident finished (~976 s); fix = numpy noise on CPU, py_compile OK; proof it ran = detect.json gains p1a entries",
-  "ml engineer": "PASS: only RNG source changed on CPU path (5 lines), eval kernel, controls already ran 16 min in v25; smoke skipped since no training code path touched",
-  "researcher": "PASS: tests hypothesis 'p1 D_MATCH ablations lower meet AUC vs .84 v9'; refuted if p1a meet AUC >= .84; controls this run: C0 meet .506, C1 meet .496, ident meet .717 (v25 log)",
-  "scientist": "PASS: claims limited: p1abl1h gaze 5.5-6.0 deg known; detect AUC for p1a NOT yet measured; v25 controls C0 .487 [.467,.507] n=1218 ok"
+  "ai engineer": "PASS: v26 log (cloud/results/20261231-0150-detect-err3) shows SIGFPE at train_flow.py line 106 = cuda torch.randn branch of _rn, so fix v25 was applied but insufficient; now numpy noise .to(device) for all; py_compile OK; proof = detect.json gains p1a entries",
+  "ml engineer": "PASS: one-line RNG source change (3 lines diff) in eval path; v26 reached ~964 s so controls ran; smoke skipped: no training logic changed, but training also uses _rn on cuda -> numpy adds CPU->GPU copy, small",
+  "researcher": "PASS: same hypothesis (p1 D_MATCH W_ADV .02/.05 lowers meet AUC below v9 .84; refuted if >=.84); controls repeat C0/C1/ident for comparability",
+  "scientist": "PASS: detect AUC for p1a still NOT measured; v26 failed twice at noise gen; no claim made"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261230-2245-p1detect2",
+ "gate_job": "20261231-0215-p1detect3",
  "quota_out": [
   1,
   3,
