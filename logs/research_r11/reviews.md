@@ -297,3 +297,4 @@
 - scientist: nothing about p1a detect proven yet.
 - 31 Dec v26 detect: ML engineer: SIGFPE persisted on cuda randn; swap to numpy noise, try/except per ckpt still TODO. AI engineer: read the exact traceback line before patching (v25 fix covered only CPU).
 - 31 Dec detect OK (p1_detect.md): v10 meet .80-.82 vs flowcx3gn .78; ident .72. ML engineer: candidate list still v10, p1 ckpts unscored; point CANDS at p1abl1h. mathematician: native n=246/5 people CI +-.1, too small. researcher: ident floor .72 meet is the bar; v10 nothing new.
+- 31 Dec 03:00 p1detect4 launched (acc2, v28 QUEUED). mathematician: native n=246 still too small, need >=1000. ML engineer: candidate list was stale; add assert that p1 cands appear in log. researcher: bar is ident meet .717, flowcx3gn .784.
