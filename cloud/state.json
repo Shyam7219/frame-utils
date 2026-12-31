@@ -3,7 +3,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-31 02:48 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1388 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 03:08 UTC 2/eyelock-detect: None -> RUNNING",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
   "31 Dec 03:00 brain: launched 20261231-0300-p1detect4 (acc2 detect on p1abl1h ckpts). On COMPLETE fetch detect.json -> p1_detect.md vs flowcx3gn .784/ident .717. acc1/3/4 quota_out until weekly reset; queue still empty.",
