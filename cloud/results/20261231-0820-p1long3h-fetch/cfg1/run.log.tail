@@ -1,0 +1,40 @@
+    "decomp_rel": {
+     "global_bias": {
+      "rms": 2.19,
+      "share": 0.106
+     },
+     "person_bias": {
+      "rms": 2.07,
+      "share": 0.095
+     },
+     "leakage": {
+      "rms": 2.16,
+      "share": 0.103
+     },
+     "noise": {
+      "rms": 5.62,
+      "share": 0.696
+     },
+     "total_rms": 6.73,
+     "bias_vec": [
+      -0.55,
+      2.12
+     ],
+     "within_person_slope_pitch_yaw": [
+      0.144,
+      0.196
+     ]
+    },
+    "leak_vs_judge_in": {
+     "pitch": {
+      "slope": 0.808,
+      "r": 0.85
+     },
+     "yaw": {
+      "slope": 0.693,
+      "r": 0.84
+     }
+    },
+    "leak_vs_truth": {
+     "pitch": {
+      "slope": 0.1

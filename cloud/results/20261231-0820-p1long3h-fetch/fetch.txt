@@ -1,0 +1,285 @@
+Downloading flow_seed62_best.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.43MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.43MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_best.pt
+Downloading flow_seed62_it1000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.53MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.53MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it1000.pt
+Downloading flow_seed62_it10000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/732k [00:00<?, ?B/s]100%|██████████| 732k/732k [00:00<00:00, 8.07MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it10000.pt
+Downloading flow_seed62_it10500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/732k [00:00<?, ?B/s]100%|██████████| 732k/732k [00:00<00:00, 2.38MB/s]100%|██████████| 732k/732k [00:00<00:00, 2.37MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it10500.pt
+Downloading flow_seed62_it11000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/732k [00:00<?, ?B/s]100%|██████████| 732k/732k [00:00<00:00, 2.31MB/s]100%|██████████| 732k/732k [00:00<00:00, 2.31MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it11000.pt
+Downloading flow_seed62_it1500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.31MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.31MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it1500.pt
+Downloading flow_seed62_it2000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.90MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.89MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it2000.pt
+Downloading flow_seed62_it2500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it2500.pt
+Downloading flow_seed62_it3000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it3000.pt
+Downloading flow_seed62_it3500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.37MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.37MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it3500.pt
+Downloading flow_seed62_it4000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 15.4MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it4000.pt
+Downloading flow_seed62_it4500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.41MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.41MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it4500.pt
+Downloading flow_seed62_it500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.38MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.38MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it500.pt
+Downloading flow_seed62_it5000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.20MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.20MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it5000.pt
+Downloading flow_seed62_it5500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.52MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.52MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it5500.pt
+Downloading flow_seed62_it6000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.33MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.32MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it6000.pt
+Downloading flow_seed62_it6500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 14.9MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it6500.pt
+Downloading flow_seed62_it7000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.40MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.40MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it7000.pt
+Downloading flow_seed62_it7500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.93MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.92MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it7500.pt
+Downloading flow_seed62_it8000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.17MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.17MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it8000.pt
+Downloading flow_seed62_it8500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.30MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.29MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it8500.pt
+Downloading flow_seed62_it9000.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.34MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.34MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it9000.pt
+Downloading flow_seed62_it9500.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 9.33MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_it9500.pt
+Downloading flow_seed62_last.pt to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 15.4MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_last.pt
+Downloading flow_seed62_log.json to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/74.5k [00:00<?, ?B/s]100%|██████████| 74.5k/74.5k [00:00<00:00, 886kB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/flow_seed62_log.json
+Downloading score.json to /tmp/tmp.wEHMSKVHsc/cfg0
+  0%|          | 0.00/426 [00:00<?, ?B/s]100%|██████████| 426/426 [00:00<00:00, 3.62MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score.json
+Downloading run.log to /tmp/tmp.wEHMSKVHsc/cfg0/score_detect
+  0%|          | 0.00/441 [00:00<?, ?B/s]100%|██████████| 441/441 [00:00<00:00, 3.62MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_detect/run.log
+Downloading mpii_per60_pidsp11-p12-p13-p14.pkl to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cache
+  0%|          | 0.00/2.97M [00:00<?, ?B/s] 34%|███▎      | 1.00M/2.97M [00:00<00:00, 3.50MB/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 7.73MB/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 6.89MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cache/mpii_per60_pidsp11-p12-p13-p14.pkl
+Downloading sj40_.pkl to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s] 85%|████████▌ | 1.00M/1.18M [00:00<00:00, 3.13MB/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 3.52MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cache/sj40_.pkl
+Downloading cand.card.json to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified
+  0%|          | 0.00/8.20k [00:00<?, ?B/s]100%|██████████| 8.20k/8.20k [00:00<00:00, 39.5MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cand.card.json
+Downloading cand__mpii.json to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified
+  0%|          | 0.00/150k [00:00<?, ?B/s]100%|██████████| 150k/150k [00:00<00:00, 1.08MB/s]100%|██████████| 150k/150k [00:00<00:00, 1.08MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cand__mpii.json
+Downloading cand__sj40.json to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 1.10MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/cand__sj40.json
+Downloading run.log to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified
+  0%|          | 0.00/7.22k [00:00<?, ?B/s]100%|██████████| 7.22k/7.22k [00:00<00:00, 42.6MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg0/score_unified/run.log
+Downloading flow_seed62_best.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.46MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.45MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_best.pt
+Downloading flow_seed62_it1000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 10.4MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it1000.pt
+Downloading flow_seed62_it10000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/732k [00:00<?, ?B/s]100%|██████████| 732k/732k [00:00<00:00, 6.59MB/s]100%|██████████| 732k/732k [00:00<00:00, 6.59MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it10000.pt
+Downloading flow_seed62_it10500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/732k [00:00<?, ?B/s]100%|██████████| 732k/732k [00:00<00:00, 2.31MB/s]100%|██████████| 732k/732k [00:00<00:00, 2.31MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it10500.pt
+Downloading flow_seed62_it1500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 3.84MB/s]100%|██████████| 731k/731k [00:00<00:00, 3.84MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it1500.pt
+Downloading flow_seed62_it2000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 15.5MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it2000.pt
+Downloading flow_seed62_it2500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.37MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.37MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it2500.pt
+Downloading flow_seed62_it3000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 14.1MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it3000.pt
+Downloading flow_seed62_it3500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.44MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.44MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it3500.pt
+Downloading flow_seed62_it4000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 14.9MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it4000.pt
+Downloading flow_seed62_it4500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.48MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.48MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it4500.pt
+Downloading flow_seed62_it500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.45MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.45MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it500.pt
+Downloading flow_seed62_it5000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 4.60MB/s]100%|██████████| 731k/731k [00:00<00:00, 4.59MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it5000.pt
+Downloading flow_seed62_it5500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.36MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.36MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it5500.pt
+Downloading flow_seed62_it6000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 8.67MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it6000.pt
+Downloading flow_seed62_it6500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.42MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.42MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it6500.pt
+Downloading flow_seed62_it7000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 14.6MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it7000.pt
+Downloading flow_seed62_it7500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.41MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.41MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it7500.pt
+Downloading flow_seed62_it8000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.42MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.41MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it8000.pt
+Downloading flow_seed62_it8500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.15MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.15MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it8500.pt
+Downloading flow_seed62_it9000.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.47MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.47MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it9000.pt
+Downloading flow_seed62_it9500.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.39MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_it9500.pt
+Downloading flow_seed62_last.pt to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 15.1MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_last.pt
+Downloading flow_seed62_log.json to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/71.2k [00:00<?, ?B/s]100%|██████████| 71.2k/71.2k [00:00<00:00, 1.33MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/flow_seed62_log.json
+Downloading score.json to /tmp/tmp.wEHMSKVHsc/cfg1
+  0%|          | 0.00/426 [00:00<?, ?B/s]100%|██████████| 426/426 [00:00<00:00, 3.49MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score.json
+Downloading run.log to /tmp/tmp.wEHMSKVHsc/cfg1/score_detect
+  0%|          | 0.00/441 [00:00<?, ?B/s]100%|██████████| 441/441 [00:00<00:00, 3.74MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_detect/run.log
+Downloading mpii_per60_pidsp11-p12-p13-p14.pkl to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cache
+  0%|          | 0.00/2.97M [00:00<?, ?B/s] 34%|███▎      | 1.00M/2.97M [00:00<00:00, 2.84MB/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 7.17MB/s]100%|██████████| 2.97M/2.97M [00:00<00:00, 6.21MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cache/mpii_per60_pidsp11-p12-p13-p14.pkl
+Downloading sj40_.pkl to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cache
+  0%|          | 0.00/1.18M [00:00<?, ?B/s] 85%|████████▌ | 1.00M/1.18M [00:00<00:00, 2.95MB/s]100%|██████████| 1.18M/1.18M [00:00<00:00, 3.34MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cache/sj40_.pkl
+Downloading cand.card.json to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified
+  0%|          | 0.00/8.19k [00:00<?, ?B/s]100%|██████████| 8.19k/8.19k [00:00<00:00, 38.9MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cand.card.json
+Downloading cand__mpii.json to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified
+  0%|          | 0.00/150k [00:00<?, ?B/s]100%|██████████| 150k/150k [00:00<00:00, 1.11MB/s]100%|██████████| 150k/150k [00:00<00:00, 1.10MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cand__mpii.json
+Downloading cand__sj40.json to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified
+  0%|          | 0.00/91.1k [00:00<?, ?B/s]100%|██████████| 91.1k/91.1k [00:00<00:00, 975kB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/cand__sj40.json
+Downloading run.log to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified
+  0%|          | 0.00/7.22k [00:00<?, ?B/s]100%|██████████| 7.22k/7.22k [00:00<00:00, 40.3MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/cfg1/score_unified/run.log
+Downloading adapters.py to /tmp/tmp.wEHMSKVHsc/root/bench/unified
+  0%|          | 0.00/7.43k [00:00<?, ?B/s]100%|██████████| 7.43k/7.43k [00:00<00:00, 37.0MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/root/bench/unified/adapters.py
+Downloading core.py to /tmp/tmp.wEHMSKVHsc/root/bench/unified
+  0%|          | 0.00/12.0k [00:00<?, ?B/s]100%|██████████| 12.0k/12.0k [00:00<00:00, 5.15MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/root/bench/unified/core.py
+Downloading datasets.py to /tmp/tmp.wEHMSKVHsc/root/bench/unified
+  0%|          | 0.00/11.5k [00:00<?, ?B/s]100%|██████████| 11.5k/11.5k [00:00<00:00, 40.5MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/root/bench/unified/datasets.py
+Downloading scorecard.py to /tmp/tmp.wEHMSKVHsc/root/bench/unified
+  0%|          | 0.00/14.2k [00:00<?, ?B/s]100%|██████████| 14.2k/14.2k [00:00<00:00, 4.15MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/root/bench/unified/scorecard.py
+Downloading common.py to /tmp/tmp.wEHMSKVHsc/root/proto/geowarp
+  0%|          | 0.00/17.1k [00:00<?, ?B/s]100%|██████████| 17.1k/17.1k [00:00<00:00, 2.75MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/root/proto/geowarp/common.py
+Downloading export_onnx.py to /tmp/tmp.wEHMSKVHsc/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 25.6MB/s]
+
+Output file downloaded to /tmp/tmp.wEHMSKVHsc/root/train/export_onnx.py
+Kernel log downloaded to /tmp/tmp.wEHMSKVHsc/eyelock-resynth-p1long3h.log 
