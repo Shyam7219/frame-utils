@@ -103,3 +103,6 @@ best experiments for the next ~12 h (continue best ckpt longer, replicate seeds,
   - <name>.gate.json = the full 9-role gate dict for that launch (same standard as gate_check.py);
   - written so it is still correct if run hours later without you (no dependency on results it cannot see).
 The queue never replaces the live app; promotion still needs Shyam's live test.
+
+## RULE: PERSONAL ONLY (Shyam, 31 Dec)
+All Kaggle hours (GPU and CPU) go to the personal Shyam-only model. No stranger training/scoring/pilots until Shyam resumes it (paused list in state.paused_stranger_actions).
