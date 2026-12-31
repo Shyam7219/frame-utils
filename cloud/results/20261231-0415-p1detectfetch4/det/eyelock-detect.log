@@ -1,0 +1,93 @@
+[{"stream_name":"stdout","time":11.375073942,"data":"pip onnxruntime-gpu 0\n"}
+,{"stream_name":"stdout","time":12.963956797,"data":"pip h5py 0\n"}
+,{"stream_name":"stdout","time":14.518352897,"data":"pip scikit-image 0\n"}
+,{"stream_name":"stdout","time":17.780653608,"data":"pip mediapipe\u003e=0.10.30,\u003c1 0\n"}
+,{"stream_name":"stdout","time":28.674834153,"data":"fresh_noise bypass True\n"}
+,{"stream_name":"stdout","time":45.919111787,"data":"P1 CANDS ['ident=identity', 'flowcx3gn=flow:/kaggle/input/eyelock-eval-cx3/flow_cx3_best.pt:gn', 'p1a0gn=flow:/kaggle/input/eyelock-resynth-p1abl1h/cfg0/flow_seed61_best.pt:gn', 'p1a1gn=flow:/kaggle/input/eyelock-resynth-p1abl1h/cfg1/flow_seed61_best.pt:gn']\n"}
+,{"stream_name":"stderr","time":70.555667292,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":70.555700167,"data":"W0000 00:00:1798685435.613819     113 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.\n"}
+,{"stream_name":"stderr","time":70.975288312,"data":"INFO: Created TensorFlow Lite XNNPACK delegate for CPU.\n"}
+,{"stream_name":"stderr","time":70.979338824,"data":"W0000 00:00:1798685436.037497     116 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stderr","time":71.0038043,"data":"W0000 00:00:1798685436.061976     116 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.\n"}
+,{"stream_name":"stdout","time":88.800096901,"data":"  cache mpii: 0/539\n"}
+,{"stream_name":"stdout","time":98.047385995,"data":"  cache mpii: 50/539\n"}
+,{"stream_name":"stdout","time":107.547524502,"data":"  cache mpii: 100/539\n"}
+,{"stream_name":"stdout","time":117.007240399,"data":"  cache mpii: 150/539\n"}
+,{"stream_name":"stdout","time":126.298753514,"data":"  cache mpii: 200/539\n"}
+,{"stream_name":"stdout","time":135.90839546,"data":"  cache mpii: 250/539\n"}
+,{"stream_name":"stdout","time":145.165393316,"data":"  cache mpii: 300/539\n"}
+,{"stream_name":"stdout","time":154.844641313,"data":"  cache mpii: 350/539\n"}
+,{"stream_name":"stdout","time":164.135829204,"data":"  cache mpii: 400/539\n"}
+,{"stream_name":"stdout","time":173.532221681,"data":"  cache mpii: 450/539\n"}
+,{"stream_name":"stdout","time":182.881211911,"data":"  cache mpii: 500/539\n"}
+,{"stream_name":"stdout","time":217.636520509,"data":"  cache shyam: 0/176\n"}
+,{"stream_name":"stdout","time":219.75457089,"data":"  cache shyam: 50/176\n"}
+,{"stream_name":"stdout","time":221.874120436,"data":"  cache shyam: 100/176\n"}
+,{"stream_name":"stdout","time":223.975339825,"data":"  cache shyam: 150/176\n"}
+,{"stream_name":"stdout","time":232.79405486,"data":"  cache stress: 0/221\n"}
+,{"stream_name":"stdout","time":236.624048229,"data":"  cache stress: 50/221\n"}
+,{"stream_name":"stdout","time":240.502586394,"data":"  cache stress: 100/221\n"}
+,{"stream_name":"stdout","time":244.39806463,"data":"  cache stress: 150/221\n"}
+,{"stream_name":"stdout","time":248.234091894,"data":"  cache stress: 200/221\n"}
+,{"stream_name":"stdout","time":252.108264011,"data":"pools: real 1281, ours_in 1281, calib 125; per src {'col': (840, 840), 'eott': (318, 318), 'mpii': (69, 69), 'shyam': (54, 54)} (206s)\n"}
+,{"stream_name":"stdout","time":252.868465232,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":253.170140677,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 54%|█████▎    | 24.0M/44.7M [00:00\u003c00:00, 251MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 255MB/s]\n"}
+,{"stream_name":"stderr","time":253.233154488,"data":"/kaggle/src/script.py:257: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":253.233184777,"data":"  sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=steps); scaler = torch.cuda.amp.GradScaler(enabled=dev == \"cuda\")\n"}
+,{"stream_name":"stdout","time":327.84239502,"data":"  [C0] AUC {'auc': 0.487, 'lo': 0.467, 'hi': 0.507, 'n': 1218, 'people': 80}  per_src col: 0.475, eott: 0.498, mpii: 0.568, shyam: 0.41  (75s)\n"}
+,{"stream_name":"stdout","time":368.601371346,"data":"  [C0_meet] AUC {'auc': 0.506, 'lo': 0.484, 'hi': 0.531, 'n': 1218, 'people': 80}  per_src col: 0.502, eott: 0.498, mpii: 0.616, shyam: 0.491  (41s)\n"}
+,{"stream_name":"stdout","time":451.679042871,"data":"  [C1] AUC {'auc': 0.502, 'lo': 0.478, 'hi': 0.526, 'n': 1218, 'people': 80}  per_src col: 0.481, eott: 0.502, mpii: 0.632, shyam: 0.626  (77s)\n"}
+,{"stream_name":"stdout","time":491.785466811,"data":"  [C1_meet] AUC {'auc': 0.496, 'lo': 0.473, 'hi': 0.519, 'n': 1218, 'people': 80}  per_src col: 0.495, eott: 0.486, mpii: 0.607, shyam: 0.519  (40s)\n"}
+,{"stream_name":"stdout","time":524.456107835,"data":"  [C2] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (30s)\n"}
+,{"stream_name":"stdout","time":545.736735832,"data":"  [C2_meet] AUC {'auc': 1.0, 'lo': 1.0, 'hi': 1.0, 'n': 636, 'people': 42}  per_src mixed: 1.0  (21s)\n"}
+,{"stream_name":"stdout","time":546.810536357,"data":"  cache video: 0/60\n"}
+,{"stream_name":"stdout","time":555.154727509,"data":"  cache video: 50/60\n"}
+,{"stream_name":"stdout","time":562.188186599,"data":"    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":728.995446376,"data":"  [ident] AUC {'auc': 0.81, 'lo': 0.771, 'hi': 0.845, 'n': 2562, 'people': 81}  per_src col: 0.822, eott: 0.851, mpii: 0.775, shyam: 0.692  (160s)\n"}
+,{"stream_name":"stdout","time":812.011368121,"data":"  [ident_meet] AUC {'auc': 0.717, 'lo': 0.686, 'hi': 0.75, 'n': 2562, 'people': 81}  per_src col: 0.718, eott: 0.743, mpii: 0.714, shyam: 0.618  (83s)\n"}
+,{"stream_name":"stdout","time":837.260397958,"data":"  [ident_native] AUC {'auc': 0.631, 'lo': 0.574, 'hi': 0.722, 'n': 246, 'people': 5}  per_src mpii: 0.604, shyam: 0.78  (12s)\n"}
+,{"stream_name":"stdout","time":846.119678623,"data":"  [ident_native_meet] AUC {'auc': 0.559, 'lo': 0.448, 'hi': 0.648, 'n': 246, 'people': 5}  per_src mpii: 0.502, shyam: 0.688  (9s)\n"}
+,{"stream_name":"stdout","time":849.69293023,"data":"    temporal ident stress/read_still: {'n': 45, 'jit_med_out': 1.43, 'jit_med_in': 1.51, 'jit_p95_out': 9.75, 'jit_p95_in': 9.85, 'flicker_ratio': 0.98, 'flicker_out': 2.97, 'ear_ratio': 1.01, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 7.7}\n"}
+,{"stream_name":"stdout","time":853.466382782,"data":"    temporal ident stress/read_turns: {'n': 45, 'jit_med_out': 2.68, 'jit_med_in': 2.63, 'jit_p95_out': 8.68, 'jit_p95_in': 9.24, 'flicker_ratio': 0.99, 'flicker_out': 4.69, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 9.1}\n"}
+,{"stream_name":"stdout","time":857.138149491,"data":"    temporal ident stress/read_nods: {'n': 45, 'jit_med_out': 2.67, 'jit_med_in': 2.51, 'jit_p95_out': 4.61, 'jit_p95_in': 4.9, 'flicker_ratio': 0.98, 'flicker_out': 4.15, 'ear_ratio': 1.007, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 13.3}\n"}
+,{"stream_name":"stdout","time":860.822416029,"data":"    temporal ident stress/fast_shake: {'n': 45, 'jit_med_out': 2.3, 'jit_med_in': 2.51, 'jit_p95_out': 6.83, 'jit_p95_in': 6.84, 'flicker_ratio': 0.99, 'flicker_out': 4.21, 'ear_ratio': 1.001, 'ear_corr': 1.0, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 11.6}\n"}
+,{"stream_name":"stdout","time":872.349436108,"data":"    temporal ident video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 5.01, 'jit_p95_in': 5.14, 'flicker_ratio': 0.99, 'flicker_out': 1.33, 'ear_ratio': 1.005, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 15.3}\n"}
+,{"stream_name":"stdout","time":876.074200557,"data":"    temporal ident stress/camera_real: {'n': 45, 'jit_med_out': 2.22, 'jit_med_in': 2.51, 'jit_p95_out': 5.38, 'jit_p95_in': 5.41, 'flicker_ratio': 0.98, 'flicker_out': 3.72, 'ear_ratio': 1.002, 'ear_corr': 1.0, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":1061.968352873,"data":"  [flowcx3gn] AUC {'auc': 0.992, 'lo': 0.983, 'hi': 0.998, 'n': 2562, 'people': 81}  per_src col: 1.0, eott: 0.965, mpii: 0.894, shyam: 0.989  (160s)\n"}
+,{"stream_name":"stdout","time":1145.024993286,"data":"  [flowcx3gn_meet] AUC {'auc': 0.801, 'lo': 0.774, 'hi': 0.834, 'n': 2562, 'people': 81}  per_src col: 0.822, eott: 0.821, mpii: 0.664, shyam: 0.86  (83s)\n"}
+,{"stream_name":"stdout","time":1172.008610627,"data":"  [flowcx3gn_native] AUC {'auc': 0.786, 'lo': 0.749, 'hi': 0.908, 'n': 246, 'people': 5}  per_src mpii: 0.828, shyam: 0.923  (12s)\n"}
+,{"stream_name":"stdout","time":1180.65184015,"data":"  [flowcx3gn_native_meet] AUC {'auc': 0.539, 'lo': 0.513, 'hi': 0.68, 'n': 246, 'people': 5}  per_src mpii: 0.594, shyam: 0.525  (9s)\n"}
+,{"stream_name":"stdout","time":1184.921850841,"data":"    temporal flowcx3gn stress/read_still: {'n': 45, 'jit_med_out': 2.01, 'jit_med_in': 1.51, 'jit_p95_out': 9.58, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.047, 'ear_corr': 0.98, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.5}\n"}
+,{"stream_name":"stdout","time":1189.237715303,"data":"    temporal flowcx3gn stress/read_turns: {'n': 45, 'jit_med_out': 2.38, 'jit_med_in': 2.63, 'jit_p95_out': 6.02, 'jit_p95_in': 9.24, 'flicker_ratio': 1.0, 'flicker_out': 4.78, 'ear_ratio': 1.048, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.6}\n"}
+,{"stream_name":"stdout","time":1193.602614073,"data":"    temporal flowcx3gn stress/read_nods: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 2.51, 'jit_p95_out': 4.46, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.25, 'ear_ratio': 1.079, 'ear_corr': 0.77, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 7.2}\n"}
+,{"stream_name":"stdout","time":1197.995919926,"data":"    temporal flowcx3gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.37, 'jit_med_in': 2.51, 'jit_p95_out': 7.61, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.3, 'ear_ratio': 1.039, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 6.4}\n"}
+,{"stream_name":"stdout","time":1209.112030291,"data":"    temporal flowcx3gn video/reading: {'n': 60, 'jit_med_out': 0.82, 'jit_med_in': 0.76, 'jit_p95_out': 4.71, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.063, 'ear_corr': 0.97, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 6.7}\n"}
+,{"stream_name":"stdout","time":1213.479420283,"data":"    temporal flowcx3gn stress/camera_real: {'n': 45, 'jit_med_out': 2.01, 'jit_med_in': 2.51, 'jit_p95_out': 6.89, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.82, 'ear_ratio': 1.05, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.0}\n"}
+,{"stream_name":"stdout","time":1396.194138536,"data":"  [p1a0gn] AUC {'auc': 0.985, 'lo': 0.973, 'hi': 0.995, 'n': 2562, 'people': 81}  per_src col: 0.998, eott: 0.953, mpii: 0.844, shyam: 0.996  (160s)\n"}
+,{"stream_name":"stdout","time":1479.290533258,"data":"  [p1a0gn_meet] AUC {'auc': 0.806, 'lo': 0.777, 'hi': 0.837, 'n': 2562, 'people': 81}  per_src col: 0.814, eott: 0.807, mpii: 0.757, shyam: 0.964  (83s)\n"}
+,{"stream_name":"stdout","time":1506.027717913,"data":"  [p1a0gn_native] AUC {'auc': 0.765, 'lo': 0.725, 'hi': 0.917, 'n': 246, 'people': 5}  per_src mpii: 0.792, shyam: 0.971  (12s)\n"}
+,{"stream_name":"stdout","time":1514.694076487,"data":"  [p1a0gn_native_meet] AUC {'auc': 0.6, 'lo': 0.523, 'hi': 0.686, 'n': 246, 'people': 5}  per_src mpii: 0.575, shyam: 0.703  (9s)\n"}
+,{"stream_name":"stdout","time":1518.822205144,"data":"    temporal p1a0gn stress/read_still: {'n': 45, 'jit_med_out': 1.82, 'jit_med_in': 1.51, 'jit_p95_out': 11.07, 'jit_p95_in': 9.85, 'flicker_ratio': 1.01, 'flicker_out': 3.05, 'ear_ratio': 1.111, 'ear_corr': 0.94, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 3.9}\n"}
+,{"stream_name":"stdout","time":1523.124302493,"data":"    temporal p1a0gn stress/read_turns: {'n': 45, 'jit_med_out': 2.2, 'jit_med_in': 2.63, 'jit_p95_out': 8.16, 'jit_p95_in': 9.24, 'flicker_ratio': 1.01, 'flicker_out': 4.81, 'ear_ratio': 1.126, 'ear_corr': 0.95, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.8}\n"}
+,{"stream_name":"stdout","time":1527.40331886,"data":"    temporal p1a0gn stress/read_nods: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 2.51, 'jit_p95_out': 5.17, 'jit_p95_in': 4.9, 'flicker_ratio': 1.01, 'flicker_out': 4.27, 'ear_ratio': 1.16, 'ear_corr': 0.58, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 4.1}\n"}
+,{"stream_name":"stdout","time":1531.732672319,"data":"    temporal p1a0gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.07, 'jit_med_in': 2.51, 'jit_p95_out': 5.04, 'jit_p95_in': 6.84, 'flicker_ratio': 1.0, 'flicker_out': 4.28, 'ear_ratio': 1.077, 'ear_corr': 0.85, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 5.3}\n"}
+,{"stream_name":"stdout","time":1542.726624745,"data":"    temporal p1a0gn video/reading: {'n': 60, 'jit_med_out': 0.63, 'jit_med_in': 0.76, 'jit_p95_out': 6.05, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.37, 'ear_ratio': 1.092, 'ear_corr': 0.91, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.6}\n"}
+,{"stream_name":"stdout","time":1546.99003586,"data":"    temporal p1a0gn stress/camera_real: {'n': 45, 'jit_med_out': 1.9, 'jit_med_in': 2.51, 'jit_p95_out': 3.79, 'jit_p95_in': 5.41, 'flicker_ratio': 1.0, 'flicker_out': 3.79, 'ear_ratio': 1.146, 'ear_corr': 0.87, 'blinks_out': 0, 'blinks_in': 1, 'aim_out_deg': 8.5}\n"}
+,{"stream_name":"stdout","time":1729.602583944,"data":"  [p1a1gn] AUC {'auc': 0.989, 'lo': 0.98, 'hi': 0.997, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.966, mpii: 0.815, shyam: 1.0  (160s)\n"}
+,{"stream_name":"stdout","time":1812.627775943,"data":"  [p1a1gn_meet] AUC {'auc': 0.829, 'lo': 0.801, 'hi': 0.858, 'n': 2562, 'people': 81}  per_src col: 0.833, eott: 0.844, mpii: 0.856, shyam: 0.983  (83s)\n"}
+,{"stream_name":"stdout","time":1839.519503627,"data":"  [p1a1gn_native] AUC {'auc': 0.819, 'lo': 0.768, 'hi': 0.946, 'n': 246, 'people': 5}  per_src mpii: 0.864, shyam: 0.983  (12s)\n"}
+,{"stream_name":"stdout","time":1848.194057825,"data":"  [p1a1gn_native_meet] AUC {'auc': 0.594, 'lo': 0.557, 'hi': 0.695, 'n': 246, 'people': 5}  per_src mpii: 0.6, shyam: 0.746  (9s)\n"}
+,{"stream_name":"stdout","time":1852.407957096,"data":"    temporal p1a1gn stress/read_still: {'n': 45, 'jit_med_out': 1.62, 'jit_med_in': 1.51, 'jit_p95_out': 11.28, 'jit_p95_in': 9.85, 'flicker_ratio': 1.02, 'flicker_out': 3.08, 'ear_ratio': 1.115, 'ear_corr': 0.92, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 4.2}\n"}
+,{"stream_name":"stdout","time":1856.747262054,"data":"    temporal p1a1gn stress/read_turns: {'n': 45, 'jit_med_out': 2.24, 'jit_med_in': 2.63, 'jit_p95_out': 6.91, 'jit_p95_in': 9.24, 'flicker_ratio': 1.02, 'flicker_out': 4.83, 'ear_ratio': 1.125, 'ear_corr': 0.95, 'blinks_out': 1, 'blinks_in': 1, 'aim_out_deg': 5.0}\n"}
+,{"stream_name":"stdout","time":1861.107005215,"data":"    temporal p1a1gn stress/read_nods: {'n': 45, 'jit_med_out': 1.64, 'jit_med_in': 2.51, 'jit_p95_out': 4.57, 'jit_p95_in': 4.9, 'flicker_ratio': 1.03, 'flicker_out': 4.32, 'ear_ratio': 1.169, 'ear_corr': 0.56, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 4.7}\n"}
+,{"stream_name":"stdout","time":1865.451501195,"data":"    temporal p1a1gn stress/fast_shake: {'n': 45, 'jit_med_out': 1.95, 'jit_med_in': 2.51, 'jit_p95_out': 5.04, 'jit_p95_in': 6.84, 'flicker_ratio': 1.01, 'flicker_out': 4.31, 'ear_ratio': 1.091, 'ear_corr': 0.84, 'blinks_out': 0, 'blinks_in': 0, 'aim_out_deg': 5.3}\n"}
+,{"stream_name":"stdout","time":1876.531236099,"data":"    temporal p1a1gn video/reading: {'n': 60, 'jit_med_out': 0.58, 'jit_med_in': 0.76, 'jit_p95_out': 6.27, 'jit_p95_in': 5.14, 'flicker_ratio': 1.02, 'flicker_out': 1.38, 'ear_ratio': 1.097, 'ear_corr': 0.9, 'blinks_out': 0, 'blinks_in': 1, 'aim_out_deg': 4.4}\n"}
+,{"stream_name":"stdout","time":1880.842436519,"data":"    temporal p1a1gn stress/camera_real: {'n': 45, 'jit_med_out': 1.9, 'jit_med_in': 2.51, 'jit_p95_out': 3.78, 'jit_p95_in': 5.41, 'flicker_ratio': 1.01, 'flicker_out': 3.83, 'ear_ratio': 1.154, 'ear_corr': 0.82, 'blinks_out': 0, 'blinks_in': 1, 'aim_out_deg': 9.1}\n"}
+,{"stream_name":"stdout","time":1880.844669588,"data":"done in 1835s -\u003e /kaggle/working/detect/detect.json\n"}
+,{"stream_name":"stderr","time":1888.469828999,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1888.469858035,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1888.658222662,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1888.658247127,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1889.395683757,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1890.073737097,"data":"[NbConvertApp] Writing 502905 bytes to __results__.html\n"}
+]

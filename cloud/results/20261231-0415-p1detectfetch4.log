@@ -1,0 +1,52 @@
+KUSER2/eyelock-detect has status "KernelWorkerStatus.COMPLETE"
+Downloading export_onnx.py to cloud/results/20261231-0415-p1detectfetch4/det/root/train
+  0%|          | 0.00/3.84k [00:00<?, ?B/s]100%|██████████| 3.84k/3.84k [00:00<00:00, 25.2MB/s]
+
+Output file downloaded to cloud/results/20261231-0415-p1detectfetch4/det/root/train/export_onnx.py
+Kernel log downloaded to cloud/results/20261231-0415-p1detectfetch4/det/eyelock-detect.log 
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cache/mpii_.pkl
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cache/stress_.pkl
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cache/video_.pkl
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cache/shyam_.pkl
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cam_C0.npy
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_ident.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_p1a1gn.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_p1a0gn.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_C1.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_flowcx3gn.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cam_p1a1gn.npy
+cloud/results/20261231-0415-p1detectfetch4/det/detect/sheet_flowcx3gn.jpg
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cam_ident.npy
+cloud/results/20261231-0415-p1detectfetch4/det/detect/cam_flowcx3gn.npy
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_C2.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/sheet_ident.jpg
+cloud/results/20261231-0415-p1detectfetch4/det/detect/oof_C0.npz
+cloud/results/20261231-0415-p1detectfetch4/det/detect/sheet_p1a1gn.jpg
+cloud/results/20261231-0415-p1detectfetch4/det/detect/detect.log
+cloud/results/20261231-0415-p1detectfetch4/det/detect/sheet_p1a0gn.jpg
+,{"stream_name":"stdout","time":1514.694076487,"data":"  [p1a0gn_native_meet] AUC {'auc': 0.6, 'lo': 0.523, 'hi': 0.686, 'n': 246, 'people': 5}  per_src mpii: 0.575, shyam: 0.703  (9s)\n"}
+,{"stream_name":"stdout","time":1518.822205144,"data":"    temporal p1a0gn stress/read_still: {'n': 45, 'jit_med_out': 1.82, 'jit_med_in': 1.51, 'jit_p95_out': 11.07, 'jit_p95_in': 9.85, 'flicker_rati
+,{"stream_name":"stdout","time":1523.124302493,"data":"    temporal p1a0gn stress/read_turns: {'n': 45, 'jit_med_out': 2.2, 'jit_med_in': 2.63, 'jit_p95_out': 8.16, 'jit_p95_in': 9.24, 'flicker_ratio'
+,{"stream_name":"stdout","time":1527.40331886,"data":"    temporal p1a0gn stress/read_nods: {'n': 45, 'jit_med_out': 2.06, 'jit_med_in': 2.51, 'jit_p95_out': 5.17, 'jit_p95_in': 4.9, 'flicker_ratio': 
+,{"stream_name":"stdout","time":1531.732672319,"data":"    temporal p1a0gn stress/fast_shake: {'n': 45, 'jit_med_out': 2.07, 'jit_med_in': 2.51, 'jit_p95_out': 5.04, 'jit_p95_in': 6.84, 'flicker_ratio
+,{"stream_name":"stdout","time":1542.726624745,"data":"    temporal p1a0gn video/reading: {'n': 60, 'jit_med_out': 0.63, 'jit_med_in': 0.76, 'jit_p95_out': 6.05, 'jit_p95_in': 5.14, 'flicker_ratio': 1
+,{"stream_name":"stdout","time":1546.99003586,"data":"    temporal p1a0gn stress/camera_real: {'n': 45, 'jit_med_out': 1.9, 'jit_med_in': 2.51, 'jit_p95_out': 3.79, 'jit_p95_in': 5.41, 'flicker_ratio'
+,{"stream_name":"stdout","time":1729.602583944,"data":"  [p1a1gn] AUC {'auc': 0.989, 'lo': 0.98, 'hi': 0.997, 'n': 2562, 'people': 81}  per_src col: 0.999, eott: 0.966, mpii: 0.815, shyam: 1.0  (160s)
+,{"stream_name":"stdout","time":1812.627775943,"data":"  [p1a1gn_meet] AUC {'auc': 0.829, 'lo': 0.801, 'hi': 0.858, 'n': 2562, 'people': 81}  per_src col: 0.833, eott: 0.844, mpii: 0.856, shyam: 0.983
+,{"stream_name":"stdout","time":1839.519503627,"data":"  [p1a1gn_native] AUC {'auc': 0.819, 'lo': 0.768, 'hi': 0.946, 'n': 246, 'people': 5}  per_src mpii: 0.864, shyam: 0.983  (12s)\n"}
+,{"stream_name":"stdout","time":1848.194057825,"data":"  [p1a1gn_native_meet] AUC {'auc': 0.594, 'lo': 0.557, 'hi': 0.695, 'n': 246, 'people': 5}  per_src mpii: 0.6, shyam: 0.746  (9s)\n"}
+,{"stream_name":"stdout","time":1852.407957096,"data":"    temporal p1a1gn stress/read_still: {'n': 45, 'jit_med_out': 1.62, 'jit_med_in': 1.51, 'jit_p95_out': 11.28, 'jit_p95_in': 9.85, 'flicker_rati
+,{"stream_name":"stdout","time":1856.747262054,"data":"    temporal p1a1gn stress/read_turns: {'n': 45, 'jit_med_out': 2.24, 'jit_med_in': 2.63, 'jit_p95_out': 6.91, 'jit_p95_in': 9.24, 'flicker_ratio
+,{"stream_name":"stdout","time":1861.107005215,"data":"    temporal p1a1gn stress/read_nods: {'n': 45, 'jit_med_out': 1.64, 'jit_med_in': 2.51, 'jit_p95_out': 4.57, 'jit_p95_in': 4.9, 'flicker_ratio':
+,{"stream_name":"stdout","time":1865.451501195,"data":"    temporal p1a1gn stress/fast_shake: {'n': 45, 'jit_med_out': 1.95, 'jit_med_in': 2.51, 'jit_p95_out': 5.04, 'jit_p95_in': 6.84, 'flicker_ratio
+,{"stream_name":"stdout","time":1876.531236099,"data":"    temporal p1a1gn video/reading: {'n': 60, 'jit_med_out': 0.58, 'jit_med_in': 0.76, 'jit_p95_out': 6.27, 'jit_p95_in': 5.14, 'flicker_ratio': 1
+,{"stream_name":"stdout","time":1880.842436519,"data":"    temporal p1a1gn stress/camera_real: {'n': 45, 'jit_med_out': 1.9, 'jit_med_in': 2.51, 'jit_p95_out': 3.78, 'jit_p95_in': 5.41, 'flicker_ratio
+,{"stream_name":"stdout","time":1880.844669588,"data":"done in 1835s -\u003e /kaggle/working/detect/detect.json\n"}
+,{"stream_name":"stderr","time":1888.469828999,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1888.469858035,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1888.658222662,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1888.658247127,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1889.395683757,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1890.073737097,"data":"[NbConvertApp] Writing 502905 bytes to __results__.html\n"}
+]
+exit=0
