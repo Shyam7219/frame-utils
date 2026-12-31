@@ -3,7 +3,7 @@
   "KUSER2/eyelock-resynth-p1long3h"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-31T07:31:50Z",
+ "handled_wake": "2026-12-31 07:33 UTC IDLE HEARTBEAT: 1/8 GPU slots free for 1673 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
   "31 Dec 07:40 UTC (session Claude): GPU quota out on acc1/3/4 but CPU kernels (enable_gpu false) do NOT use GPU quota - use them now, in parallel: (a) acc3 CPU: build_personal (eyelock-shyam-personal, acc2+acc3 have it; spec in personal fine-tune action) -> report.json + patches dataset; (b) acc4 CPU: pipeline_trace with PIPE_FIX=1 and PASTE_MODE=eyeonly variants (n>=40 people, needs eval-code re-upload with core.py+pastefix.py); (c) acc1 CPU: data pilots DIRL downscale / UTMV transform fix / CelebAGaze attach. acc2 GPU after p1long3h: detect with PIPE_FIX=1 PASTE_MODE=eyeonly on v9b0 + p1long3h ckpt (this is the most promising detectability lever since D_MATCH 1h gave meet .81-.83, no gain vs .78). Then personal fine-tune 1h. Also: state.notes must stay a JSON list (was a string -> would crash autopilot). Record each account's quota reset time in state.",
