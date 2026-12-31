@@ -1,11 +1,10 @@
 {
- "watch": [
-  "KUSER2/eyelock-detect"
- ],
+ "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-31 03:08 UTC 2/eyelock-detect: None -> RUNNING",
+ "handled_wake": "2026-12-31 04:10 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1469 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
+  "31 Dec 04:20 brain: p1 detect DONE (p1_detect.md): a0 meet .806, a1 .829 vs flowcx3gn .784 = no gain at 1h. Accts 1/3/4 quota_out until weekly reset; acc2 slots free. Next: 3h P1 run W_ADV .02 w/ ADV selection from it300 (needs fresh gate), runner jobs must be errexit-safe.",
   "31 Dec 03:00 brain: launched 20261231-0300-p1detect4 (acc2 detect on p1abl1h ckpts). On COMPLETE fetch detect.json -> p1_detect.md vs flowcx3gn .784/ident .717. acc1/3/4 quota_out until weekly reset; queue still empty.",
   "31 Dec 02:40 brain: detect OK but scored v10 (see logs/research_r11/p1_detect.md), NOT p1 ckpts. Next: fetch p1abl1h ckpts (KUSER2/eyelock-resynth p1abl1h cfg0/1 best.pt) into eval dataset, point kernel_detect CANDS at them, rerun on acc2 with gate; acc3/4 quota_out until weekly reset. Queue still empty.",
   "31 Dec 02:15 brain: v26 detect ERROR (SIGFPE cuda randn line 106); numpy noise everywhere; relaunched job 20261231-0215-p1detect3 (acc2). On COMPLETE fetch detect.json -> logs/research_r11/p1_detect.md vs .84.",

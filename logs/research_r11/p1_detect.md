@@ -1,7 +1,9 @@
-# Detect kernel (acc2, job 20261231-0230) - first complete run after SIGFPE fix (numpy noise)
-Controls OK: real-vs-real raw .487 [.467,.507], meet .506; identity pipeline raw .502, meet .496 (n=1218, 80 people); col-vs-eott 1.0 (source shortcut, expected).
-Ident (edit-path, no gaze change): raw .81, meet .717. flowcx3gn raw .992, meet .784 [.75,.82].
-v10a0..c1 meet AUC .80-.82 (CI ~.78-.85), raw .97-.99; native-res meet .53-.62 (n=246, 5 people, CI wide).
-Temporal: flicker ratio 1.00-1.02, blink counts match, ear_ratio 1.06-1.15 (eye width drift), jitter ~ input.
-NOT proven: the kernel scored the OLD candidate list (v10, flowcx3gn). P1 ckpts (p1a0/p1a1, D_MATCH) were NOT scored: candidate list in kernel_detect not pointed at p1abl1h outputs.
-Takeaway: no v10 variant beats flowcx3gn (.784); edit path itself (ident) leaves .72 meet AUC, so paste/pipeline is the floor to beat.
+# P1 (D_MATCH, p1abl1h 1h ablation) detector scores, acc2 job 20261231-0415 (kernel eyelock-detect v28)
+Controls (earlier run): real-vs-real raw .487, meet .506; identity raw .81 / meet .717 (n=2562, 81 people).
+| ckpt | raw AUC [CI] | meet AUC [CI] | native-meet (n=246, 5 ppl) |
+| p1a0gn (W_ADV .02) | .985 [.973,.995] | .806 [.777,.837] | .60 [.52,.69] |
+| p1a1gn (W_ADV .05) | .989 [.980,.997] | .829 [.801,.858] | .594 [.56,.70] |
+| flowcx3gn (prev best) | .992 | .784 [.75,.82] | - |
+Verdict: P1 does NOT beat flowcx3gn on meet AUC (a0 .806, a1 .829 vs .784; CIs overlap, a1 worse). Raw still ~.99. Floor = identity pipeline .717.
+Not proven: 1h ablation only, best-ckpt (optimistic), no gaze score here. Hypothesis "D_MATCH lowers meet AUC" not supported at 1h.
+Infra note: runner aborts all jobs if one job script exits non-zero (set -e on subshell); write jobs errexit-safe (set +e; exit 0).

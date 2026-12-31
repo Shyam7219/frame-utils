@@ -298,3 +298,14 @@
 - 31 Dec v26 detect: ML engineer: SIGFPE persisted on cuda randn; swap to numpy noise, try/except per ckpt still TODO. AI engineer: read the exact traceback line before patching (v25 fix covered only CPU).
 - 31 Dec detect OK (p1_detect.md): v10 meet .80-.82 vs flowcx3gn .78; ident .72. ML engineer: candidate list still v10, p1 ckpts unscored; point CANDS at p1abl1h. mathematician: native n=246/5 people CI +-.1, too small. researcher: ident floor .72 meet is the bar; v10 nothing new.
 - 31 Dec 03:00 p1detect4 launched (acc2, v28 QUEUED). mathematician: native n=246 still too small, need >=1000. ML engineer: candidate list was stale; add assert that p1 cands appear in log. researcher: bar is ident meet .717, flowcx3gn .784.
+
+## 31 Dec 04:20 P1 detect result
+- mathematician: meet CIs overlap flowcx3gn (.784 vs .806/.829); need n>2562 or paired bootstrap to call a difference.
+- architect: unchanged pipeline, no cost impact.
+- AI trainer: 1h/900 it too short, ADV selection starts it1000>900; run 3h with W_ADV .02, expect meet <.78.
+- AI scientist: raw .99 means the cue is not removed; target raw cue (e.g. blend-seam/texture) not just meet.
+- data scientist: native-meet n=246 / 5 people too small; add 20 held-out people.
+- AI engineer: runner dies on any failing job script; use set +e; exit 0.
+- ML engineer: smoke already done; no new code.
+- researcher: p1 vs flowcx3gn vs ident floor .717: gap .07-.11 to floor.
+- scientist: claim only "no improvement at 1h"; nothing proven about long runs.
