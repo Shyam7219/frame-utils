@@ -76,18 +76,18 @@
   "31 Dec 07:35 brain: heartbeat ack. p1long3h running on acc2; acc1/3/4 quota_out. CPU next_actions (build_personal, PIPE_FIX trace, pilots) need kernel code not yet in repo (no build_personal script, no pastefix upload); needs an interactive session to write them. Shyam already emailed 30 Dec 21:30; no new email."
  ],
  "gate": {
-  "mathematician": "PASS: ADV_START 300+RAMP 700 so selection starts it1000; 3h gives >>1000 its (900-it 1h run never selected); cfg1 only changes D_LR 1e-4->5e-5, W_ADV both .02; detect n>=1000 pairs planned",
-  "architect": "PASS: train-only change, proto/r14_resynth driver unchanged (grep D_MATCH count saved to dmatch_count.txt); live path stays <=33 ms, ONNX export untouched, no new dep",
-  "AI trainer/tuner": "PASS: INIT_CKPT flow_v9b0_best.pt, R1_GAMMA 1, D_LR 1e-4/5e-5 vs p1abl1h SELFTEST finite & balanced; best-ckpt chosen by ADV val score (it>=1000), not test",
-  "AI scientist": "PASS: targets measured meet-codec cue (p1abl1h meet .806/.829 vs flowcx3gn .784, ident floor .717); refuted if 3h meet AUC stays >=.80",
-  "data scientist": "PASS: md5(pid)%5==0 people eval-only, D_MATCH balanced matched real/edited; EXTRA_DS eval-bundle/columbia/eott/cx9 same as p1abl1h, mpii+sj40 held out",
-  "AI engineer": "PASS: job copies p1abl1h job (log 20261230-1835 push OK) with seed 62 HOURS 3 RUN names p1long3h; set +e/exit 0; proof of new path: dmatch_count>0 and score.json in-kernel",
-  "ML engineer": "PASS: smoke skipped legitimately: train_resynth.py byte-identical to the 30 Dec smoke+1h ablation, only HOURS 1->3, seed 61->62, D_LR cfg1 env values changed",
-  "researcher": "PASS: compare vs flowcx3gn .784 meet, ident .717, p1abl1h .806/.829 raw .99; hypothesis: longer ADV selection lowers meet AUC; refute if >=.80; ckpt reported as best-ckpt optimistic",
-  "scientist": "PASS: claim limited to 1h no gain (CIs overlap, native n=246); nothing proven on long runs; 3h run tests only the schedule hypothesis, 2 seeds-configs n=1 each"
+  "mathematician": "PASS: detect n>=1000 pairs per cand (same detect.py settings as p1detect4 .806/.829 run), AUC bootstrap CI; compares p1long3h cfg0/cfg1 vs flowcx3gn .784 and ident .717",
+  "architect": "PASS: eval-only kernel, live path untouched (<=33 ms/frame, ONNX export unchanged); p1long3h ckpts are 731 KB flow nets, no new dependency",
+  "AI trainer/tuner": "PASS: no training here; ckpts are flow_seed62_best.pt chosen by ADV val (it>=1000) in-kernel, not test; in-kernel gaze mpii 6.38/6.01 sj40 5.49/5.52 vs before 12.12/12.46 (finite, no collapse)",
+  "AI scientist": "PASS: tests meet-codec cue hypothesis after 3h ADV schedule; refuted if meet AUC stays >=.80 (p1abl1h 1h was .806/.829); serves AUC->0.5 goal",
+  "data scientist": "PASS: detect eval uses held-out people (mpii p11-p14, columbia id%5==0, sj40), same split as score.json heldout_def; real/edited matched as in p1detect4",
+  "AI engineer": "PASS: in-kernel score.json had error_detect No such file score_detect/detect.json (read from fetched score.json), so detect re-run externally; edit: _P1 prefers p1long3h ckpts, kernel_sources switched to p1long3h; path check via P1 CANDS print in log",
+  "ML engineer": "PASS: smoke skipped legitimately: detect.py differs only in ckpt filter (1 line), metadata kernel_sources swapped; same eval code that ran OK on 31 Dec p1detect4",
+  "researcher": "PASS: baselines flowcx3gn .784, ident .717, p1abl1h .806/.829 raw .99; ckpts reported as best-ckpt optimistic; 2 configs n=1 each, no seed replication yet",
+  "scientist": "PASS: no claim yet; only gaze 5.5-6.4 deg shown (not 3 deg floor, CI 4.7-7.4); detect AUC unknown until this run completes"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261231-0510-p1long3h",
+ "gate_job": "20261231-0830-p1long3h-detect",
  "quota_out": [
   1,
   3,

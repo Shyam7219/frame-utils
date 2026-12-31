@@ -66,7 +66,7 @@ _V4 = _CXG("flow_v10*_best.pt")   # v4 candidates (dataset eyelock-eval-cx6, v6 
 if _V4: CANDS = ["ident=identity"] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3[:1]] + [f"{os.path.basename(q)[5:-8]}gn=flow:{q}:gn" for q in _V4]
 if KAG and _CX3 and not _V4 and "DET_CANDS" not in os.environ:   # r11 full-res check: v3 patch-scale vs v3 full-res single remap (twin shares the ckpt)
     CANDS = ["ident=identity", f"flowcx3gn=flow:{_CX3[0]}:gn", f"flowcx3gn_fr=frflow:{_CX3[0]}:gn"]
-_P1 = [q for q in _CXG("*best.pt") if "p1abl1h" in q]   # p1 D_MATCH ablation ckpts (kernel_sources eyelock-resynth-p1abl1h): ident + v3 ref + p1 cfgs
+_P1 = [q for q in _CXG("*best.pt") if "p1long3h" in q] or [q for q in _CXG("*best.pt") if "p1abl1h" in q]   # p1 D_MATCH ablation ckpts (kernel_sources eyelock-resynth-p1abl1h): ident + v3 ref + p1 cfgs
 if _P1 and "DET_CANDS" not in os.environ: CANDS = ["ident=identity"] + [f"flowcx3gn=flow:{q}:gn" for q in _CX3[:1]] + [f"p1a{i}gn=flow:{q}:gn" for i, q in enumerate(_P1)]; print("P1 CANDS", CANDS, flush=True)
 LOG = open(os.path.join(OUT, "detect.log"), "a")
 
