@@ -1,7 +1,7 @@
 {
  "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-31 11:38 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1917 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 12:18 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1958 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "p1long3h trained (gaze mpii 6.4/6.0, sj40 5.5; in-kernel detect failed); detect rerun launched on acc2",
  "next_actions": [
   "PERSONAL ONLY (Shyam 31 Dec): Kaggle GPU AND CPU hours are for the personal (Shyam-only) model ONLY. Do NOT launch, score or fetch any stranger work (v1x/p1/q1x ablations, sj/mpii scoring, data pilots, avatars, pipeline_trace on strangers). Stranger actions moved to state.paused_stranger_actions - resume only when Shyam says. Detector/pipeline tests run on Shyam's own frames only. Autopilot queue: only personal jobs.",
@@ -17,7 +17,8 @@
   "31 Dec 0940 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out, acc2 idle, p1long3h detect unscored). Shyam already emailed today; no new email.",
   "31 Dec 1020 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). Shyam already emailed today; no new email.",
   "31 Dec 1100 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email.",
-  "31 Dec 1138 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email."
+  "31 Dec 1138 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email.",
+  "31 Dec 1218 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email."
  ],
  "gate": {
   "mathematician": "PASS: detect n>=1000 pairs per cand (same detect.py settings as p1detect4 .806/.829 run), AUC bootstrap CI; compares p1long3h cfg0/cfg1 vs flowcx3gn .784 and ident .717",
