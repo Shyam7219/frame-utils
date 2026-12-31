@@ -1,7 +1,7 @@
 {
  "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-31 15:01 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 2121 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 15:41 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 2161 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "p1long3h trained (gaze mpii 6.4/6.0, sj40 5.5; in-kernel detect failed); detect rerun launched on acc2",
  "next_actions": [
   "PERSONAL ONLY (Shyam 31 Dec): Kaggle GPU AND CPU hours are for the personal (Shyam-only) model ONLY. Do NOT launch, score or fetch any stranger work (v1x/p1/q1x ablations, sj/mpii scoring, data pilots, avatars, pipeline_trace on strangers). Stranger actions moved to state.paused_stranger_actions - resume only when Shyam says. Detector/pipeline tests run on Shyam's own frames only. Autopilot queue: only personal jobs.",
@@ -22,7 +22,8 @@
   "31 Dec 1259 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email.",
   "31 Dec 1339 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email.",
   "31 Dec 1420 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out). No new email.",
-  "31 Dec 1501 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out); p1detect rerun on acc2 was queued 2210 run. No new email."
+  "31 Dec 1501 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out); p1detect rerun on acc2 was queued 2210 run. No new email.",
+  "31 Dec 1541 brain: heartbeat ack; same blocker (build_personal + personal fine-tune driver unwritten, acc1/3/4 quota out); p1detect rerun on acc2 still queued/running. No new email."
  ],
  "gate": {
   "mathematician": "PASS: detect n>=1000 pairs per cand (same detect.py settings as p1detect4 .806/.829 run), AUC bootstrap CI; compares p1long3h cfg0/cfg1 vs flowcx3gn .784 and ident .717",
