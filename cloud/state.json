@@ -3,7 +3,7 @@
   "KUSER2/eyelock-resynth-p1long3h"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-31 05:31 UTC IDLE HEARTBEAT: 1/8 GPU slots free for 1551 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 06:12 UTC IDLE HEARTBEAT: 1/8 GPU slots free for 1592 min (per-acc active {1: 0, 2: 1, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
   "31 Dec 05:10 brain: launched 20261231-0510-p1long3h (acc2, 3h, W_ADV .02 D_LR 1e-4/5e-5, in-kernel score). On COMPLETE fetch score.json, run detect (n>=1000) vs flowcx3gn .784 / ident .717. acc1/3/4 quota_out until weekly reset.",
