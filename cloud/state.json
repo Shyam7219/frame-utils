@@ -3,7 +3,7 @@
   "KUSER2/eyelock-detect"
  ],
  "wake_at": null,
- "handled_wake": "2026-12-31 08:14 UTC 2/eyelock-resynth-p1long3h: RUNNING -> COMPLETE; IDLE HEARTBEAT: 2/8 GPU slots free for 1714 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 08:34 UTC 2/eyelock-detect: None -> RUNNING",
  "phase": "p1long3h trained (gaze mpii 6.4/6.0, sj40 5.5; in-kernel detect failed); detect rerun launched on acc2",
  "next_actions": [
   "31 Dec 07:40 UTC (session Claude): GPU quota out on acc1/3/4 but CPU kernels (enable_gpu false) do NOT use GPU quota - use them now, in parallel: (a) acc3 CPU: build_personal (eyelock-shyam-personal, acc2+acc3 have it; spec in personal fine-tune action) -> report.json + patches dataset; (b) acc4 CPU: pipeline_trace with PIPE_FIX=1 and PASTE_MODE=eyeonly variants (n>=40 people, needs eval-code re-upload with core.py+pastefix.py); (c) acc1 CPU: data pilots DIRL downscale / UTMV transform fix / CelebAGaze attach. acc2 GPU after p1long3h: detect with PIPE_FIX=1 PASTE_MODE=eyeonly on v9b0 + p1long3h ckpt (this is the most promising detectability lever since D_MATCH 1h gave meet .81-.83, no gain vs .78). Then personal fine-tune 1h. Also: state.notes must stay a JSON list (was a string -> would crash autopilot). Record each account's quota reset time in state.",
