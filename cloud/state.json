@@ -1,7 +1,7 @@
 {
  "watch": [],
  "wake_at": null,
- "handled_wake": "2026-12-31 20:26 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 2446 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 21:07 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 2487 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "p1long3h trained (gaze mpii 6.4/6.0, sj40 5.5; in-kernel detect failed); detect rerun launched on acc2",
  "next_actions": [
   "PERSONAL ONLY (Shyam 31 Dec): Kaggle GPU AND CPU hours are for the personal (Shyam-only) model ONLY. Do NOT launch, score or fetch any stranger work (v1x/p1/q1x ablations, sj/mpii scoring, data pilots, avatars, pipeline_trace on strangers). Stranger actions moved to state.paused_stranger_actions - resume only when Shyam says. Detector/pipeline tests run on Shyam's own frames only. Autopilot queue: only personal jobs.",
