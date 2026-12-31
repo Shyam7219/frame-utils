@@ -309,3 +309,14 @@
 - ML engineer: smoke already done; no new code.
 - researcher: p1 vs flowcx3gn vs ident floor .717: gap .07-.11 to floor.
 - scientist: claim only "no improvement at 1h"; nothing proven about long runs.
+
+## 31 Dec 05:10 p1long3h launch
+- mathematician: 3h gives ~10x more selectable its than 1h; still n=1 seed per cfg.
+- architect: no change.
+- AI trainer: cfg1 halves D_LR to test D dominance; expect meet < .78.
+- AI scientist: raw .99 unaddressed; next target raw cue.
+- data scientist: add >=20 held-out people for native meet.
+- AI engineer: acc2 idle 25 h was a gap; keep queue fed.
+- ML engineer: only env/hours changed.
+- researcher: bar ident .717.
+- scientist: no claim until detect done.

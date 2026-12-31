@@ -1,9 +1,12 @@
 {
- "watch": [],
+ "watch": [
+  "KUSER2/eyelock-resynth-p1long3h"
+ ],
  "wake_at": null,
- "handled_wake": "2026-12-31 04:10 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1469 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2026-12-31 04:50 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 1510 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
+  "31 Dec 05:10 brain: launched 20261231-0510-p1long3h (acc2, 3h, W_ADV .02 D_LR 1e-4/5e-5, in-kernel score). On COMPLETE fetch score.json, run detect (n>=1000) vs flowcx3gn .784 / ident .717. acc1/3/4 quota_out until weekly reset.",
   "31 Dec 04:20 brain: p1 detect DONE (p1_detect.md): a0 meet .806, a1 .829 vs flowcx3gn .784 = no gain at 1h. Accts 1/3/4 quota_out until weekly reset; acc2 slots free. Next: 3h P1 run W_ADV .02 w/ ADV selection from it300 (needs fresh gate), runner jobs must be errexit-safe.",
   "31 Dec 03:00 brain: launched 20261231-0300-p1detect4 (acc2 detect on p1abl1h ckpts). On COMPLETE fetch detect.json -> p1_detect.md vs flowcx3gn .784/ident .717. acc1/3/4 quota_out until weekly reset; queue still empty.",
   "31 Dec 02:40 brain: detect OK but scored v10 (see logs/research_r11/p1_detect.md), NOT p1 ckpts. Next: fetch p1abl1h ckpts (KUSER2/eyelock-resynth p1abl1h cfg0/1 best.pt) into eval dataset, point kernel_detect CANDS at them, rerun on acc2 with gate; acc3/4 quota_out until weekly reset. Queue still empty.",
@@ -69,18 +72,18 @@
  ],
  "notes": "shrink needed).', 'v5smoke COMPLETE ok: no NaN, D balanced (d_real~.5/d_fake~.3-.4), gaze 3.1-3.7deg, spec loss 0.37 present in cfg1. Waiting on eyelock-detect (acc2 QUEUED) + unified-eval to score v4 before choosing v5 base; full v5 needs cgpairs dataset on accs 1/3/4.', '28 Dec v5 unified-eval (mean abs gaze deg, mpii/sj40): flow3gn 5.61/6.47, flowcx3gn 6.24/6.06, v5a0 5.65/5.77, v5a1 5.81/6.06, v5b0 5.66/6.06, v5b1 5.76/6.44, v5c0 5.31/6.30, v5c1 6.07/6.03; before 11.76/12.46. No v5 ckpt reaches 3deg or clearly beats v3 (CIs ~+-0.3 frames). detect.json holds only ident/flowcx3gn(.786 meet)/fr(.789), v5 ckpts NOT detector-scored. Best-ckpt picks are optimistic.', '28 Dec TPU: 7 API variants (incl. Kaggle #1197 recipe, CLI 2.2.6) all ran on CPU, TPU quota 0.00h. Opened github.com/Kaggle/kaggle-cli/issues/1294. On daily run: curl -s https://api.github.com/repos/Kaggle/kaggle-cli/issues/1294/comments ; if a Kaggle staff reply gives a recipe, test it (gate!) and email user. NEVER automate the Kaggle web UI (ToS, ban risk).', '28 Dec v6 per-cfg (refetch 1640): W_SPEC 1 (cfg1) HURTS everywhere: sharp .29-.35 vs .44, eye width 1.8-2.1% vs 1.0-1.1%, probe meet .77-.78 vs .70-.74 -> drop W_SPEC. Earlier v6 table = cfg0 for a,c (the good ones), cfg1 for b. v6b cfg0 has NO log (crashed? check). v7a init = v6c cfg0 best = correct choice.', '28 Dec pilot CelebAGaze: kernel COMPLETE but blocked (\"eyelock-celebagaze dataset not attached\"); needs dataset attach in kernel metadata then rerun. eyelock-detect + unified-eval now RUNNING on acc2.', '28 Dec v6 unified-eval fetched: no v6 ckpt beats v3 on gaze (see logs/research_r11/v6_unified_eval.md). Waiting on v6d/e/f + v7a/b/c.', '29 Dec v6d/e/f training COMPLETE (12k it, ~3h, 6 cfgs, logs in cloud/results/20261229-2100-v6out/, ckpts best.pt/it*.pt only on Kaggle kernel outputs, no NaN). Not yet scored: need ckpt->dataset + unified-eval/detect on acc2 (needs gate_job + 9-role gate). v7a/b/c still watched.', '29 Dec 19:45 wake: v10a RUNNING, eval3 QUEUED; no results. acc1/acc4 still idle: v10b needs 7 dataset copies to acc4 + feathered paste-back code (not in train_resynth.py) + smoke; PIPELINE TRACE script unwritten. Do these on next wake.', '30 Dec 05:05 brain: idle heartbeat blocked on v10 detect rerun (acc2 RUNNING since 05:01); emailed Shyam. Launch acc3 long run on its COMPLETE.', '30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok).', '30 Dec 07:24 UTC AUTOPILOT launched queued job q13b-acc3 on acc3 (brain silent, slots idle)', '30 Dec 07:45 UTC AUTOPILOT launched queued job q13c-acc4 on acc4 (brain silent, slots idle)', '30 Dec 08:06 UTC AUTOPILOT launched queued job q13a-acc2 on acc2 (brain silent, slots idle)'] | 30 Dec 18:00 wake: user spec for personal fine-tune seen; smoke still QUEUED acc2, ablations and build_personal remain next_actions, nothing launched. | 30 Dec 21:30 brain: idle heartbeat; quota out acc1/3/4, acc2 idle. Emailed Shyam blocker. TODO: wire p1abl1h ckpts into detect rerun on acc2, refill cloud/queue.",
  "gate": {
-  "mathematician": "PASS: eval-only rerun; detect uses NB=1000 pairs x NF=5 folds x EP=6 (same as v9 .84 meet AUC) so CIs comparable; no new loss scales",
-  "architect": "PASS: only candidate discovery added (2 extra flow cands, 2 lines in detect.py); ast.parse OK; live path <=33 ms and ONNX export untouched",
-  "trainer": "PASS: no training in this job; reuses flow_seed61_best.pt (val-selected after it1000) from p1abl1h cfg0/cfg1, no ckpt picked on test",
-  "ai scientist": "PASS: tests hypothesis D_MATCH (W_ADV .02/.05) lowers meet-codec AUC below v9 0.84; refuted if p1a0/p1a1 meet AUC >=0.84 or raw AUC >0.9",
-  "data scientist": "PASS: detect.py uses person-disjoint eval splits (md5(pid)%5==0 eval-only) and matched real/edited from columbia+eott datasets, unchanged code",
-  "ai engineer": "PASS: detect.py py_compile OK; added _P1 glob (best.pt under p1abl1h kernel source, 3 lines) so CANDS prints 'P1 CANDS' in log; proof = detect.json gains p1a0gn/p1a1gn keys, old v10 list no longer used",
-  "ml engineer": "PASS: skip smoke: only candidate-list change, SIGFPE fix (numpy noise) already ran clean to completion in job 0230 (controls ident .502 raw); eval-only, no training logic touched",
-  "researcher": "PASS: tests D_MATCH (W_ADV .02/.05); refuted if p1a meet AUC >= .78 (flowcx3gn) or raw >.9; floor is ident meet .717 not .5; controls rerun for comparability",
-  "scientist": "PASS: job 0230 scored only v10, so p1 detector AUC is still NOT measured (0 numbers); no claim until p1a0/p1a1 meet AUC with CI are read; best-ckpt selection stays optimistic"
+  "mathematician": "PASS: ADV_START 300+RAMP 700 so selection starts it1000; 3h gives >>1000 its (900-it 1h run never selected); cfg1 only changes D_LR 1e-4->5e-5, W_ADV both .02; detect n>=1000 pairs planned",
+  "architect": "PASS: train-only change, proto/r14_resynth driver unchanged (grep D_MATCH count saved to dmatch_count.txt); live path stays <=33 ms, ONNX export untouched, no new dep",
+  "AI trainer/tuner": "PASS: INIT_CKPT flow_v9b0_best.pt, R1_GAMMA 1, D_LR 1e-4/5e-5 vs p1abl1h SELFTEST finite & balanced; best-ckpt chosen by ADV val score (it>=1000), not test",
+  "AI scientist": "PASS: targets measured meet-codec cue (p1abl1h meet .806/.829 vs flowcx3gn .784, ident floor .717); refuted if 3h meet AUC stays >=.80",
+  "data scientist": "PASS: md5(pid)%5==0 people eval-only, D_MATCH balanced matched real/edited; EXTRA_DS eval-bundle/columbia/eott/cx9 same as p1abl1h, mpii+sj40 held out",
+  "AI engineer": "PASS: job copies p1abl1h job (log 20261230-1835 push OK) with seed 62 HOURS 3 RUN names p1long3h; set +e/exit 0; proof of new path: dmatch_count>0 and score.json in-kernel",
+  "ML engineer": "PASS: smoke skipped legitimately: train_resynth.py byte-identical to the 30 Dec smoke+1h ablation, only HOURS 1->3, seed 61->62, D_LR cfg1 env values changed",
+  "researcher": "PASS: compare vs flowcx3gn .784 meet, ident .717, p1abl1h .806/.829 raw .99; hypothesis: longer ADV selection lowers meet AUC; refute if >=.80; ckpt reported as best-ckpt optimistic",
+  "scientist": "PASS: claim limited to 1h no gain (CIs overlap, native n=246); nothing proven on long runs; 3h run tests only the schedule hypothesis, 2 seeds-configs n=1 each"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261231-0300-p1detect4",
+ "gate_job": "20261231-0510-p1long3h",
  "quota_out": [
   1,
   3,
