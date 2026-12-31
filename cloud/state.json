@@ -1,9 +1,12 @@
 {
- "watch": [],
+ "watch": [
+  "KUSER2/eyelock-detect"
+ ],
  "wake_at": null,
  "handled_wake": "2026-12-31 02:27 UTC 2/eyelock-detect: RUNNING -> COMPLETE",
  "phase": "30 Dec 18:35: P1 smoke OK (D_MATCH runs, finite, balanced; no best.pt only because ADV selection starts it1000 > 900 smoke its). Launched 1h ablation acc2 (W_ADV .02/.05). acc3/4 ablations blocked: cx9 must be copied to acc3/4",
  "next_actions": [
+  "31 Dec 03:00 brain: launched 20261231-0300-p1detect4 (acc2 detect on p1abl1h ckpts). On COMPLETE fetch detect.json -> p1_detect.md vs flowcx3gn .784/ident .717. acc1/3/4 quota_out until weekly reset; queue still empty.",
   "31 Dec 02:40 brain: detect OK but scored v10 (see logs/research_r11/p1_detect.md), NOT p1 ckpts. Next: fetch p1abl1h ckpts (KUSER2/eyelock-resynth p1abl1h cfg0/1 best.pt) into eval dataset, point kernel_detect CANDS at them, rerun on acc2 with gate; acc3/4 quota_out until weekly reset. Queue still empty.",
   "31 Dec 02:15 brain: v26 detect ERROR (SIGFPE cuda randn line 106); numpy noise everywhere; relaunched job 20261231-0215-p1detect3 (acc2). On COMPLETE fetch detect.json -> logs/research_r11/p1_detect.md vs .84.",
   "31 Dec 00:50 brain: detect kernel acc2 ERROR again: SIGFPE in train_flow.py fresh_noise/_rn line 106 (torch.randn CPU) via adapters.py:115 -> kernel's train_flow.py copy (eval-code dataset) is still the OLD one; numpy-noise fix not in the attached dataset. FIX: re-version eval-code dataset (acc2) with patched train_flow.py in same job, then relaunch eyelock-detect.",
@@ -72,13 +75,13 @@
   "trainer": "PASS: no training in this job; reuses flow_seed61_best.pt (val-selected after it1000) from p1abl1h cfg0/cfg1, no ckpt picked on test",
   "ai scientist": "PASS: tests hypothesis D_MATCH (W_ADV .02/.05) lowers meet-codec AUC below v9 0.84; refuted if p1a0/p1a1 meet AUC >=0.84 or raw AUC >0.9",
   "data scientist": "PASS: detect.py uses person-disjoint eval splits (md5(pid)%5==0 eval-only) and matched real/edited from columbia+eott datasets, unchanged code",
-  "ai engineer": "PASS: v26 log (cloud/results/20261231-0150-detect-err3) shows SIGFPE at train_flow.py line 106 = cuda torch.randn branch of _rn, so fix v25 was applied but insufficient; now numpy noise .to(device) for all; py_compile OK; proof = detect.json gains p1a entries",
-  "ml engineer": "PASS: one-line RNG source change (3 lines diff) in eval path; v26 reached ~964 s so controls ran; smoke skipped: no training logic changed, but training also uses _rn on cuda -> numpy adds CPU->GPU copy, small",
-  "researcher": "PASS: same hypothesis (p1 D_MATCH W_ADV .02/.05 lowers meet AUC below v9 .84; refuted if >=.84); controls repeat C0/C1/ident for comparability",
-  "scientist": "PASS: detect AUC for p1a still NOT measured; v26 failed twice at noise gen; no claim made"
+  "ai engineer": "PASS: detect.py py_compile OK; added _P1 glob (best.pt under p1abl1h kernel source, 3 lines) so CANDS prints 'P1 CANDS' in log; proof = detect.json gains p1a0gn/p1a1gn keys, old v10 list no longer used",
+  "ml engineer": "PASS: skip smoke: only candidate-list change, SIGFPE fix (numpy noise) already ran clean to completion in job 0230 (controls ident .502 raw); eval-only, no training logic touched",
+  "researcher": "PASS: tests D_MATCH (W_ADV .02/.05); refuted if p1a meet AUC >= .78 (flowcx3gn) or raw >.9; floor is ident meet .717 not .5; controls rerun for comparability",
+  "scientist": "PASS: job 0230 scored only v10, so p1 detector AUC is still NOT measured (0 numbers); no claim until p1a0/p1a1 meet AUC with CI are read; best-ckpt selection stays optimistic"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20261231-0215-p1detect3",
+ "gate_job": "20261231-0300-p1detect4",
  "quota_out": [
   1,
   3,
