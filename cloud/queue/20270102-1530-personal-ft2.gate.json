@@ -1,0 +1,11 @@
+{
+ "mathematician": "PASS: labels = estimator minus per-session median on cam frames (smoke bias -4.7 to -15.9 deg pitch removed per session); cam frames = exact (0,0); selection on spva = every 5th 10 s block of 1354 with 2 s gaps (time-tail split had 0 read frames)",
+ "architect": "PASS: live path untouched (ONNX export, <=33 ms/frame unchanged); all new code opt-in (USE_SP=0, SCORE_SHYAM=0, SP_D_P only with W_ADV>0 and USE_SP=1); default trainer smoke ran 3 its unchanged",
+ "ai trainer": "PASS: 8 cfgs = 4 accounts x 2 GPUs, INIT {v9b0, p1long3h} x {SP_P .5, SP_ONLY} x LR {1e-4, 3e-4}, 1.5 h each, WARMUP 100, SEL gaze on spva; risk: ~3.5k train frames overfit -> compare best-it vs last-it val gaze",
+ "ai scientist": "PASS: hypothesis = fine-tuning on Shyam's own frames lowers his reading->camera gaze error (smoke rel sted 10.3 -> 7.6 deg on 10 frames, untrained) and keeps shyam_detector meet AUC <= 0.55; refute if rel_out >= rel_in or AUC > 0.6",
+ "data scientist": "PASS: eval = sessions 2308+1401 never trained or selected on; val block gap removes 15 fps neighbours; detector cam frames only from sessions with read frames (else 2308 vs 1401 lighting shortcut); 5-fold by 10 s block",
+ "ai engineer": "PASS: one job, errexit-safe (set +e, exit 0), code from origin/main >= 00eea8c via git archive; per-account dataset availability checked (7 sets) before driver gen; quota refusal per account -> $OUT/quota_out.txt, other 3 still push",
+ "ml engineer": "PASS: eyelock-personal-npz (npz x3 + spev_raw zips + 2 INIT ckpts) created identically on acc1-4; missing INIT logged to FAIL_init.txt; driver dry-run generated 4 kernels with 2 cfgs (SEED 72-78, HOURS 1.5) locally",
+ "researcher": "PASS: bars = p1long3h stranger meet AUC .806-.829 / ident .717 for context only; personal bars = shyam_detector meet <= 0.55, reading_detector ~0.5, pixel_flicker_ratio <= 1.05 on the 60-frame reading run",
+ "scientist": "PASS: no live promotion and no claim until shyam.json from >= 1 of 8 cfgs with n >= 100 read frames and bootstrap CI excluding rel_in; Shyam's live test required before any app change"
+}
