@@ -3,8 +3,8 @@
   "KUSER3/eyelock-personal-build"
  ],
  "wake_at": null,
- "handled_wake": "2027-01-02 08:16 UTC IDLE HEARTBEAT: 8/8 GPU slots free for 4596 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
- "phase": "personal code reached main 08:17 UTC; launched personal build on acc3 CPU; GPU fine-tune grid still needed from session agent",
+ "handled_wake": "2027-01-02T08:22:16Z",
+ "phase": "launched personal ft job (waits for acc3 build, then 8 cfgs on acc1-4)",
  "next_actions": [
   "2 Jan 13:00 LAUNCH ORDER (queued cloud/queue/20270102-1300-personal-ft.sh, gate 9/9 PASS): (1) acc3 CPU eyelock-personal-build (reuses the 08:30 build if COMPLETE/running, else pushes v2) -> (2) + INIT flow_v9b0_best.pt (KUSER2/eyelock-eval-cx9) + flow_p1long3h_best.pt (p1long3h flow_seed62_best.pt) -> (3) dataset eyelock-personal-npz on acc1-4 -> (4) eyelock-personal-ft-a..d on acc1..4, 2 cfgs each (8 T4), 1.5 h, SCORE_AFTER=1 (SCORE_SHYAM=1, SCORE_STRANGER=0), PIPE_FIX=1 PASTE_MODE=eyeonly, W_ADV .05 D_MATCH resnet34 + personal D pool SP_D_P .5. GRID: a=acc1 INIT v9b0 SP_P .5 | b=acc2 INIT v9b0 SP_ONLY | c=acc3 INIT p1long3h SP_P .5 | d=acc4 INIT p1long3h SP_ONLY; cfg0 LR 1e-4, cfg1 LR 3e-4. PITCH_SIGN/SPP_P set from report.json. After the job: merge cloud/results/20270102-1300-personal-ft/quota_out.txt into state.quota_out; read FAIL*.txt; rank the 8 by score_shyam/shyam.json (rel_out both judges, shyam_detector meet <= .55, flicker <= 1.05).",
   "2 Jan (Shyam): use 100% of ALL 4 accounts' GPUs (8 T4) in parallel for the PERSONAL fine-tune - 8 configs at once (grid coming from session agent with the personal code on main). quota_out cleared (weekly reset); if a push is refused for quota, record it for that account only. Never leave a slot idle while personal jobs exist.",
@@ -32,18 +32,18 @@
   "2 Jan 13:00 session agent: notes converted to a JSON list; personal code main 00eea8c; queued 20270102-1300-personal-ft (all 4 accounts)."
  ],
  "gate": {
-  "mathematician": "PASS: build_personal.py splits by session (eval 2308+1401 never trained, val = every 5th 10 s block of 1354 with 2 s gap); pitch sign checked via corr(dot_y,pitch)<0 in report.json; n per kind reported, CI at eval time",
-  "architect": "PASS: CPU-only kernel (enable_gpu false, 0 GPU quota), live app path untouched; outputs are npz patches in the same 256x64 FAZE layout as other sources, no new heavy dependency",
-  "AI trainer/tuner": "PASS: this is data build only, no training; ckpt selection later on spva (val session 1354) not spev; PITCH_SIGN=-1 applied only if report says inverted; SELFTEST collapse probe stays in fine-tune",
-  "AI scientist": "PASS: serves personal goal (reading eyes held on camera for Shyam only): builds INPUT read/dot frames to TARGET cam frames matched by head pose <6 deg; refuted if pair count <200 or pitch_sign_check inverted with no fix",
-  "data scientist": "PASS: person = Shyam only, eval is session-disjoint and lighting-disjoint (dim 1401); train sessions 1354/2309/2308-partial; phone-near-face frames dropped via HandLandmarker box overlap",
-  "AI engineer": "PASS: kernel-metadata lists datasets KUSER3/eyelock-gazenet and KUSER3/eyelock-shyam-personal, internet on for MediaPipe models; code pulled from main commit e1c025e; errors will be read from kernel log not guessed",
-  "ML engineer": "PASS: this CPU build is the smoke for the personal pipeline (new code, not byte-identical): report.json counts and montage inspected BEFORE any GPU fine-tune launch; costs 0 GPU hours",
-  "researcher": "PASS: hypothesis = read-to-cam pairs exist in sufficient number (>=200) with consistent pitch sign; control = estimator median on cam frames ~0 deg after bias removal; no model claim made",
-  "scientist": "PASS: claims none beyond data counts; NOT proven: that fine-tune will lower reading-detector AUC to 0.5 or pass live Meet test; promotion needs Shyam live test"
+  "mathematician": "PASS: labels = estimator minus per-session median on cam frames (smoke bias -4.7 to -15.9 deg pitch removed per session); cam frames = exact (0,0); selection on spva = every 5th 10 s block of 1354 with 2 s gaps (time-tail split had 0 read frames)",
+  "architect": "PASS: live path untouched (ONNX export, <=33 ms/frame unchanged); all new code opt-in (USE_SP=0, SCORE_SHYAM=0, SP_D_P only with W_ADV>0 and USE_SP=1); default trainer smoke ran 3 its unchanged",
+  "ai trainer": "PASS: 8 cfgs = 4 accounts x 2 GPUs, INIT {v9b0, p1long3h} x {SP_P .5, SP_ONLY} x LR {1e-4, 3e-4}, 1.5 h each, WARMUP 100, SEL gaze on spva; risk: ~3.5k train frames overfit -> compare best-it vs last-it val gaze",
+  "ai scientist": "PASS: hypothesis = fine-tuning on Shyam's own frames lowers his reading->camera gaze error (smoke rel sted 10.3 -> 7.6 deg on 10 frames, untrained) and keeps shyam_detector meet AUC <= 0.55; refute if rel_out >= rel_in or AUC > 0.6",
+  "data scientist": "PASS: eval = sessions 2308+1401 never trained or selected on; val block gap removes 15 fps neighbours; detector cam frames only from sessions with read frames (else 2308 vs 1401 lighting shortcut); 5-fold by 10 s block",
+  "ai engineer": "PASS: one job, errexit-safe (set +e, exit 0), code from origin/main >= 00eea8c via git archive; per-account dataset availability checked (7 sets) before driver gen; quota refusal per account -> $OUT/quota_out.txt, other 3 still push",
+  "ml engineer": "PASS: eyelock-personal-npz (npz x3 + spev_raw zips + 2 INIT ckpts) created identically on acc1-4; missing INIT logged to FAIL_init.txt; driver dry-run generated 4 kernels with 2 cfgs (SEED 72-78, HOURS 1.5) locally",
+  "researcher": "PASS: bars = p1long3h stranger meet AUC .806-.829 / ident .717 for context only; personal bars = shyam_detector meet <= 0.55, reading_detector ~0.5, pixel_flicker_ratio <= 1.05 on the 60-frame reading run",
+  "scientist": "PASS: no live promotion and no claim until shyam.json from >= 1 of 8 cfgs with n >= 100 read frames and bootstrap CI excluding rel_in; Shyam's live test required before any app change"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20270102-0830-personal-build",
+ "gate_job": "20270102-1300-personal-ft",
  "quota_out": [],
  "paused_stranger_actions": [
   "31 Dec 07:40 UTC (session Claude): GPU quota out on acc1/3/4 but CPU kernels (enable_gpu false) do NOT use GPU quota - use them now, in parallel: (a) acc3 CPU: build_personal (eyelock-shyam-personal, acc2+acc3 have it; spec in personal fine-tune action) -> report.json + patches dataset; (b) acc4 CPU: pipeline_trace with PIPE_FIX=1 and PASTE_MODE=eyeonly variants (n>=40 people, needs eval-code re-upload with core.py+pastefix.py); (c) acc1 CPU: data pilots DIRL downscale / UTMV transform fix / CelebAGaze attach. acc2 GPU after p1long3h: detect with PIPE_FIX=1 PASTE_MODE=eyeonly on v9b0 + p1long3h ckpt (this is the most promising detectability lever since D_MATCH 1h gave meet .81-.83, no gain vs .78). Then personal fine-tune 1h. Also: state.notes must stay a JSON list (was a string -> would crash autopilot). Record each account's quota reset time in state.",
