@@ -1,6 +1,5 @@
 {
  "watch": [
-  "KUSER3/eyelock-personal-build",
   "KUSER1/eyelock-personal-ft-a",
   "KUSER2/eyelock-personal-ft-b",
   "KUSER3/eyelock-personal-ft-c",
@@ -8,10 +7,9 @@
  ],
  "wake_at": null,
  "handled_wake": "2027-01-02T09:12:44Z",
- "phase": "launched personal ft job (waits for acc3 build, then 8 cfgs on acc1-4)",
+ "phase": "personal ft a-d launched on acc1-4 (8 cfgs), QUEUED 09:25 UTC",
  "next_actions": [
-  "2 Jan 09:15 UTC (session Claude): personal-ft job 1300 exited 'build not complete' (CPU build on acc3 still RUNNING after 45 min wait). Re-queued as cloud/queue/20270102-1530-personal-ft2 (waits 90 min). When KUSER3/eyelock-personal-build is COMPLETE, launch 20270102-1530-personal-ft2 immediately (same 9/9 gate as 1300, same code) - do not wait for autopilot's 60-min idle rule.",
-  "2 Jan 13:00 LAUNCH ORDER (queued cloud/queue/20270102-1300-personal-ft.sh, gate 9/9 PASS): (1) acc3 CPU eyelock-personal-build (reuses the 08:30 build if COMPLETE/running, else pushes v2) -> (2) + INIT flow_v9b0_best.pt (KUSER2/eyelock-eval-cx9) + flow_p1long3h_best.pt (p1long3h flow_seed62_best.pt) -> (3) dataset eyelock-personal-npz on acc1-4 -> (4) eyelock-personal-ft-a..d on acc1..4, 2 cfgs each (8 T4), 1.5 h, SCORE_AFTER=1 (SCORE_SHYAM=1, SCORE_STRANGER=0), PIPE_FIX=1 PASTE_MODE=eyeonly, W_ADV .05 D_MATCH resnet34 + personal D pool SP_D_P .5. GRID: a=acc1 INIT v9b0 SP_P .5 | b=acc2 INIT v9b0 SP_ONLY | c=acc3 INIT p1long3h SP_P .5 | d=acc4 INIT p1long3h SP_ONLY; cfg0 LR 1e-4, cfg1 LR 3e-4. PITCH_SIGN/SPP_P set from report.json. After the job: merge cloud/results/20270102-1300-personal-ft/quota_out.txt into state.quota_out; read FAIL*.txt; rank the 8 by score_shyam/shyam.json (rel_out both judges, shyam_detector meet <= .55, flicker <= 1.05).",
+  "2 Jan 09:25: personal-ft a-d launched (job 20270102-1530-personal-ft2, build COMPLETE, quota_out empty). On COMPLETE: rank 8 by score_shyam/shyam.json (rel_out both judges, shyam_detector meet<=.55, flicker<=1.05); read FAIL*.txt; email Shyam best ckpt for live test.",
   "2 Jan (Shyam): use 100% of ALL 4 accounts' GPUs (8 T4) in parallel for the PERSONAL fine-tune - 8 configs at once (grid coming from session agent with the personal code on main). quota_out cleared (weekly reset); if a push is refused for quota, record it for that account only. Never leave a slot idle while personal jobs exist.",
   "PERSONAL ONLY (Shyam 31 Dec): Kaggle GPU AND CPU hours are for the personal (Shyam-only) model ONLY. Do NOT launch, score or fetch any stranger work (v1x/p1/q1x ablations, sj/mpii scoring, data pilots, avatars, pipeline_trace on strangers). Stranger actions moved to state.paused_stranger_actions - resume only when Shyam says. Detector/pipeline tests run on Shyam's own frames only. Autopilot queue: only personal jobs.",
   "31 Dec: eyelock-shyam-personal NEW VERSION (4 sessions) uploaded on acc2+acc3 - start build_personal (acc3 CPU) + personal fine-tune (acc2 GPU) now. Note from local reading-gate work: the flow model's vertical (pitch) sign is inverted vs both judges (ungated app makes reading look ~9 deg further DOWN) - check/fix the target pitch sign in the personal fine-tune and in scoring.",

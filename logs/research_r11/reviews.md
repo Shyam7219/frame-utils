@@ -344,3 +344,14 @@
 - ML engineer: RISK one account's quota refusal or missing dataset aborts the grid. FIX: job checks 7 datasets per account before driver gen, pushes each account independently, writes refused accounts to $OUT/quota_out.txt; missing INIT ckpt -> FAIL_init.txt (trainer would silently train from scratch). CHECK: brain merges quota_out.txt into state.quota_out and reads FAIL_init.txt before trusting any cfg.
 - researcher: RISK head-pose matching errors in real pairs (nearest cam frame within 6 deg, phase-corr shift <= 6 px, cam frames > 10 deg from session median dropped; smoke: 45 kept / 8 no-head / 2 shift / 5 tdev of 60). FIX: SPP_P auto = .5 if report pairs >= 200, .2 if >= 50, else 0. CHECK: report.json pairs.kept and montage_read/cam.jpg eyeballed for hand/occlusion misses (hand filter must not say "disabled").
 - scientist: RISK pitch sign: builder verdict "consistent" rests on 2 sessions (-7.4 / -9.4 deg screen-minus-cam); 2308 (+7.9, dots only) and 1401 (+0.9, dim) disagree, and the live app's reading-look-down inversion is in the live cond mapping, not the labels. FIX: job sets PITCH_SIGN from report.json verdict (inverted -> -1, else 1). CHECK: shyam.json rel_out < rel_in for both judges with CI; no claim/live promotion before Shyam's live test.
+
+## 2 Jan 09:25 personal-ft2 launch (build COMPLETE; 4 kernels QUEUED, 8 cfgs)
+- mathematician: check LR 1e-4 vs 3e-4 pairs per kernel; verify rel_out CIs when scores land.
+- architect: eye-only paste unchanged, <=33ms path untouched.
+- AI trainer: SELFTEST/best-vs-last it check pending; fix: flag overfit if best<=1000 its.
+- AI scientist: targets pitch-sign + reading cue; refute if shyam_detector meet >.55.
+- data scientist: eval=1 dim session only; ask Shyam for a normal-light reading session.
+- AI engineer: 4/4 pushes OK, report.json pairs present; verify kept>=200.
+- ML engineer: code identical to gated 1300 job, smoke skipped (env-only rerun).
+- researcher: compare vs p1long3h/v9b0 inits + cam_real_spread<=3.
+- scientist: nothing proven yet; only queued.
