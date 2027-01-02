@@ -3,7 +3,7 @@
   "KUSER3/eyelock-personal-build"
  ],
  "wake_at": null,
- "handled_wake": "2027-01-02T08:22:16Z",
+ "handled_wake": "2027-01-02 08:37 UTC 3/eyelock-personal-build: None -> RUNNING",
  "phase": "launched personal ft job (waits for acc3 build, then 8 cfgs on acc1-4)",
  "next_actions": [
   "2 Jan 13:00 LAUNCH ORDER (queued cloud/queue/20270102-1300-personal-ft.sh, gate 9/9 PASS): (1) acc3 CPU eyelock-personal-build (reuses the 08:30 build if COMPLETE/running, else pushes v2) -> (2) + INIT flow_v9b0_best.pt (KUSER2/eyelock-eval-cx9) + flow_p1long3h_best.pt (p1long3h flow_seed62_best.pt) -> (3) dataset eyelock-personal-npz on acc1-4 -> (4) eyelock-personal-ft-a..d on acc1..4, 2 cfgs each (8 T4), 1.5 h, SCORE_AFTER=1 (SCORE_SHYAM=1, SCORE_STRANGER=0), PIPE_FIX=1 PASTE_MODE=eyeonly, W_ADV .05 D_MATCH resnet34 + personal D pool SP_D_P .5. GRID: a=acc1 INIT v9b0 SP_P .5 | b=acc2 INIT v9b0 SP_ONLY | c=acc3 INIT p1long3h SP_P .5 | d=acc4 INIT p1long3h SP_ONLY; cfg0 LR 1e-4, cfg1 LR 3e-4. PITCH_SIGN/SPP_P set from report.json. After the job: merge cloud/results/20270102-1300-personal-ft/quota_out.txt into state.quota_out; read FAIL*.txt; rank the 8 by score_shyam/shyam.json (rel_out both judges, shyam_detector meet <= .55, flicker <= 1.05).",
