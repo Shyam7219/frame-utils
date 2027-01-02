@@ -1,6 +1,10 @@
 {
  "watch": [
-  "KUSER3/eyelock-personal-build"
+  "KUSER3/eyelock-personal-build",
+  "KUSER1/eyelock-personal-ft-a",
+  "KUSER2/eyelock-personal-ft-b",
+  "KUSER3/eyelock-personal-ft-c",
+  "KUSER4/eyelock-personal-ft-d"
  ],
  "wake_at": null,
  "handled_wake": "2027-01-02T09:12:44Z",
@@ -30,7 +34,8 @@
   "30 Dec 07:25 acc1 weekly GPU quota 30h REACHED (v12c push refused); acc1 unusable until reset. v12a (acc3, 5h) + v12b (acc4, 1h) QUEUED. acc3 saccadejs copy: slug already existed and is ready (ok).",
   "30 Dec 07:24 UTC AUTOPILOT launched queued job q13b-acc3 on acc3 (brain silent, slots idle)",
   "30 Dec 07:45 UTC AUTOPILOT launched queued job q | 31 Dec 20:30 brain: emailed Shyam blocker (build_personal/personal fine-tune scripts missing from repo; acc2 idle). | 2 Jan 07:40 brain: still blocked (personal scripts missing, acc2/3 idle); emailed Shyam.",
-  "2 Jan 13:00 session agent: notes converted to a JSON list; personal code main 00eea8c; queued 20270102-1300-personal-ft (all 4 accounts)."
+  "2 Jan 13:00 session agent: notes converted to a JSON list; personal code main 00eea8c; queued 20270102-1300-personal-ft (all 4 accounts).",
+  "02 Jan 09:18 UTC AUTOPILOT launched queued job 20270102-1530-personal-ft2 on acc3 (brain silent, slots idle)"
  ],
  "gate": {
   "mathematician": "PASS: labels = estimator minus per-session median on cam frames (smoke bias -4.7 to -15.9 deg pitch removed per session); cam frames = exact (0,0); selection on spva = every 5th 10 s block of 1354 with 2 s gaps (time-tail split had 0 read frames)",
@@ -44,7 +49,7 @@
   "scientist": "PASS: no live promotion and no claim until shyam.json from >= 1 of 8 cfgs with n >= 100 read frames and bootstrap CI excluding rel_in; Shyam's live test required before any app change"
  },
  "review": "30 Dec 07:10: gate 9/9 for v12 launch; scorer cross-check (acc1) deferred to next_actions",
- "gate_job": "20270102-1300-personal-ft",
+ "gate_job": "20270102-1530-personal-ft2",
  "quota_out": [],
  "paused_stranger_actions": [
   "31 Dec 07:40 UTC (session Claude): GPU quota out on acc1/3/4 but CPU kernels (enable_gpu false) do NOT use GPU quota - use them now, in parallel: (a) acc3 CPU: build_personal (eyelock-shyam-personal, acc2+acc3 have it; spec in personal fine-tune action) -> report.json + patches dataset; (b) acc4 CPU: pipeline_trace with PIPE_FIX=1 and PASTE_MODE=eyeonly variants (n>=40 people, needs eval-code re-upload with core.py+pastefix.py); (c) acc1 CPU: data pilots DIRL downscale / UTMV transform fix / CelebAGaze attach. acc2 GPU after p1long3h: detect with PIPE_FIX=1 PASTE_MODE=eyeonly on v9b0 + p1long3h ckpt (this is the most promising detectability lever since D_MATCH 1h gave meet .81-.83, no gain vs .78). Then personal fine-tune 1h. Also: state.notes must stay a JSON list (was a string -> would crash autopilot). Record each account's quota reset time in state.",
