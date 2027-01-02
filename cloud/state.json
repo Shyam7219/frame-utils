@@ -3,7 +3,7 @@
   "KUSER3/eyelock-personal-build"
  ],
  "wake_at": null,
- "handled_wake": "2027-01-02 08:57 UTC IDLE HEARTBEAT: 7/8 GPU slots free for 4637 min (per-acc active {1: 0, 2: 0, 3: 1, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2027-01-02T09:12:44Z",
  "phase": "launched personal ft job (waits for acc3 build, then 8 cfgs on acc1-4)",
  "next_actions": [
   "2 Jan 09:15 UTC (session Claude): personal-ft job 1300 exited 'build not complete' (CPU build on acc3 still RUNNING after 45 min wait). Re-queued as cloud/queue/20270102-1530-personal-ft2 (waits 90 min). When KUSER3/eyelock-personal-build is COMPLETE, launch 20270102-1530-personal-ft2 immediately (same 9/9 gate as 1300, same code) - do not wait for autopilot's 60-min idle rule.",
