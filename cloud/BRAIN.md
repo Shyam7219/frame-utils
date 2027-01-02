@@ -106,3 +106,6 @@ The queue never replaces the live app; promotion still needs Shyam's live test.
 
 ## RULE: PERSONAL ONLY (Shyam, 31 Dec)
 All Kaggle hours (GPU and CPU) go to the personal Shyam-only model. No stranger training/scoring/pilots until Shyam resumes it (paused list in state.paused_stranger_actions).
+
+## RULE: roles review PLANS too, not only results (2 Jan)
+Lesson: 31 Dec-2 Jan lost ~1.5 days because a plan arrived without the code to run it. On every new next_action, the 9 roles first check "can this run right now?" (code exists on main, datasets on the account, gate writable). If not, say so in reviews.md and email Shyam within 1 wake with the exact missing piece - never wait silently. Each review line = problem found + concrete fix + a number to verify it. Also review every session-agent code push (personal pipeline) before launch: leakage between train/eval sessions, label sign, overfitting, detector shortcuts.
