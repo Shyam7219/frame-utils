@@ -1,5 +1,7 @@
 {
- "watch": [],
+ "watch": [
+  "KUSER3/eyelock-personal-build"
+ ],
  "wake_at": null,
  "handled_wake": "2027-01-02 08:16 UTC IDLE HEARTBEAT: 8/8 GPU slots free for 4596 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "personal code reached main 08:17 UTC; launched personal build on acc3 CPU; GPU fine-tune grid still needed from session agent",
