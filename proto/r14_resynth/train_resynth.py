@@ -7,6 +7,10 @@ checkpoint names and chunk/resume protocol (proto/r14_resynth/make_driver2.py wr
   W_APER (image-space eye opening vs target / source: the flow-only lid metrics cannot see redrawn lids)  GAZE_AUG=0.5 (gaze/cam losses on a
   meet-codec copy half the time: painted patterns that only fool the estimator at full res do not survive)  SEL=v7
   new val metrics: alpha, syn_px, grain, img_open_pct / img_open_abs_pct, cam_img_open_pct, cam_deg_meet (estimator-gaming check)
+  P1 detector-in-loop (off by default): D_MATCH=1 -> the adversarial D (W_ADV/ADV_START/ADV_RAMP/D_START/D_LR/R1_GAMMA/MEET_P) sees the
+  eye patch exactly as bench/unified/detect.py does (u8 -> JPEG q90 -> meet codec w.p. MEET_P -> 128x512 ImageNet + jitter), same-person
+  REAL camera-look vs OURS. D_ARCH=resnet34 (default) | resnet50 | patch | resnet18; D_PRETRAIN=1 (ImageNet; LOCAL default 0).
+  The EVAL detector is detect.py's ImageNet ResNet18 and is never trained against (default D_ARCH differs) -> no judge hacking.
 ckpt: {"flownet": state_dict, "cfg": {..., "arch": "resynth", "syn_ch", "max_syn"}} -> bench/unified/adapters.py must build ResynthNet when arch == resynth.
 
 --- original R13 notes ---
@@ -56,6 +60,10 @@ def proxy_prior(tgt, cur, has, k=18.0):
     yy, xx = torch.meshgrid(torch.arange(H, device=tgt.device, dtype=tgt.dtype), torch.arange(WD, device=tgt.device, dtype=tgt.dtype), indexing="ij")
     blob = sum(torch.exp(-((xx - cx) / 24) ** 2 - ((yy - EYE_CY) / 11) ** 2) for cx in EYE_CX).clamp(0, 1)
     return torch.stack([d[:, 1].view(-1, 1, 1) * blob, d[:, 0].view(-1, 1, 1) * blob], 1)
+
+def width_ch(ch, w):   # WIDTH multiplier: scale channels, round to a multiple of 4 (>= 8); w == 1 returns ch unchanged
+    return tuple(ch) if w == 1 else tuple(max(8, int(round(c * w / 4)) * 4) for c in ch)
+
 
 class FlowNet(nn.Module):
     def __init__(s, ch=(16, 24, 40, 64, 96), max_flow=8.0, max_gain=0.35, max_res=0.5, div_k=1.5, emb=64, prior_scale=8.0, warp_mode="bilinear", hp_sigma=0.0, noise=0.0, noise_edge=0.15, sharp=0.0):
@@ -114,13 +122,7 @@ class FlowNet(nn.Module):
             edge = (gr / s.nze).clamp(0, 1)
             amp = s.nz * sig.view(N, C, 1, 1) * (1 - kept).clamp(min=0).sqrt() * gate * (1 - edge)
         sh_ = tuple(w.shape); kw = dict(device=w.device, dtype=torch.float32)   # contiguous fresh tensors: randn_like on a strided view SIGFPEd on CPU (detect kernel)
-        if w.device.type == "cpu":   # torch CPU randn SIGFPEd even on fresh contiguous tensors in the detect kernel: use numpy RNG there
-            _rn = lambda shp: torch.from_numpy(np.random.standard_normal(shp).astype(np.float32))
-        else: _rn = lambda shp: torch.randn(shp, **kw)
-        if w.device.type == "cpu":   # SIGFPE persisted at the torch CPU multiply/add (detect run #4): do the whole combine in numpy
-            _r = rho.detach().cpu().numpy().astype(np.float32)
-            n = torch.from_numpy((np.sqrt(_r) * np.random.standard_normal((sh_[0], 1) + sh_[2:]).astype(np.float32) + np.sqrt(1 - _r) * np.random.standard_normal(sh_).astype(np.float32)).astype(np.float32))
-        else: n = rho.sqrt() * _rn((sh_[0], 1) + sh_[2:]) + (1 - rho).sqrt() * _rn(sh_)   # channel correlation = rho, unit variance
+        n = rho.sqrt() * torch.randn((sh_[0], 1) + sh_[2:], **kw) + (1 - rho).sqrt() * torch.randn(sh_, **kw)   # channel correlation = rho, unit variance
         return torch.nan_to_num(n * amp, nan=0.0, posinf=0.0, neginf=0.0).to(w.dtype)
 
     @staticmethod
@@ -264,6 +266,36 @@ def codec(x, meet):
     return F.interpolate(y, size=(H, WD), mode="bicubic", align_corners=False).clamp(-1, 1) if meet else y
 
 
+_IMN = None
+def dview(x, meet, jit=None):
+    """D_MATCH=1 (P1 detector-in-loop): the eye patch exactly as bench/unified/detect.py's detector sees it, straight-through:
+    uint8 rounding -> per-patch JPEG q90 (detect.py jpg) -> optional meet codec (128x32 area + q60 + bicubic up = detect.py meet)
+    -> bilinear 128x512 -> ImageNet mean/std, + the detector's brightness/contrast jitter (same draw for the whole batch)."""
+    global _IMN
+    y = (x.float().clamp(-1, 1) + 1) / 2; y = y + (torch.round(y * 255) / 255 - y).detach(); y = y * 2 - 1
+    y = y + (jpeg_t(y, 90) - y).detach()
+    if meet: y = codec(y, True)
+    y = F.interpolate((y + 1) / 2, size=(128, 512), mode="bilinear", align_corners=False)
+    if _IMN is None or _IMN[0].device != y.device:
+        _IMN = (torch.tensor([.485, .456, .406], device=y.device).view(1, 3, 1, 1), torch.tensor([.229, .224, .225], device=y.device).view(1, 3, 1, 1))
+    y = (y - _IMN[0]) / _IMN[1]
+    if jit is not None: y = y * float(1 + jit[0]) + float(jit[1])
+    return y
+
+
+class DMatch(nn.Module):
+    """D_MATCH=1 discriminator on dview() input -> (N,) logit. D_ARCH: resnet34 (default) | resnet50 | patch (v3 Disc) | resnet18.
+    The EVAL detector (bench/unified/detect.py) is an ImageNet ResNet18: never train against it (resnet18 here = judge hacking risk,
+    only for ablation); default resnet34 keeps the final metric a held-out detector."""
+    def __init__(s, arch="resnet34", pretrained=True, ch=48):
+        super().__init__(); s.arch = arch
+        if arch == "patch": s.f = Disc(ch=(ch, 2 * ch, 4 * ch, 4 * ch), sn=False); return
+        import torchvision
+        w = {"resnet18": "IMAGENET1K_V1", "resnet34": "IMAGENET1K_V1", "resnet50": "IMAGENET1K_V2"}[arch] if pretrained else None
+        s.f = getattr(torchvision.models, arch)(weights=w); s.f.fc = nn.Linear(s.f.fc.in_features, 1)
+    def forward(s, x): return s.f(x.float()) if s.arch == "patch" else s.f(x.float())[:, 0]
+
+
 def lid_ratio(flow, img, wins):
     """Eye-aperture change (ratio - 1, + = wider) per eye, (N,2). Weighted LS slope b of fy vs y inside each eye window, weights =
     the source's vertical-edge strength (lids, iris top/bottom). Backward flow: out aperture = in aperture - (fy_lower - fy_upper),
@@ -377,12 +409,38 @@ def main():
                 g = k[:-2]
                 if g.startswith("sh"): continue   # SaccadeJS held-out people: never trained on
                 DATA[g] = (Jpg(z[g + "_jpg"]) if g.startswith(("sj", "sx")) else dj(z[g + "_jpg"]), z[k].astype(np.float32))
+    # PERSONAL (Shyam-only, train/personal/build_personal.py; opt-in USE_SP=1, default off = behaviour + RNG stream unchanged):
+    #   sp_personal.npz  sp<sess> (train groups) + spva<sess> (val: use VAL_SET=spva<sess>), labels FAZE (pitch, yaw, head p, y)
+    #   sp_pairs.npz     spp<sess> REAL pairs: screen frame -> same-session camera-look frame (nearest head pose, re-aligned)
+    #   spev*            held-out eval (never loaded here; proto/score_after.py SCORE_SHYAM=1 scores on the full frames)
+    # SP_P = share of training draws from personal data (SP_ONLY=1: every draw), SPP_P = share of those that are REAL pairs.
+    # PITCH_SIGN (default 1) multiplies the gaze pitch of sp* labels only: build_personal's report.json pitch_sign_check decides
+    # (31 Dec smoke: good-light sessions screen-minus-cam pitch -7..-9 deg = FAZE-consistent -> keep 1). The live-app vertical
+    # inversion seen by read_gate.py is in the live cond mapping, not in these labels.
+    SP, SPP = [], []; SP_P = float(os.environ.get("SP_P", "0.5")); SP_ONLY = E("SP_ONLY", "0"); SPP_P = float(os.environ.get("SPP_P", "0.5"))
+    PITCH_SIGN = float(os.environ.get("PITCH_SIGN", "1"))
+    if E("USE_SP", "0"):
+        for f in sorted(_g.glob(os.environ.get("SP_GLOB") or "/kaggle/input/**/sp_*.npz", recursive=True)):
+            z = np.load(f, allow_pickle=True)
+            for k in sorted(z.files):
+                if k.endswith("_ty"):
+                    g = k[:-3]
+                    if g.startswith("spev"): continue
+                    ya, yb = z[g + "_y"].astype(np.float32).copy(), z[k].astype(np.float32).copy(); ya[:, 0] *= PITCH_SIGN; yb[:, 0] *= PITCH_SIGN
+                    SPP.append((dj(z[g + "_jpg"]), dj(z[g + "_tjpg"]), ya, yb))
+                elif k.endswith("_y") and k[:-2] + "_ty" not in z.files:
+                    g = k[:-2]
+                    if g.startswith("spev") or not len(z[k]): continue
+                    Y_ = z[k].astype(np.float32).copy(); Y_[:, 0] *= PITCH_SIGN; DATA[g] = (dj(z[g + "_jpg"]), Y_)
+                    if not g.startswith("spva"): SP.append(g)
+        print("PERSONAL sp groups", {g: len(DATA[g][1]) for g in SP}, "val", [g for g in DATA if g.startswith("spva")], "real pairs", sum(len(q[2]) for q in SPP),
+              f"SP_P {SP_P} SP_ONLY {SP_ONLY} SPP_P {SPP_P} PITCH_SIGN {PITCH_SIGN}", flush=True)
     for _k in [k for k, v in DATA.items() if len(v[1]) == 0]: del DATA[_k]
     if CX_P > 0:   # person-level hold-out: CX val people never appear in training (neither as exact pairs nor as near-pairs)
         for _k in [k for k in DATA if k.startswith("cg") and k[2:] in CX_VAL]: del DATA[_k]
     LAB = ["p13", "p14"]                                            # lab test people: never trained on, never used for selection
     VAL = os.environ.get("VAL_SET", "p11,p12").split(",")          # checkpoint selection on people the lab test does not use (scientist.md: p13/p14 leak)
-    TRAIN = [p for p in DATA if p not in VAL and p not in LAB and p not in ME]
+    TRAIN = [p for p in DATA if p not in VAL and p not in LAB and p not in ME and not p.startswith("sp")]   # personal sp*: drawn by SP_P only
     MP = [p for p in TRAIN if p[:1] == "p"]; OTH = [p for p in TRAIN if p[:1] != "p"]; MPII_P = float(os.environ.get("MPII_P", "0.6"))
     SJ = [p for p in OTH if p[:2] in ("sj", "sx")]; _sjs = set(SJ); OTH = [p for p in OTH if p not in _sjs]; NSJ = [p for p in TRAIN if p not in _sjs]; SJ_P = float(os.environ.get("SJ_P", "0.25"))   # SaccadeJS (~1.1k people) gets its own share, else it would take ~93 % of draws; empty when USE_SJ=0 -> behaviour + RNG stream unchanged
     LOOKS = tuple(os.environ.get("LOOKS_ONLY", "sj,sx,gi,tg").split(","))   # estimated labels: drive the condition by the training estimator instead (see below)
@@ -402,7 +460,13 @@ def main():
     def batch(pids, n, aug=True, pairs=None):
         A, B, LA, LB, LBL = [], [], [], [], []
         for _ in range(n):
-            if pairs is not None or (CX and aug and random.random() < CX_P):
+            _sp = bool(SP) and aug and pairs is None and (SP_ONLY or random.random() < SP_P)   # no SP -> no RNG draw (old stream)
+            if _sp and SPP and random.random() < SPP_P:   # personal REAL pair: real camera-look target image of the same session
+                q = random.choice(SPP); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
+            elif _sp:
+                p = random.choice(SP); X, Y = DATA[p]; i = np.random.randint(len(Y)); j = i if random.random() < ID_P else partner(p, i, Y)
+                a, b, ya, yb, lab = X[i], X[j], Y[i], Y[j], 1.
+            elif pairs is not None or (CX and aug and random.random() < CX_P):
                 q = random.choice(pairs if pairs is not None else CX); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
             elif TP and aug and random.random() < TP_P:
                 q = random.choice(TP); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
@@ -425,10 +489,14 @@ def main():
     WARP = os.environ.get("WARP", "bilinear"); HP_SIGMA = float(os.environ.get("HP_SIGMA", "0"))
     NOISE = float(os.environ.get("NOISE", "0")); NOISE_EDGE = float(os.environ.get("NOISE_EDGE", "0.15")); SHARP = float(os.environ.get("SHARP", "0"))   # v3 fresh matched noise (1 = skin level)
     SYN_CH = tuple(int(c) for c in os.environ.get("SYN_CH", "12,24,48").split(",")); MAX_SYN = float(os.environ.get("MAX_SYN", "1.25")); ALPHA_BIAS = float(os.environ.get("ALPHA_BIAS", "-3"))
-    net = ResynthNet(syn_ch=SYN_CH, max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS, max_flow=MAXF, warp_mode=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP).to(DEV)
+    WIDTH = float(os.environ.get("WIDTH", "1"))   # #2 capacity: channel multiplier on FlowNet + SynthHead (params ~ WIDTH^2; 2.8 ~ 1M). 1 = unchanged
+    FLOW_CH = width_ch((16, 24, 40, 64, 96), WIDTH)
+    if WIDTH != 1 and "SYN_CH" not in os.environ: SYN_CH = width_ch(SYN_CH, WIDTH)
+    net = ResynthNet(ch=FLOW_CH, syn_ch=SYN_CH, max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS, max_flow=MAXF, warp_mode=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP).to(DEV)
     print("ResynthNet params", sum(p.numel() for p in net.parameters()), "of which synth", sum(p.numel() for p in net.syn.parameters()), flush=True)
     _ic = os.environ.get("INIT_CKPT", "")
     if _ic and not LOCAL and not os.path.exists(_ic): _ic = next(iter(_g.glob(f"/kaggle/input/**/{os.path.basename(_ic)}", recursive=True)), "")
+    if _ic and WIDTH != 1: print(f"INIT_CKPT ignored: WIDTH={WIDTH} changes every layer shape -> training from scratch", flush=True); _ic = ""
     if _ic:   # start from a trained R13 mover (v3 run A / v6): only the synthesis head is new
         _sd = torch.load(_ic, map_location="cpu", weights_only=False); _sd = _sd.get("flownet", _sd)
         mi, ux = net.load_state_dict(_sd, strict=False); assert not ux and all(k.startswith("syn.") for k in mi), (mi[:5], ux[:5])
@@ -472,6 +540,25 @@ def main():
         for q in GN.parameters(): q.requires_grad = False
         _gm = torch.tensor([.485, .456, .406], device=DEV).view(1, 3, 1, 1); _gs = torch.tensor([.229, .224, .225], device=DEV).view(1, 3, 1, 1)
     gaze_of = lambda x: GN(((x.float().clamp(-1, 1) + 1) / 2 - _gm) / _gs)
+    # #3 LABEL_AGREE=deg (default 0 = off): the LOOKS_ONLY sources (sj, sx, gi, tg: geometry/screen-target labels, not measured gaze) have
+    # two independent gaze readings per frame - the stored label and our training estimator GN (gaze_best.pt; never a held-out judge).
+    # Frames where they disagree by > deg are dropped from TRAINING (val/lab/held-out people and MPII/Columbia/EOTT ground truth untouched).
+    LABEL_AGREE = float(os.environ.get("LABEL_AGREE", "0"))
+    if LABEL_AGREE > 0 and GN is None: print("LABEL_AGREE skipped: no training estimator (gaze_best.pt) loaded", flush=True)
+    elif LABEL_AGREE > 0:
+        _thr = math.radians(LABEL_AGREE); _kept = _tot = 0; _gone = []; _t0 = time.time()
+        for p in [q for q in TRAIN if q.startswith(LOOKS)]:
+            X, Y = DATA[p]; dv = []
+            with torch.no_grad():
+                for s0 in range(0, len(Y), 256):
+                    xb = torch.from_numpy(np.stack([prep(X[i]) for i in range(s0, min(len(Y), s0 + 256))])).to(DEV)
+                    dv.append(gaze_of(xb).float().cpu().numpy() - Y[s0:s0 + 256, :2])
+            keep = np.nonzero(np.linalg.norm(np.concatenate(dv), axis=1) <= _thr)[0]; _tot += len(Y); _kept += len(keep)
+            if len(keep) < 2: _gone.append(p); continue
+            DATA[p] = (Jpg([X.b[i] for i in keep]) if isinstance(X, Jpg) else X[keep], Y[keep])
+        for p in _gone: del DATA[p]
+        TRAIN, SJ, OTH, NSJ = ([q for q in L_ if q in DATA] for L_ in (TRAIN, SJ, OTH, NSJ))
+        print(f"LABEL_AGREE {LABEL_AGREE} deg on {LOOKS}: kept {_kept}/{_tot} frames, dropped {len(_gone)} people, {time.time() - _t0:.0f}s", flush=True)
     yy, xx = torch.meshgrid(torch.arange(64.), torch.arange(256.), indexing="ij")
     EYE = sum(torch.exp(-((xx - cx) / 30) ** 2 - ((yy - 32) / 15) ** 2) for cx in EYE_CX).clamp(0, 1).view(1, 1, 64, 256).to(DEV)
     EWM = 0.15 + EYE   # loss weight: around the eyes (rest of the face cannot be predicted from another frame)
@@ -553,12 +640,12 @@ def main():
     R1_G = float(os.environ.get("R1_GAMMA", "1.0")); PROBE_STEPS = int(os.environ.get("PROBE_STEPS", "150")); ADV = W_ADV > 0
     import hashlib
     h8 = lambda q: int(hashlib.md5(q.encode()).hexdigest()[:8], 16)
-    def cam_pairs(p):   # same person: genuine camera-look frame (REAL) + an unused off-camera frame (8-25 deg) with the nearest head pose (OURS input)
+    def cam_pairs(p, cap=20):   # same person: genuine camera-look frame (REAL) + an unused off-camera frame (8-25 deg) with the nearest head pose (OURS input)
         X, Y = DATA[p]
         if Y.shape[1] < 4 or p.startswith(LOOKS): return []
         g = np.degrees(np.hypot(Y[:, 0], Y[:, 1])); R_ = np.where(g < 4)[0]; O_ = np.where((g > 8) & (g < 25))[0]
         if not len(R_) or not len(O_): return []
-        R_ = np.random.RandomState(h8(p) % 2 ** 31).permutation(R_)[:20]; out_, used = [], np.zeros(len(O_), bool)
+        R_ = np.random.RandomState(h8(p) % 2 ** 31).permutation(R_)[:cap]; out_, used = [], np.zeros(len(O_), bool)
         for r in R_:
             hd = np.abs(Y[O_, 2:4] - Y[r, 2:4]).max(1); hd[used] = 9.; k = int(np.argmin(hd))
             if hd[k] < HEAD_TOL: out_.append((int(r), int(O_[k]))); used[k] = True
@@ -568,18 +655,30 @@ def main():
         for p in TRAIN:
             q = cam_pairs(p)
             if q: DP[p] = q
-    D_SEL = sorted(p for p in DP if h8(p) % 5 == 0); D_TR = sorted(p for p in DP if p not in D_SEL)   # D_SEL: probe/selection people, never seen by the online D
+    # personal D (USE_SP + ADV): Shyam's own camera-look vs OURS-from-his-screen-frames, SP_D_P of every D batch (else D never sees him:
+    # sp groups are outside TRAIN). Kept out of D_TR/D_SEL so the stranger probe stays clean; SP_D_P=0 = old behaviour.
+    SP_D_P = float(os.environ.get("SP_D_P", "0.5")); DSPK = []
+    if ADV and SP and SP_D_P > 0:
+        for p in SP:
+            q = cam_pairs(p, 400)
+            if q: DP[p] = q; DSPK.append(p)
+        print("ADV personal D pool", {p: len(DP[p]) for p in DSPK}, "SP_D_P", SP_D_P, flush=True)
+    D_SEL = sorted(p for p in DP if h8(p) % 5 == 0 and p not in DSPK); D_TR = sorted(p for p in DP if p not in D_SEL and p not in DSPK)   # D_SEL: probe/selection people, never seen by the online D
     HELD = set(VAL) | set(LAB) | set(ME) | ({"cg" + c for c in CX_VAL} if CX_P > 0 else set())   # final-detector clean people: never in D_TR / D_SEL
     assert not (set(D_TR) & set(D_SEL)) and not ((set(D_TR) | set(D_SEL)) & HELD), "person leak"
     if ADV: print("ADV pools: D_TR", len(D_TR), "people", sum(len(DP[p]) for p in D_TR), "pairs | D_SEL", len(D_SEL), "people", sum(len(DP[p]) for p in D_SEL), "pairs", D_SEL, flush=True)
     _dc = int(os.environ.get("D_CH", "32"))   # smoke: SN + 32 ch was too weak (online AUC 0.65 vs fresh probe 0.82) -> D_SN=0, D_CH=48 (R1 keeps it stable)
-    Dn = Disc(ch=(_dc, 2 * _dc, 4 * _dc, 4 * _dc), sn=os.environ.get("D_SN", "1") == "1").to(DEV) if ADV else None
+    D_MATCH = os.environ.get("D_MATCH", "0") == "1"; D_ARCH = os.environ.get("D_ARCH", "resnet34")
+    if D_MATCH and D_ARCH == "resnet18": print("WARNING D_ARCH=resnet18 = same family as the eval detector (judge-hacking risk); ablation only", flush=True)
+    Dn = (DMatch(D_ARCH, pretrained=os.environ.get("D_PRETRAIN", "0" if LOCAL else "1") == "1", ch=_dc) if D_MATCH else
+          Disc(ch=(_dc, 2 * _dc, 4 * _dc, 4 * _dc), sn=os.environ.get("D_SN", "1") == "1")).to(DEV) if ADV else None
+    if ADV and D_MATCH: print(f"D_MATCH on: D_ARCH {D_ARCH}, {sum(q.numel() for q in Dn.parameters())/1e6:.1f}M params, input = detect.py view (u8 -> q90 -> meet p={MEET_P} -> 128x512 ImageNet)", flush=True)
     optD = torch.optim.Adam(Dn.parameters(), lr=float(os.environ.get("D_LR", "2e-4")), betas=(0.5, 0.99)) if ADV else None
     CM = EYE   # canonical soft eye mask: the edit is blended into the patch (live path / detector compositing)
     def dbatch(pool, n):
         R_, S_, L_ = [], [], []
         for _ in range(n):
-            p = random.choice(pool); r, j = random.choice(DP[p]); X, Y = DATA[p]
+            p = random.choice(DSPK) if DSPK and pool is D_TR and random.random() < SP_D_P else random.choice(pool); r, j = random.choice(DP[p]); X, Y = DATA[p]
             R_.append(prep(X[r])); S_.append(prep(X[j])); L_.append(Y[j, :2])
         t = lambda v: torch.from_numpy(np.stack(v).astype(np.float32)).to(DEV)
         return t(R_), t(S_), t(L_)
@@ -662,7 +761,7 @@ def main():
         if ADV and st.get("D") is not None: Dn.load_state_dict(st["D"]); optD.load_state_dict(st["optD"])
         it, best, log, done_h = st["it"], st["best"], st["log"], st["done_h"]; print(f"resumed at it {it}, {done_h:.2f} h done", flush=True)
     t0 = time.time() - done_h * 3600; chunk_start = time.time()
-    CFG = dict(max_flow=MAXF, prior_k=PRIOR_K, warp=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP, arch="resynth", syn_ch=list(SYN_CH), max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS)
+    CFG = dict(max_flow=MAXF, prior_k=PRIOR_K, warp=WARP, hp_sigma=HP_SIGMA, noise=NOISE, noise_edge=NOISE_EDGE, sharp=SHARP, arch="resynth", syn_ch=list(SYN_CH), max_syn=MAX_SYN, alpha_bias=ALPHA_BIAS, ch=list(FLOW_CH), width=WIDTH)
     def save_state():
         torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), scaler=scaler.state_dict(), it=it, best=best, log=log, done_h=(time.time() - t0) / 3600, D=Dn.state_dict() if ADV else None, optD=optD.state_dict() if ADV else None), STATE + ".tmp"); os.replace(STATE + ".tmp", STATE)
     def save(tag): torch.save({"flownet": net.state_dict(), "cfg": CFG, "it": it, "seed": SEED}, f"{W}/{RUN}_{tag}.pt")
@@ -708,15 +807,15 @@ def main():
         dstep = ADV and it >= D_START; wadv = W_ADV * min(1., max(0., (it - ADV_START) / max(1, ADV_RAMP))) if ADV else 0.
         if dstep:   # same person REAL camera-look vs OURS (off-camera -> camera); same codec mode + augmentation for both classes
             ra, sa, lsa = dbatch(D_TR, DBS); mt = random.random() < MEET_P; rs_ = np.random.RandomState(it); fl_, rr_, rc_ = rs_.rand() < .5, int(rs_.randint(-3, 4)), int(rs_.randint(-6, 7))
-            aug = lambda x: torch.roll(x.flip(3) if fl_ else x, (rr_, rc_), (2, 3))
+            aug = lambda x: torch.roll(x.flip(3) if fl_ else x, (rr_, rc_), (2, 3)); jit_ = (rs_.uniform(-.1, .1), rs_.uniform(-.1, .1)) if D_MATCH else None
             with torch.set_grad_enabled(wadv > 0), torch.autocast("cuda", dtype=torch.float16, enabled=AMP): fk = gen_cam(sa, lsa)
             if wadv > 0:   # non-saturating G loss, D frozen
                 for q in Dn.parameters(): q.requires_grad_(False)
-                ga = F.softplus(-Dn(codec(aug(fk), mt))).mean(); loss = loss + wadv * ga; m["g_adv"] = ga.item()
+                ga = F.softplus(-Dn(dview(aug(fk), mt, jit_) if D_MATCH else codec(aug(fk), mt))).mean(); loss = loss + wadv * ga; m["g_adv"] = ga.item()
                 for q in Dn.parameters(): q.requires_grad_(True)
         opt.zero_grad(set_to_none=True); scaler.scale(loss).backward(); scaler.unscale_(opt); nn.utils.clip_grad_norm_(net.parameters(), 2.0); scaler.step(opt); scaler.update(); it += 1
         if dstep:   # D step (fp32, no scaler) + lazy R1 on reals every 4 its
-            x_ = codec(aug(torch.cat([ra, fk.detach()])), mt); n_ = ra.shape[0]; lo = Dn(x_)
+            x_ = dview(aug(torch.cat([ra, fk.detach()])), mt, jit_) if D_MATCH else codec(aug(torch.cat([ra, fk.detach()])), mt); n_ = ra.shape[0]; lo = Dn(x_)
             ld = F.softplus(-lo[:n_]).mean() + F.softplus(lo[n_:]).mean()
             if R1_G > 0 and it % 4 == 0:
                 xr = x_[:n_].detach().requires_grad_(True); gr_, = torch.autograd.grad(Dn(xr).sum(), xr, create_graph=True)
