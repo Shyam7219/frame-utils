@@ -1,8 +1,8 @@
 {
- "1/eyelock-personal-ft-a": "QUEUED",
- "2/eyelock-personal-ft-b": "QUEUED",
- "3/eyelock-personal-ft-c": "QUEUED",
- "4/eyelock-personal-ft-d": "QUEUED",
+ "1/eyelock-personal-ft-a": "RUNNING",
+ "2/eyelock-personal-ft-b": "RUNNING",
+ "3/eyelock-personal-ft-c": "RUNNING",
+ "4/eyelock-personal-ft-d": "RUNNING",
  "_idle_since": 1798602008.632965,
- "_idle_wake": 1798887579.0408623
+ "_idle_wake": 1798890011.4994924
 }
