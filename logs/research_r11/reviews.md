@@ -331,3 +331,4 @@
 - ML engineer: only a 1-line filter edit in detect.py.
 - researcher: bar ident .717, flowcx3gn .784.
 - scientist: no claim until detect done.
+- 2 Jan 08:10 plan review (personal 8-config grid): NOT runnable - origin/main has no personal fine-tune/build_personal code or grid (latest commit 0d7cd10 is stranger-pipeline fixes). Fix: session agent must push personal code+grid to main; verify by grep build_personal on main. Blocker already emailed; no relaunch.
