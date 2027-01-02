@@ -6,7 +6,7 @@
   "KUSER4/eyelock-personal-ft-d"
  ],
  "wake_at": null,
- "handled_wake": "2027-01-02 11:40 UTC 1/eyelock-personal-ft-a: QUEUED -> RUNNING; 2/eyelock-personal-ft-b: QUEUED -> RUNNING; 3/eyelock-personal-ft-c: QUEUED -> RUNNING; 4/eyelock-personal-ft-d: QUEUED -> RUNNING; IDLE HEARTBEAT: 4/8 GPU slots free for 4800 min (per-acc active {1: 1, 2: 1, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2027-01-02 12:20 UTC IDLE HEARTBEAT: 4/8 GPU slots free for 4840 min (per-acc active {1: 1, 2: 1, 3: 1, 4: 1}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
  "phase": "personal ft a-d RUNNING on acc1-4 (8 cfgs, all slots used; heartbeat 'free slots' is stale - each kernel uses T4x2)",
  "next_actions": [
   "2 Jan 09:25: personal-ft a-d launched (job 20270102-1530-personal-ft2, build COMPLETE, quota_out empty). On COMPLETE: rank 8 by score_shyam/shyam.json (rel_out both judges, shyam_detector meet<=.55, flicker<=1.05); read FAIL*.txt; email Shyam best ckpt for live test.",
