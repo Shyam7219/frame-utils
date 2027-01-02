@@ -16,6 +16,9 @@ What it writes, cfg dir /kaggle/working/cfg{k}/score.json (rewritten after every
   temporal  = (#11, opt-in SCORE_TEMPORAL=1 in the cfg env; sets SCORE_TEMPORAL_SETS default video,stress = Shyam reading + head-motion
               clips from the eval bundle) per sequence: gaze jitter_excess_std = std over frames of |d(judge_out) - d(judge_in)| deg/frame per
               judge (0 = no added motion), pixel_flicker ratio = eye-window frame-diff out / in (1.0 = no added flicker).
+  shyam     = (opt-in SCORE_SHYAM=1, personal model) bench/unified/shyam_eval.py on the held-out personal sessions (needs
+              eyelock-shyam-personal attached): reading-frame gaze abs/rel (sted + eth), Shyam-only detector raw/meet, reading detector,
+              temporal on a reading run. SCORE_STRANGER=0 skips the stranger steps (held-out gaze + detector), PERSONAL ONLY rule.
 Not covered: sj89 (SaccadeJS sh* people) exist only as training-format eye patches, no full frames -> no sted/detector protocol yet.
 Fail-soft: every exception lands in score.json["error*"]; training outputs are never touched.
 usage (driver): python score_after.py CKPT CFG_DIR GPU      env: SCORE_CODE=<dir with code overlay>, SCORE_CX_P, SCORE_* knobs
@@ -23,7 +26,7 @@ usage (driver): python score_after.py CKPT CFG_DIR GPU      env: SCORE_CODE=<dir
 import os, sys, json, glob, shutil, subprocess, time, traceback, hashlib
 
 OVERLAY = ["proto/score_after.py", "bench/unified/adapters.py", "bench/unified/scorecard.py", "bench/unified/detect.py",
-           "bench/unified/core.py", "bench/unified/pastefix.py",
+           "bench/unified/core.py", "bench/unified/pastefix.py", "bench/unified/shyam_eval.py",
            "proto/r13_flow/train_flow.py", "proto/r14_resynth/train_resynth.py"]
 PF_KEYS = ("PIPE_FIX", "PASTE_MODE", "PASTE_FEATHER", "PASTE_DILATE", "PASTE_DIFF")   # bench/unified/pastefix.py flags
 PIPS = ("onnxruntime-gpu", "h5py", "scikit-image", "mediapipe>=0.10.30,<1")
@@ -141,6 +144,20 @@ def main():
         name = "cand"; cand = f"{name}=flow:{ckpt}:gn"
     except Exception as e:
         S["error"] = f"setup: {e}"; S["trace"] = traceback.format_exc()[-1500:]; dump(); return
+    # 0) personal (Shyam-only) eval first: the PERSONAL ONLY priority since 31 Dec
+    if os.environ.get("SCORE_SHYAM", "0") == "1":
+        try:
+            so = os.path.join(d, "score_shyam"); os.makedirs(so, exist_ok=True)
+            r = subprocess.run([sys.executable, f"{root}/bench/unified/shyam_eval.py", ckpt, so], env=dict(env, EYELOCK_OUT=so), stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, text=True, timeout=int(os.environ.get("SCORE_SHYAM_MIN", "25")) * 60)
+            open(os.path.join(so, "run.log"), "w").write(r.stdout[-30000:])
+            sj = os.path.join(so, "shyam.json")
+            S["shyam"] = json.load(open(sj)) if os.path.exists(sj) else dict(error=f"shyam_eval rc={r.returncode}: " + r.stdout[-1500:])
+        except Exception as e:
+            S["error_shyam"] = str(e)[-800:]
+        dump()
+    if os.environ.get("SCORE_STRANGER", "1") == "0":
+        S["sec"] = round(time.time() - t0); dump(); print("[score]", json.dumps(S, default=str)[:1500], flush=True); return
     # 1) held-out gaze: unified scorecard (sted judge = the number in every card)
     try:
         uo = os.path.join(d, "score_unified"); os.makedirs(uo, exist_ok=True); sets = os.environ.get("SCORE_SETS", "mpii,sj40")

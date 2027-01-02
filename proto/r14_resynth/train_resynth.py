@@ -409,12 +409,38 @@ def main():
                 g = k[:-2]
                 if g.startswith("sh"): continue   # SaccadeJS held-out people: never trained on
                 DATA[g] = (Jpg(z[g + "_jpg"]) if g.startswith(("sj", "sx")) else dj(z[g + "_jpg"]), z[k].astype(np.float32))
+    # PERSONAL (Shyam-only, train/personal/build_personal.py; opt-in USE_SP=1, default off = behaviour + RNG stream unchanged):
+    #   sp_personal.npz  sp<sess> (train groups) + spva<sess> (val: use VAL_SET=spva<sess>), labels FAZE (pitch, yaw, head p, y)
+    #   sp_pairs.npz     spp<sess> REAL pairs: screen frame -> same-session camera-look frame (nearest head pose, re-aligned)
+    #   spev*            held-out eval (never loaded here; proto/score_after.py SCORE_SHYAM=1 scores on the full frames)
+    # SP_P = share of training draws from personal data (SP_ONLY=1: every draw), SPP_P = share of those that are REAL pairs.
+    # PITCH_SIGN (default 1) multiplies the gaze pitch of sp* labels only: build_personal's report.json pitch_sign_check decides
+    # (31 Dec smoke: good-light sessions screen-minus-cam pitch -7..-9 deg = FAZE-consistent -> keep 1). The live-app vertical
+    # inversion seen by read_gate.py is in the live cond mapping, not in these labels.
+    SP, SPP = [], []; SP_P = float(os.environ.get("SP_P", "0.5")); SP_ONLY = E("SP_ONLY", "0"); SPP_P = float(os.environ.get("SPP_P", "0.5"))
+    PITCH_SIGN = float(os.environ.get("PITCH_SIGN", "1"))
+    if E("USE_SP", "0"):
+        for f in sorted(_g.glob(os.environ.get("SP_GLOB") or "/kaggle/input/**/sp_*.npz", recursive=True)):
+            z = np.load(f, allow_pickle=True)
+            for k in sorted(z.files):
+                if k.endswith("_ty"):
+                    g = k[:-3]
+                    if g.startswith("spev"): continue
+                    ya, yb = z[g + "_y"].astype(np.float32).copy(), z[k].astype(np.float32).copy(); ya[:, 0] *= PITCH_SIGN; yb[:, 0] *= PITCH_SIGN
+                    SPP.append((dj(z[g + "_jpg"]), dj(z[g + "_tjpg"]), ya, yb))
+                elif k.endswith("_y") and k[:-2] + "_ty" not in z.files:
+                    g = k[:-2]
+                    if g.startswith("spev") or not len(z[k]): continue
+                    Y_ = z[k].astype(np.float32).copy(); Y_[:, 0] *= PITCH_SIGN; DATA[g] = (dj(z[g + "_jpg"]), Y_)
+                    if not g.startswith("spva"): SP.append(g)
+        print("PERSONAL sp groups", {g: len(DATA[g][1]) for g in SP}, "val", [g for g in DATA if g.startswith("spva")], "real pairs", sum(len(q[2]) for q in SPP),
+              f"SP_P {SP_P} SP_ONLY {SP_ONLY} SPP_P {SPP_P} PITCH_SIGN {PITCH_SIGN}", flush=True)
     for _k in [k for k, v in DATA.items() if len(v[1]) == 0]: del DATA[_k]
     if CX_P > 0:   # person-level hold-out: CX val people never appear in training (neither as exact pairs nor as near-pairs)
         for _k in [k for k in DATA if k.startswith("cg") and k[2:] in CX_VAL]: del DATA[_k]
     LAB = ["p13", "p14"]                                            # lab test people: never trained on, never used for selection
     VAL = os.environ.get("VAL_SET", "p11,p12").split(",")          # checkpoint selection on people the lab test does not use (scientist.md: p13/p14 leak)
-    TRAIN = [p for p in DATA if p not in VAL and p not in LAB and p not in ME]
+    TRAIN = [p for p in DATA if p not in VAL and p not in LAB and p not in ME and not p.startswith("sp")]   # personal sp*: drawn by SP_P only
     MP = [p for p in TRAIN if p[:1] == "p"]; OTH = [p for p in TRAIN if p[:1] != "p"]; MPII_P = float(os.environ.get("MPII_P", "0.6"))
     SJ = [p for p in OTH if p[:2] in ("sj", "sx")]; _sjs = set(SJ); OTH = [p for p in OTH if p not in _sjs]; NSJ = [p for p in TRAIN if p not in _sjs]; SJ_P = float(os.environ.get("SJ_P", "0.25"))   # SaccadeJS (~1.1k people) gets its own share, else it would take ~93 % of draws; empty when USE_SJ=0 -> behaviour + RNG stream unchanged
     LOOKS = tuple(os.environ.get("LOOKS_ONLY", "sj,sx,gi,tg").split(","))   # estimated labels: drive the condition by the training estimator instead (see below)
@@ -434,7 +460,13 @@ def main():
     def batch(pids, n, aug=True, pairs=None):
         A, B, LA, LB, LBL = [], [], [], [], []
         for _ in range(n):
-            if pairs is not None or (CX and aug and random.random() < CX_P):
+            _sp = bool(SP) and aug and pairs is None and (SP_ONLY or random.random() < SP_P)   # no SP -> no RNG draw (old stream)
+            if _sp and SPP and random.random() < SPP_P:   # personal REAL pair: real camera-look target image of the same session
+                q = random.choice(SPP); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
+            elif _sp:
+                p = random.choice(SP); X, Y = DATA[p]; i = np.random.randint(len(Y)); j = i if random.random() < ID_P else partner(p, i, Y)
+                a, b, ya, yb, lab = X[i], X[j], Y[i], Y[j], 1.
+            elif pairs is not None or (CX and aug and random.random() < CX_P):
                 q = random.choice(pairs if pairs is not None else CX); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
             elif TP and aug and random.random() < TP_P:
                 q = random.choice(TP); i = np.random.randint(len(q[2])); a, b, ya, yb, lab = q[0][i], q[1][i], q[2][i], q[3][i], 1.
