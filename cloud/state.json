@@ -1,7 +1,7 @@
 {
  "watch": [],
  "wake_at": null,
- "handled_wake": "2027-01-02 07:36 UTC IDLE HEARTBEAT: 2/8 GPU slots free for 4556 min (per-acc active {1: 0, 2: 0, 3: 0, 4: 0}) - launch top next_action now; IDLE >90 min: email Shyam the blocker",
+ "handled_wake": "2027-01-02T08:04:46Z",
  "phase": "p1long3h trained (gaze mpii 6.4/6.0, sj40 5.5; in-kernel detect failed); detect rerun launched on acc2",
  "next_actions": [
   "2 Jan (Shyam): use 100% of ALL 4 accounts' GPUs (8 T4) in parallel for the PERSONAL fine-tune - 8 configs at once (grid coming from session agent with the personal code on main). quota_out cleared (weekly reset); if a push is refused for quota, record it for that account only. Never leave a slot idle while personal jobs exist.",
