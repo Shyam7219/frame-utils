@@ -35,12 +35,13 @@ def sessions():
     want = [x for x in os.environ.get("SP_EVAL_SESS", "20261230-2308,20261231-1401").split(",") if x]
     roots = [os.environ["SP_RAW"]] if os.environ.get("SP_RAW") else ["/kaggle/input"]
     L = [l for r in roots for l in glob.glob(f"{r}/**/labels.jsonl", recursive=True)]
-    if not L:
+    if not any(re.search(r"(20\d{6}-\d{4})", l) and re.search(r"(20\d{6}-\d{4})", l).group(1) in want for l in L):
+        # raw sessions not present as dirs (other datasets' labels.jsonl do not count): <sess>.zip from eyelock-personal-npz (spev_raw) or the raw set
         for z in sorted(glob.glob("/kaggle/input/**/2026*.zip", recursive=True)):
             if os.path.basename(z)[:-4] in want:
                 d = f"/kaggle/temp/sp_eval_raw/{os.path.basename(z)[:-4]}"
                 if not os.path.exists(d): zipfile.ZipFile(z).extractall(d)
-        L = glob.glob("/kaggle/temp/sp_eval_raw/**/labels.jsonl", recursive=True)
+        L += glob.glob("/kaggle/temp/sp_eval_raw/**/labels.jsonl", recursive=True)
     S = {}
     for l in sorted(L):
         m = re.search(r"(20\d{6}-\d{4})", l)

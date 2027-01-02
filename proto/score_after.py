@@ -26,7 +26,7 @@ usage (driver): python score_after.py CKPT CFG_DIR GPU      env: SCORE_CODE=<dir
 import os, sys, json, glob, shutil, subprocess, time, traceback, hashlib
 
 OVERLAY = ["proto/score_after.py", "bench/unified/adapters.py", "bench/unified/scorecard.py", "bench/unified/detect.py",
-           "bench/unified/core.py", "bench/unified/pastefix.py", "bench/unified/shyam_eval.py",
+           "bench/unified/core.py", "bench/unified/pastefix.py", "bench/unified/shyam_eval.py", "bench/unified/datasets.py",
            "proto/r13_flow/train_flow.py", "proto/r14_resynth/train_resynth.py"]
 PF_KEYS = ("PIPE_FIX", "PASTE_MODE", "PASTE_FEATHER", "PASTE_DILATE", "PASTE_DIFF")   # bench/unified/pastefix.py flags
 PIPS = ("onnxruntime-gpu", "h5py", "scikit-image", "mediapipe>=0.10.30,<1")

@@ -44,11 +44,11 @@ t0 = time.time()
 def sessions():
     roots = [os.environ["SP_RAW"]] if os.environ.get("SP_RAW") else ["/kaggle/input"]
     L = [l for r in roots for l in glob.glob(f"{r}/**/labels.jsonl", recursive=True)]
-    if not L:   # dir-mode zip upload not auto-extracted: unzip <session>.zip
+    if not any(re.search(r"20\d{6}-\d{4}", l) for l in L):   # dir-mode zip upload not auto-extracted: unzip <session>.zip
         for z in sorted(glob.glob("/kaggle/input/**/2026*.zip", recursive=True)):
             d = f"{T}/sp_raw/{os.path.basename(z)[:-4]}"
             if not os.path.exists(d): zipfile.ZipFile(z).extractall(d)
-        L = glob.glob(f"{T}/sp_raw/**/labels.jsonl", recursive=True)
+        L += glob.glob(f"{T}/sp_raw/**/labels.jsonl", recursive=True)
     S = {}
     skip = set(x for x in os.environ.get("SP_SKIP", "20261231-1351").split(",") if x)   # 1351 = 32-frame aborted run (cam only)
     for l in sorted(L):
