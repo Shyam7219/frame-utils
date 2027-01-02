@@ -1,0 +1,5 @@
+Dataset URL: https://www.kaggle.com/datasets/KUSER2/eyelock-eval-cx9
+License(s): CC0-1.0
+Downloading flow_v9b0_best.pt to /tmp/pn/c9
+  0%|          | 0.00/588k [00:00<?, ?B/s]100%|██████████| 588k/588k [00:00<00:00, 4.04MB/s]100%|██████████| 588k/588k [00:00<00:00, 4.04MB/s]
+

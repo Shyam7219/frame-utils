@@ -1,0 +1,12 @@
+total 125396
+drwxr-xr-x 2 runner runner     4096 Jan  2 09:19 .
+drwxr-xr-x 6 runner runner     4096 Jan  2 09:19 ..
+-rw-r--r-- 1 runner runner      122 Jan  2 09:19 20261230-2308.zip
+-rw-r--r-- 1 runner runner 82434750 Jan  2 09:19 20261231-1401.zip
+-rw-r--r-- 1 runner runner   748316 Jan  2 09:19 flow_p1long3h_best.pt
+-rw-r--r-- 1 runner runner   601718 Jan  2 09:19 flow_v9b0_best.pt
+-rw-r--r-- 1 runner runner     3693 Jan  2 09:19 report.json
+-rw-r--r-- 1 runner runner 16575139 Jan  2 09:19 sp_pairs.npz
+-rw-r--r-- 1 runner runner 18658159 Jan  2 09:19 sp_personal.npz
+-rw-r--r-- 1 runner runner  9360902 Jan  2 09:19 spev.npz
+123M	/tmp/pn/ds

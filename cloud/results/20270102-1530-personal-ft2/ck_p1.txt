@@ -1,0 +1,9 @@
+Downloading flow_seed62_best.pt to /tmp/pn/p1/cfg0
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 6.92MB/s]100%|██████████| 731k/731k [00:00<00:00, 6.92MB/s]
+
+Output file downloaded to /tmp/pn/p1/cfg0/flow_seed62_best.pt
+Downloading flow_seed62_best.pt to /tmp/pn/p1/cfg1
+  0%|          | 0.00/731k [00:00<?, ?B/s]100%|██████████| 731k/731k [00:00<00:00, 2.09MB/s]100%|██████████| 731k/731k [00:00<00:00, 2.09MB/s]
+
+Output file downloaded to /tmp/pn/p1/cfg1/flow_seed62_best.pt
+Kernel log downloaded to /tmp/pn/p1/eyelock-resynth-p1long3h.log 

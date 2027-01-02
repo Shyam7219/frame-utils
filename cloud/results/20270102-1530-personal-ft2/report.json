@@ -1,0 +1,231 @@
+{
+ "dataset": "eyelock-shyam-personal",
+ "hfov": 80.0,
+ "eval_sessions": [
+  "20261230-2308",
+  "20261231-1401"
+ ],
+ "val": {
+  "session": "20261231-1354",
+  "frac": 0.2
+ },
+ "sessions_found": [
+  "20261230-2308",
+  "20261230-2309",
+  "20261231-1354",
+  "20261231-1401"
+ ],
+ "drops": {
+  "20261230-2308": {
+   "tried": 185,
+   "no_face": 3,
+   "hand": 0,
+   "blink": 2,
+   "eye_size": 0,
+   "kept": 180
+  },
+  "20261230-2309": {
+   "tried": 1778,
+   "no_face": 0,
+   "hand": 0,
+   "blink": 97,
+   "eye_size": 0,
+   "kept": 1681
+  },
+  "20261231-1354": {
+   "tried": 1777,
+   "no_face": 20,
+   "hand": 2,
+   "blink": 72,
+   "eye_size": 14,
+   "kept": 1669
+  },
+  "20261231-1401": {
+   "tried": 1778,
+   "no_face": 0,
+   "hand": 0,
+   "blink": 65,
+   "eye_size": 0,
+   "kept": 1713
+  }
+ },
+ "face_rate": {
+  "20261230-2308": 0.984,
+  "20261230-2309": 1.0,
+  "20261231-1354": 0.989,
+  "20261231-1401": 1.0
+ },
+ "estimator_bias_deg": {
+  "20261230-2308": {
+   "n_cam": 113,
+   "bias": [
+    -9.729999542236328,
+    1.0
+   ]
+  },
+  "20261230-2309": {
+   "n_cam": 733,
+   "bias": [
+    -5.650000095367432,
+    3.7200000286102295
+   ]
+  },
+  "20261231-1354": {
+   "n_cam": 745,
+   "bias": [
+    -4.510000228881836,
+    2.680000066757202
+   ]
+  },
+  "20261231-1401": {
+   "n_cam": 744,
+   "bias": [
+    -15.640000343322754,
+    12.180000305175781
+   ]
+  }
+ },
+ "dot_fit": {
+  "20261230-2308": {
+   "pitch": {
+    "r": -0.267,
+    "slope_deg": -2.48
+   },
+   "yaw": {
+    "r": 0.019,
+    "slope_deg": 0.25
+   }
+  },
+  "20261230-2309": {
+   "pitch": {
+    "r": -0.254,
+    "slope_deg": -4.18
+   },
+   "yaw": {
+    "r": 0.566,
+    "slope_deg": 18.26
+   }
+  },
+  "20261231-1354": {
+   "pitch": {
+    "r": -0.574,
+    "slope_deg": -8.5
+   },
+   "yaw": {
+    "r": 0.4,
+    "slope_deg": 9.28
+   }
+  },
+  "20261231-1401": {
+   "pitch": {
+    "r": -0.092,
+    "slope_deg": -1.52
+   },
+   "yaw": {
+    "r": 0.517,
+    "slope_deg": 17.57
+   }
+  }
+ },
+ "pitch_sign_check": {
+  "per_session": {
+   "20261230-2308": {
+    "corr_doty_pitch": -0.267,
+    "screen_minus_cam_pitch_deg": 7.81
+   },
+   "20261230-2309": {
+    "corr_doty_pitch": -0.254,
+    "screen_minus_cam_pitch_deg": -7.61
+   },
+   "20261231-1354": {
+    "corr_doty_pitch": -0.574,
+    "screen_minus_cam_pitch_deg": -8.43
+   },
+   "20261231-1401": {
+    "corr_doty_pitch": -0.092,
+    "screen_minus_cam_pitch_deg": 1.37
+   }
+  },
+  "verdict": "consistent",
+  "rule": "FAZE: looking down = negative pitch; screen is below the camera -> screen-minus-cam < 0 and corr(dot_y, pitch) < 0"
+ },
+ "val_gap_dropped": 100,
+ "split": {
+  "sp202612302309": {
+   "n": 1681,
+   "kinds": {
+    "cam": 626,
+    "head_cam": 107,
+    "dot": 445,
+    "read": 362,
+    "head_dot": 109,
+    "down": 32
+   }
+  },
+  "sp202612311354": {
+   "n": 1329,
+   "kinds": {
+    "cam": 482,
+    "head_cam": 45,
+    "dot": 375,
+    "read": 322,
+    "head_dot": 74,
+    "down": 31
+   }
+  },
+  "spva202612311354": {
+   "n": 240,
+   "kinds": {
+    "cam": 112,
+    "head_cam": 36,
+    "dot": 62,
+    "read": 30,
+    "head_dot": 0,
+    "down": 0
+   }
+  },
+  "spev202612302308": {
+   "n": 180,
+   "kinds": {
+    "cam": 113,
+    "head_cam": 0,
+    "dot": 67,
+    "read": 0,
+    "head_dot": 0,
+    "down": 0
+   }
+  },
+  "spev202612311401": {
+   "n": 1713,
+   "kinds": {
+    "cam": 633,
+    "head_cam": 111,
+    "dot": 451,
+    "read": 375,
+    "head_dot": 107,
+    "down": 36
+   }
+  }
+ },
+ "saved_train_val": 3250,
+ "saved_eval": 1893,
+ "pairs": {
+  "kept": 1494,
+  "no_head_match": 78,
+  "shift": 115,
+  "tdev": 243
+ },
+ "spev_raw": {
+  "20261230-2308": {
+   "read": 0,
+   "cam": 0,
+   "run": 0
+  },
+  "20261231-1401": {
+   "read": 160,
+   "cam": 160,
+   "run": 60
+  }
+ },
+ "runtime_s": 3485
+}
