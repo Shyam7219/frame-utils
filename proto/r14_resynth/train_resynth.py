@@ -640,12 +640,12 @@ def main():
     R1_G = float(os.environ.get("R1_GAMMA", "1.0")); PROBE_STEPS = int(os.environ.get("PROBE_STEPS", "150")); ADV = W_ADV > 0
     import hashlib
     h8 = lambda q: int(hashlib.md5(q.encode()).hexdigest()[:8], 16)
-    def cam_pairs(p):   # same person: genuine camera-look frame (REAL) + an unused off-camera frame (8-25 deg) with the nearest head pose (OURS input)
+    def cam_pairs(p, cap=20):   # same person: genuine camera-look frame (REAL) + an unused off-camera frame (8-25 deg) with the nearest head pose (OURS input)
         X, Y = DATA[p]
         if Y.shape[1] < 4 or p.startswith(LOOKS): return []
         g = np.degrees(np.hypot(Y[:, 0], Y[:, 1])); R_ = np.where(g < 4)[0]; O_ = np.where((g > 8) & (g < 25))[0]
         if not len(R_) or not len(O_): return []
-        R_ = np.random.RandomState(h8(p) % 2 ** 31).permutation(R_)[:20]; out_, used = [], np.zeros(len(O_), bool)
+        R_ = np.random.RandomState(h8(p) % 2 ** 31).permutation(R_)[:cap]; out_, used = [], np.zeros(len(O_), bool)
         for r in R_:
             hd = np.abs(Y[O_, 2:4] - Y[r, 2:4]).max(1); hd[used] = 9.; k = int(np.argmin(hd))
             if hd[k] < HEAD_TOL: out_.append((int(r), int(O_[k]))); used[k] = True
@@ -655,7 +655,15 @@ def main():
         for p in TRAIN:
             q = cam_pairs(p)
             if q: DP[p] = q
-    D_SEL = sorted(p for p in DP if h8(p) % 5 == 0); D_TR = sorted(p for p in DP if p not in D_SEL)   # D_SEL: probe/selection people, never seen by the online D
+    # personal D (USE_SP + ADV): Shyam's own camera-look vs OURS-from-his-screen-frames, SP_D_P of every D batch (else D never sees him:
+    # sp groups are outside TRAIN). Kept out of D_TR/D_SEL so the stranger probe stays clean; SP_D_P=0 = old behaviour.
+    SP_D_P = float(os.environ.get("SP_D_P", "0.5")); DSPK = []
+    if ADV and SP and SP_D_P > 0:
+        for p in SP:
+            q = cam_pairs(p, 400)
+            if q: DP[p] = q; DSPK.append(p)
+        print("ADV personal D pool", {p: len(DP[p]) for p in DSPK}, "SP_D_P", SP_D_P, flush=True)
+    D_SEL = sorted(p for p in DP if h8(p) % 5 == 0 and p not in DSPK); D_TR = sorted(p for p in DP if p not in D_SEL and p not in DSPK)   # D_SEL: probe/selection people, never seen by the online D
     HELD = set(VAL) | set(LAB) | set(ME) | ({"cg" + c for c in CX_VAL} if CX_P > 0 else set())   # final-detector clean people: never in D_TR / D_SEL
     assert not (set(D_TR) & set(D_SEL)) and not ((set(D_TR) | set(D_SEL)) & HELD), "person leak"
     if ADV: print("ADV pools: D_TR", len(D_TR), "people", sum(len(DP[p]) for p in D_TR), "pairs | D_SEL", len(D_SEL), "people", sum(len(DP[p]) for p in D_SEL), "pairs", D_SEL, flush=True)
@@ -670,7 +678,7 @@ def main():
     def dbatch(pool, n):
         R_, S_, L_ = [], [], []
         for _ in range(n):
-            p = random.choice(pool); r, j = random.choice(DP[p]); X, Y = DATA[p]
+            p = random.choice(DSPK) if DSPK and pool is D_TR and random.random() < SP_D_P else random.choice(pool); r, j = random.choice(DP[p]); X, Y = DATA[p]
             R_.append(prep(X[r])); S_.append(prep(X[j])); L_.append(Y[j, :2])
         t = lambda v: torch.from_numpy(np.stack(v).astype(np.float32)).to(DEV)
         return t(R_), t(S_), t(L_)
